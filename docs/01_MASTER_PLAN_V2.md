@@ -21,17 +21,23 @@
 
 ## 2. Phased Roadmap
 
-### Phase 1 — Core Foundation (Completed)
+### Phase 1 — Core Foundation (Completed, With Gap Alignment Queued First)
 - [x] Created GitHub repository `NR-aisa/Tsport_NomanShow_V2`.
 - [x] Pulled all **20 media assets** from V1 (`arena_highlight.mp4`, 3 arena photos, `company_logo.png`/`.jpg`, 12 player avatars) into `public/assets/`.
 - [x] Installed Next.js 16, React 19, Tailwind CSS v4, TypeScript, and Lucide Icons.
-- [x] Built CSS token system (`src/app/globals.css`), live Color Studio (`src/components/ThemeStudioDrawer.tsx`), interactive data store (`src/data/arena-data.ts`, `src/lib/arena-context.tsx`), and shared shell (`src/components/Navbar.tsx`, `src/app/layout.tsx`).
+- [x] Built baseline token & store files (`globals.css`, `ThemeStudioDrawer.tsx`, `arena-data.ts`, `arena-context.tsx`, `Navbar.tsx`, `layout.tsx`).
+- [x] Audited all sources for gaps in [`docs/06_PLAN_GAP_AUDIT.md`](./06_PLAN_GAP_AUDIT.md).
 
-### Phase 1B — Redesign Existing 20 Pages (Next Execution)
-1. **Batch A — Entrance & Onboarding (7 Pages):** `/`, `/entry`, `/login`, `/register`, `/plan`, `/payment`, `/pass`
-2. **Batch B — Player Arena & Gamification (11 Pages):** `/dashboard`, `/tables`, `/challenges`, `/challenges/post`, `/challenges/accepted`, `/seek`, `/leaderboard`, `/profile`, `/xp-store`, `/bidding`, `/path`
-3. **Batch C — Broadcast & Operations (2 Pages):** `/tv`, `/admin`
-4. **Verification & Deployment:** Run `npm run build`, visually inspect routes in browser, push updates to `NR-aisa/Tsport_NomanShow_V2`, and deploy to Vercel when ready.
+### Phase 1A — Close Foundation & Shell Gaps (Before Page Redesign)
+- [ ] Upgrade `globals.css` & `layout.tsx` to Dr. Arefin's exact HSL Cool Slate ladder (`220 20% 6%` → `14%`), two-green accent discipline (`#14bb3e` / `#079a14`), `.mint-band` contrast section, Atto `5px` left-border hover, `Ubuntu` + `Poppins` fluid ramp, and `prefers-reduced-motion`.
+- [ ] Expand `arena-context.tsx` with match result settlement, XP loan repayment, failed-payment 3x lockout, pre-start refund, `KX8VQS` turnstile gate code, notifications inbox, champion accept/decline, and IoT table lighting controls.
+- [ ] Replace `Navbar.tsx` with Dr. Arefin-parity shared shell: `SiteHeader` (Dual-CTA Pill + Notifications bell + valid routes), `GlobalCTABand`, and 4-column `SiteFooter`.
+
+### Phase 1B — Redesign Existing 20 Pages (Execution)
+1. **Batch A — Entrance & Onboarding (7 Pages):** `/` (with Hero `arena_highlight.mp4`, Live Ticker, Sticky-Stack How It Works, Vibe & Culture Bento, 10-Court Radar, 3-Tier Pricing, Night Access, Podium & 55" TV, 3 Damansara IoT Amenities), `/entry`, `/login`, `/register`, `/plan`, `/payment`, `/pass`
+2. **Batch B — Player Arena & Gamification (11 Pages):** `/dashboard` (+ Notifications Inbox Drawer), `/tables`, `/challenges`, `/challenges/post`, `/challenges/accepted`, `/seek`, `/leaderboard`, `/profile`, `/xp-store`, `/bidding`, `/path`
+3. **Batch C — Broadcast & Operations (2 Pages):** `/tv`, `/admin` (all 9 operator tabs inside 1 command center)
+4. **Verification & Deployment:** Run `npm run build`, verify Global Shell Parity + 6-breakpoint Responsive QA (`375px` → `1440px`), and push updates to `NR-aisa/Tsport_NomanShow_V2`.
 
 ### Phase 2 — Extra Pages (Deferred)
 - Only after all 20 existing pages are redesigned and approved will any additional pages (e.g., dedicated tournament bracket builder, IoT hardware diagnostics, or multi-company billing portal) be scoped and added.
