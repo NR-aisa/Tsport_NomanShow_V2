@@ -20,6 +20,7 @@ const DESKTOP_LINKS = [
   { href: "/challenges", label: "Challenges" },
   { href: "/leaderboard", label: "League" },
   { href: "/dashboard", label: "Player Hub" },
+  { href: "/path", label: "Path" },
   { href: "/admin", label: "Admin" },
 ];
 

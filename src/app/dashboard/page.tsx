@@ -79,6 +79,14 @@ export default function PlayerDashboardPage() {
 
   const heroTiles = [
     {
+      href: "/path",
+      title: "MASTERY PATH",
+      subtitle: "Duolingo S-Curve",
+      badge: `LVL ${playerLevel}`,
+      accent: "#19bd52",
+      icon: Route,
+    },
+    {
       href: "/challenges",
       title: "CHALLENGES",
       subtitle: "Bet & Win XP",
@@ -107,7 +115,7 @@ export default function PlayerDashboardPage() {
       title: "STAR BIDDING",
       subtitle: "Play Champion",
       badge: "AUCTION LIVE",
-      accent: "#19bd52",
+      accent: "#a855f7",
       icon: Crown,
     },
   ];
@@ -159,15 +167,23 @@ export default function PlayerDashboardPage() {
               </div>
             </div>
 
-            {/* Level XP Progress Bar */}
+            {/* Level XP Progress Bar + Direct S-Curve Path CTA */}
             <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">
                   Level {playerLevel} → Level {playerLevel + 1}
                 </span>
-                <span className="font-mono text-amber-400">
-                  {currentUser.xp - levelFloorXp} / 150 XP ({levelProgressPct}%)
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-amber-400">
+                    {currentUser.xp - levelFloorXp} / 150 XP ({levelProgressPct}%)
+                  </span>
+                  <Link
+                    href="/path"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#19bd52]/15 px-2.5 py-1 text-[11px] font-bold text-[#19bd52] hover:bg-[#19bd52] hover:text-black"
+                  >
+                    <Route className="h-3 w-3" /> Open S-Curve Path →
+                  </Link>
+                </div>
               </div>
               <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-black/40">
                 <div
@@ -258,7 +274,7 @@ export default function PlayerDashboardPage() {
         </div>
 
         {/* 2. V1 GAMIFIED ACTION TILES */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {heroTiles.map((tile) => {
             const Icon = tile.icon;
             return (
