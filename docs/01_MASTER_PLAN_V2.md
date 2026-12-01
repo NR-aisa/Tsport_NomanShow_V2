@@ -28,10 +28,10 @@
 - [x] Built baseline token & store files (`globals.css`, `ThemeStudioDrawer.tsx`, `arena-data.ts`, `arena-context.tsx`, `Navbar.tsx`, `layout.tsx`).
 - [x] Audited all sources for gaps in [`docs/06_PLAN_GAP_AUDIT.md`](./06_PLAN_GAP_AUDIT.md).
 
-### Phase 1A — Close Foundation & Shell Gaps (Before Page Redesign)
-- [ ] Upgrade `globals.css` & `layout.tsx` to Dr. Arefin's exact HSL Cool Slate ladder (`220 20% 6%` → `14%`), two-green accent discipline (`#14bb3e` / `#079a14`), `.mint-band` contrast section, Atto `5px` left-border hover, `Ubuntu` + `Poppins` fluid ramp, and `prefers-reduced-motion`.
-- [ ] Expand `arena-context.tsx` with match result settlement, XP loan repayment, failed-payment 3x lockout, pre-start refund, `KX8VQS` turnstile gate code, notifications inbox, champion accept/decline, and IoT table lighting controls.
-- [ ] Replace `Navbar.tsx` with Dr. Arefin-parity shared shell: `SiteHeader` (Dual-CTA Pill + Notifications bell + valid routes), `GlobalCTABand`, and 4-column `SiteFooter`.
+### Phase 1A — Close Foundation & Shell Gaps (Completed)
+- [x] Upgraded `globals.css` & `layout.tsx` to Dr. Arefin's exact HSL Cool Slate ladder (`220 20% 6%` → `14%`), two-green accent discipline (`#14bb3e` / `#079a14`), `.mint-band` contrast section, Atto `5px` left-border hover, `Ubuntu` + `Poppins` fluid ramp, and `prefers-reduced-motion`.
+- [x] Expanded `arena-context.tsx` & `arena-data.ts` with match result settlement, XP loan repayment, failed-payment 3x lockout, pre-start refund, `KX8VQS` turnstile gate code, notifications inbox, champion accept/decline, and IoT table lighting controls.
+- [x] Replaced `Navbar.tsx` with Dr. Arefin-parity shared shell: `SiteHeader` (Dual-CTA Pill + Notifications bell + valid routes), `NotificationsDrawer`, `GlobalCTABand`, and 4-column `SiteFooter`.
 
 ### Phase 1B — Redesign Existing 20 Pages (Execution)
 1. **Batch A — Entrance & Onboarding (7 Pages):** `/` (with Hero `arena_highlight.mp4`, Live Ticker, Sticky-Stack How It Works, Vibe & Culture Bento, 10-Court Radar, 3-Tier Pricing, Night Access, Podium & 55" TV, 3 Damansara IoT Amenities), `/entry`, `/login`, `/register`, `/plan`, `/payment`, `/pass`

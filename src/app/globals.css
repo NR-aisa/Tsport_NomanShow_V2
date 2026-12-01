@@ -1,134 +1,156 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   T SPORTS — NO MAN SHOW V2 :: MASTER DESIGN TOKEN SYSTEM
+   T SPORTS — NO MAN SHOW V2 :: DR. AREFIN APPROVED DESIGN TOKEN SYSTEM
    ----------------------------------------------------------------------------
-   All colors, gradients, surfaces, and borders live here as CSS variables.
-   Edit any value below (or use the in-app Theme Studio) to restyle the
-   entire platform instantaneously across all routes.
+   Adopted from Dr. Arefin Project (src/index.css, 01-design-system.md)
+   with Cool Slate elevation ladder, Two-Greens-Only accent rule,
+   alternating .mint-band contrast, Atto 5px left-border card hover,
+   Dual-CTA pill, Sticky-Stack deck, and fluid clamp() typography.
    ============================================================================ */
 
 :root,
-[data-theme="midnight-arena"] {
-  --bg-canvas: #060b16;
-  --bg-surface: #0d1526;
-  --bg-elevated: #141f38;
-  --bg-glass: rgba(13, 21, 38, 0.72);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+[data-theme="arefin-dark"] {
+  /* Cool Slate Blue Elevation Ladder (HSL) */
+  --background: 220 20% 6%;
+  --surface-section: 220 15% 9%;
+  --card: 220 18% 14%;
+  --card-bg: 222 30% 11%;
+  --card-bg-hover: 222 26% 16%;
+  --popover: 220 14% 17%;
+  --background-deepest: 220 30% 4%;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --foreground: 0 0% 95%;
+  --card-foreground: 0 0% 95%;
+  --muted-foreground: 220 8% 67%;
+  --border: 220 15% 20%;
+  --card-border: 220 20% 22%;
+  --card-border-hover: 220 22% 28%;
+  --hairline: 160 12% 22%;
 
-  --accent-primary: #10b981;     /* Electric Emerald */
-  --accent-secondary: #06b6d4;   /* Cyber Cyan */
-  --accent-gold: #f59e0b;        /* Championship Gold */
-  --accent-danger: #ef4444;      /* VS / Overstay Crimson */
+  /* Two-Greens-Only Brand Discipline */
+  --primary-bright: 133 80% 41%;   /* #14bb3e — resting brand green */
+  --primary-darker: 128 91% 32%;   /* #079a14 — hover / emphasis only */
+  --primary: var(--primary-bright);
+  --primary-hover: var(--primary-darker);
 
-  --gradient-hero: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(16, 185, 129, 0.24), transparent 60%),
-                   radial-gradient(ellipse 70% 55% at 85% 20%, rgba(6, 182, 212, 0.20), transparent 60%),
-                   linear-gradient(160deg, #050912 0%, #0b1426 55%, #060b16 100%);
-  --gradient-card: linear-gradient(145deg, rgba(22, 34, 61, 0.85) 0%, rgba(11, 18, 34, 0.92) 100%);
-  --gradient-cta: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  --gradient-gold: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
-  --gradient-vs: linear-gradient(125deg, rgba(239, 68, 68, 0.22) 0%, rgba(13, 21, 38, 0.95) 50%, rgba(6, 182, 212, 0.22) 100%);
-  --glow-primary: 0 0 36px -8px rgba(16, 185, 129, 0.45);
+  /* Semantic Status Tokens (only for live status/badges) */
+  --status-gold: 38 92% 50%;
+  --status-danger: 0 84% 60%;
+  --status-info: 217 91% 60%;
+  --mint-band-bg: 134 61% 93%;     /* #E2F8E7 alternating high-contrast band */
+
+  /* Dual CTA Pill */
+  --cta-pill-left-bg: 160 18% 18%;
+  --cta-pill-left-fg: 0 0% 100%;
+  --cta-pill-right-bg: var(--primary-bright);
+  --cta-pill-right-fg: 0 0% 0%;
+
+  /* Shadows & Hover Ink */
+  --hover-shadow-ink: 0 0 0;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.42);
 }
 
-[data-theme="crimson-pro"] {
-  --bg-canvas: #0b070c;
-  --bg-surface: #150e17;
-  --bg-elevated: #201524;
-  --bg-glass: rgba(21, 14, 23, 0.76);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.2);
+[data-theme="arefin-light"] {
+  --background: 140 20% 97%;
+  --surface-section: 150 14% 94%;
+  --card: 0 0% 100%;
+  --card-bg: 0 0% 100%;
+  --card-bg-hover: 140 25% 98%;
+  --popover: 0 0% 100%;
+  --background-deepest: 160 30% 12%;
 
-  --text-primary: #faf7f5;
-  --text-secondary: #c4b5c9;
-  --text-muted: #84728a;
+  --foreground: 160 20% 10%;
+  --card-foreground: 160 20% 10%;
+  --muted-foreground: 160 9% 42%;
+  --border: 150 13% 90%;
+  --card-border: 150 13% 89%;
+  --card-border-hover: 142 30% 76%;
+  --hairline: 150 13% 86%;
 
-  --accent-primary: #f43f5e;
-  --accent-secondary: #fb923c;
-  --accent-gold: #facc15;
-  --accent-danger: #ef4444;
+  --primary-bright: 133 80% 41%;
+  --primary-darker: 128 91% 32%;
+  --primary: var(--primary-bright);
+  --primary-hover: var(--primary-darker);
 
-  --gradient-hero: radial-gradient(ellipse 80% 60% at 15% 15%, rgba(244, 63, 94, 0.26), transparent 60%),
-                   radial-gradient(ellipse 70% 55% at 85% 20%, rgba(251, 146, 60, 0.20), transparent 60%),
-                   linear-gradient(160deg, #09050a 0%, #170e1a 55%, #0b070c 100%);
-  --gradient-card: linear-gradient(145deg, rgba(36, 22, 40, 0.86) 0%, rgba(18, 11, 20, 0.94) 100%);
-  --gradient-cta: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
-  --gradient-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-  --gradient-vs: linear-gradient(125deg, rgba(244, 63, 94, 0.26) 0%, rgba(21, 14, 23, 0.95) 50%, rgba(251, 146, 60, 0.24) 100%);
-  --glow-primary: 0 0 36px -8px rgba(244, 63, 94, 0.45);
+  --status-gold: 35 92% 45%;
+  --status-danger: 0 84% 55%;
+  --status-info: 217 91% 52%;
+  --mint-band-bg: 134 61% 93%;
+
+  --cta-pill-left-bg: 213 39% 17%;
+  --cta-pill-left-fg: 0 0% 100%;
+  --cta-pill-right-bg: var(--primary-bright);
+  --cta-pill-right-fg: 0 0% 100%;
+
+  --hover-shadow-ink: 40 61 5;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.18);
 }
 
-[data-theme="royal-cobalt"] {
-  --bg-canvas: #050a18;
-  --bg-surface: #0b1329;
-  --bg-elevated: #121e3f;
-  --bg-glass: rgba(11, 19, 41, 0.76);
-  --border-subtle: rgba(148, 163, 184, 0.12);
-  --border-strong: rgba(148, 163, 184, 0.24);
+[data-theme="slate-crimson"] {
+  --background: 225 22% 7%;
+  --surface-section: 225 18% 10%;
+  --card: 225 20% 14%;
+  --card-bg: 225 24% 12%;
+  --card-bg-hover: 225 22% 17%;
+  --popover: 225 18% 16%;
+  --background-deepest: 225 28% 4%;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --foreground: 0 0% 96%;
+  --card-foreground: 0 0% 96%;
+  --muted-foreground: 220 10% 66%;
+  --border: 225 16% 21%;
+  --card-border: 225 18% 23%;
+  --card-border-hover: 348 50% 42%;
+  --hairline: 225 16% 20%;
 
-  --accent-primary: #3b82f6;
-  --accent-secondary: #22d3ee;
-  --accent-gold: #fbbf24;
-  --accent-danger: #f43f5e;
+  --primary-bright: 348 84% 58%;
+  --primary-darker: 348 82% 46%;
+  --primary: var(--primary-bright);
+  --primary-hover: var(--primary-darker);
 
-  --gradient-hero: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59, 130, 246, 0.28), transparent 60%),
-                   radial-gradient(ellipse 70% 55% at 80% 25%, rgba(34, 211, 238, 0.20), transparent 60%),
-                   linear-gradient(160deg, #040814 0%, #0d1836 55%, #050a18 100%);
-  --gradient-card: linear-gradient(145deg, rgba(20, 34, 70, 0.86) 0%, rgba(9, 16, 36, 0.94) 100%);
-  --gradient-cta: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
-  --gradient-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-  --gradient-vs: linear-gradient(125deg, rgba(59, 130, 246, 0.25) 0%, rgba(11, 19, 41, 0.95) 50%, rgba(244, 63, 94, 0.25) 100%);
-  --glow-primary: 0 0 36px -8px rgba(59, 130, 246, 0.5);
+  --status-gold: 42 96% 54%;
+  --status-danger: 0 84% 60%;
+  --status-info: 217 91% 62%;
+  --mint-band-bg: 350 45% 94%;
+
+  --cta-pill-left-bg: 225 20% 19%;
+  --cta-pill-left-fg: 0 0% 100%;
+  --cta-pill-right-bg: var(--primary-bright);
+  --cta-pill-right-fg: 0 0% 100%;
+
+  --hover-shadow-ink: 0 0 0;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme="warm-sand"] {
-  --bg-canvas: #f5efe6;
-  --bg-surface: #ffffff;
-  --bg-elevated: #fbf8f3;
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-
-  --accent-primary: #059669;
-  --accent-secondary: #0284c7;
-  --accent-gold: #d97706;
-  --accent-danger: #dc2626;
-
-  --gradient-hero: radial-gradient(ellipse 80% 60% at 15% 10%, rgba(5, 150, 105, 0.14), transparent 60%),
-                   radial-gradient(ellipse 70% 55% at 85% 20%, rgba(2, 132, 199, 0.12), transparent 60%),
-                   linear-gradient(160deg, #faf6ef 0%, #efe5d5 100%);
-  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 245, 236, 0.95) 100%);
-  --gradient-cta: linear-gradient(135deg, #059669 0%, #0284c7 100%);
-  --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-  --gradient-vs: linear-gradient(125deg, rgba(220, 38, 38, 0.12) 0%, rgba(255, 255, 255, 0.96) 50%, rgba(2, 132, 199, 0.12) 100%);
-  --glow-primary: 0 12px 32px -10px rgba(5, 150, 105, 0.25);
+/* ============================================================================
+   FLUID CLAMP() TYPOGRAPHY RAMP (375px -> 1440px)
+   ============================================================================ */
+:root {
+  --fs-display: clamp(2.40rem, 1.50rem + 3.80vw, 4.75rem);
+  --fs-h1: clamp(2.00rem, 1.32rem + 2.80vw, 4.10rem);
+  --fs-h2: clamp(1.55rem, 1.08rem + 1.85vw, 2.85rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.90vw, 1.75rem);
+  --fs-lede: clamp(0.97rem, 0.92rem + 0.22vw, 1.125rem);
+  --fs-body: clamp(0.875rem, 0.82rem + 0.22vw, 1rem);
+  --fs-small: clamp(0.75rem, 0.72rem + 0.14vw, 0.875rem);
 }
 
 @theme inline {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-ink: var(--text-primary);
-  --color-ink-muted: var(--text-secondary);
-  --color-brand: var(--accent-primary);
-  --color-brand-2: var(--accent-secondary);
-  --color-gold: var(--accent-gold);
-  --color-danger: var(--accent-danger);
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: hsl(var(--background));
+  --color-section: hsl(var(--surface-section));
+  --color-card: hsl(var(--card));
+  --color-ink: hsl(var(--foreground));
+  --color-ink-muted: hsl(var(--muted-foreground));
+  --color-brand: hsl(var(--primary-bright));
+  --color-brand-hover: hsl(var(--primary-darker));
+  --color-gold: hsl(var(--status-gold));
+  --color-danger: hsl(var(--status-danger));
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
 }
 
 * {
@@ -137,68 +159,207 @@
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
-.font-display {
-  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+.font-heading {
+  font-family: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
 }
 
-.arena-card {
-  background: var(--gradient-card);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px);
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background: hsl(var(--primary-bright));
+  color: #000000;
+  font-weight: 600;
+  font-size: 0.875rem;
 }
 
-.arena-glass {
-  background: var(--bg-glass);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(18px);
+.skip-to-content:focus {
+  left: 1rem;
 }
 
-.arena-cta {
-  background: var(--gradient-cta);
+.arefin-container {
+  max-width: 1248px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ============================================================================
+   ALTERNATING LIGHT-MINT CONTRAST BAND (.mint-band)
+   ============================================================================ */
+.mint-band {
+  background-color: hsl(var(--mint-band-bg));
+  --foreground: 160 22% 10%;
+  --card: 0 0% 100%;
+  --card-bg: 0 0% 100%;
+  --card-bg-hover: 140 25% 98%;
+  --card-foreground: 160 22% 10%;
+  --muted-foreground: 160 10% 34%;
+  --border: 140 20% 80%;
+  --card-border: 140 20% 82%;
+  --card-border-hover: 133 55% 48%;
+  --hover-shadow-ink: 40 61 5;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.16);
+  color: hsl(var(--foreground));
+}
+
+/* ============================================================================
+   ATTO CANONICAL CARD HOVER (Zero Position Shift, 5px Left Accent)
+   ============================================================================ */
+.atto-card {
+  background-color: hsl(var(--card-bg));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--card-border));
+  border-left: 5px solid transparent;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 300ms ease, border-left-color 300ms ease, background-color 300ms ease;
+}
+
+.atto-card:hover {
+  background-color: hsl(var(--card-bg-hover));
+  border-left-color: hsl(var(--primary-bright));
+  box-shadow: var(--card-shadow-hover);
+}
+
+.atto-card:hover .atto-card-title {
+  color: hsl(var(--primary-darker));
+  transition: color 300ms ease;
+}
+
+/* ============================================================================
+   HERO RADIAL SPOTLIGHT & BUTTONS (Two-Greens Discipline)
+   ============================================================================ */
+.hero-spotlight {
+  background:
+    radial-gradient(58% 65% at 80% 45%, hsl(var(--primary-bright) / 0.16) 0%, hsl(var(--surface-section)) 42%, transparent 78%),
+    radial-gradient(30% 42% at 10% 90%, hsl(var(--surface-section)) 0%, transparent 75%);
+}
+
+.btn-brand {
+  background-color: hsl(var(--primary-bright));
+  color: #000000;
+  font-weight: 600;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.btn-brand:hover {
+  background-color: hsl(var(--primary-darker));
   color: #ffffff;
-  box-shadow: var(--glow-primary);
 }
 
-.arena-hero-bg {
-  background: var(--gradient-hero);
+.btn-brand-outline {
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  transition: border-color 250ms ease, color 250ms ease;
 }
 
-.arena-vs-bg {
-  background: var(--gradient-vs);
+.btn-brand-outline:hover {
+  border-color: hsl(var(--primary-bright));
+  color: hsl(var(--primary-bright));
 }
 
-.text-gradient {
-  background: var(--gradient-cta);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Word hover shadow (sharp 0-blur per Dr. Arefin heading-link spec) */
+.keyword-hover:hover {
+  color: hsl(var(--primary-bright));
+  text-shadow: 1px 0.7px 0 rgb(var(--hover-shadow-ink));
+  transition: color 200ms ease, text-shadow 200ms ease;
 }
 
-.text-gold-gradient {
-  background: var(--gradient-gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ============================================================================
+   DUAL-STATE CTA PILL (Atto / Dr. Arefin Exact Spec)
+   ============================================================================ */
+.dual-cta-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 
-@keyframes pulse-ring {
-  0%, 100% {
-    opacity: 0.7;
-    transform: scale(1);
+.dual-cta-left {
+  background-color: hsl(var(--cta-pill-left-bg));
+  color: hsl(var(--cta-pill-left-fg));
+  border-radius: 10px 0 0 10px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.dual-cta-left:hover {
+  background-color: hsl(var(--primary-darker));
+  color: #ffffff;
+}
+
+.dual-cta-or {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #fafaf8;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.dual-cta-right {
+  background-color: hsl(var(--cta-pill-right-bg));
+  color: hsl(var(--cta-pill-right-fg));
+  border-radius: 0 10px 10px 0;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.dual-cta-right:hover {
+  background-color: hsl(var(--primary-darker));
+  color: #ffffff;
+}
+
+/* ============================================================================
+   PRECISION GAP-PX DIVIDER GRID
+   ============================================================================ */
+.gap-px-grid {
+  display: grid;
+  gap: 1px;
+  background-color: hsl(var(--border));
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2.6s ease-in-out infinite;
 }
