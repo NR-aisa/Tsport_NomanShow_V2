@@ -130,8 +130,8 @@ export default function HomePage() {
       <section className="hero-spotlight relative border-b border-[hsl(var(--hairline))] py-12 md:py-20 lg:py-24">
         <div className="arefin-container">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* LEFT 60% — Crisp Typography & Dual-CTA */}
-            <div className="order-2 lg:order-1 lg:col-span-7">
+            {/* LEFT 60% — Crisp Typography & Dual-CTA (stays above fold on mobile) */}
+            <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
                 Malaysia&apos;s First 24/7 Unmanned Table-Sports Arena
               </p>
@@ -195,9 +195,9 @@ export default function HomePage() {
             </div>
 
             {/* RIGHT 40% — PRESERVED HERO VIDEO STAGE (arena_highlight.mp4) */}
-            <div className="order-1 lg:order-2 lg:col-span-5">
+            <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card))] shadow-2xl">
-                <div className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[4/4.4]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[4/4.4]">
                   <video
                     src="/assets/videos/arena_highlight.mp4"
                     poster="/assets/images/arena_live_rally.jpg"
@@ -207,37 +207,37 @@ export default function HomePage() {
                     playsInline
                     className="h-full w-full object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/30" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
                   {/* Top Live HUD Strip */}
-                  <div className="absolute top-4 right-4 left-4 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                  <div className="absolute top-3 right-3 left-3 flex items-center justify-between sm:top-4 sm:right-4 sm:left-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md sm:px-3 sm:text-[11px]">
                       <span className="h-2 w-2 rounded-full bg-[hsl(var(--primary-bright))]" />
                       LIVE ARENA FEED
                     </span>
-                    <span className="rounded-full bg-black/70 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300 backdrop-blur-md">
+                    <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 backdrop-blur-md sm:px-3 sm:text-[11px]">
                       {activeBranch.telemetry.lightingLux} LUX · {activeBranch.telemetry.tempC}°C
                     </span>
                   </div>
 
                   {/* Bottom Match Telemetry Overlay */}
-                  <div className="absolute right-4 bottom-4 left-4 rounded-2xl border border-white/15 bg-black/75 p-4 text-white backdrop-blur-md">
-                    <div className="flex items-center justify-between text-xs text-slate-300">
+                  <div className="absolute right-3 bottom-3 left-3 rounded-2xl border border-white/15 bg-black/75 p-3 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
+                    <div className="flex items-center justify-between text-[11px] text-slate-300 sm:text-xs">
                       <span className="font-semibold text-[hsl(var(--primary-bright))]">
                         TABLE 04 · AI RALLY TRACKING
                       </span>
                       <span className="font-mono">SET 3 · 45m</span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
+                    <div className="mt-1.5 flex items-center justify-between sm:mt-2">
+                      <div className="flex items-center gap-2">
                         <img
                           src="/assets/images/avatars/dp_amir.png"
                           alt="Amir Hassan"
-                          className="h-8 w-8 rounded-full border border-[hsl(var(--primary-bright))] object-cover"
+                          className="h-7 w-7 rounded-full border border-[hsl(var(--primary-bright))] object-cover sm:h-8 sm:w-8"
                         />
-                        <span className="text-sm font-semibold">Amir vs Priya</span>
+                        <span className="text-xs font-semibold sm:text-sm">Amir vs Priya</span>
                       </div>
-                      <span className="font-heading text-xl font-bold tracking-tight text-[hsl(var(--primary-bright))]">
+                      <span className="font-heading text-lg font-bold tracking-tight text-[hsl(var(--primary-bright))] sm:text-xl">
                         14 — 11
                       </span>
                     </div>
@@ -493,9 +493,9 @@ export default function HomePage() {
                       selected ? "!border-[hsl(var(--primary-bright))] ring-1 ring-[hsl(var(--primary-bright))]" : ""
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-heading text-sm font-bold">{t.name}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${badgeColor}`}>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="font-heading whitespace-nowrap text-sm font-bold">{t.name}</span>
+                      <span className={`shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold uppercase ${badgeColor}`}>
                         {t.status}
                       </span>
                     </div>

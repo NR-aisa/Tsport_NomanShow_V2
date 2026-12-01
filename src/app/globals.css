@@ -290,7 +290,7 @@ body {
   background-color: hsl(var(--cta-pill-left-bg));
   color: hsl(var(--cta-pill-left-fg));
   border-radius: 10px 0 0 10px;
-  padding: 0.65rem 1.25rem;
+  padding: 0.65rem 1.45rem 0.65rem 1.15rem;
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -303,13 +303,12 @@ body {
 }
 
 .dual-cta-or {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  margin-inline: -11px;
   z-index: 5;
   width: 22px;
   height: 22px;
+  flex-shrink: 0;
   border-radius: 9999px;
   background-color: #fafaf8;
   color: #334155;
@@ -326,7 +325,7 @@ body {
   background-color: hsl(var(--cta-pill-right-bg));
   color: hsl(var(--cta-pill-right-fg));
   border-radius: 0 10px 10px 0;
-  padding: 0.65rem 1.25rem;
+  padding: 0.65rem 1.15rem 0.65rem 1.45rem;
   font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;

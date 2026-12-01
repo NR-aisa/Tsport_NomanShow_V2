@@ -9,7 +9,6 @@ import {
   Menu,
   MonitorPlay,
   Palette,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import { useArena } from "@/lib/arena-context";
@@ -43,37 +42,39 @@ export function SiteHeader() {
   const freeCount = branchTables.filter((t) => t.status === "free").length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]/90 backdrop-blur-md">
-      <div className="arefin-container flex h-20 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]/95 backdrop-blur-md">
+      <div className="arefin-container flex h-20 items-center justify-between gap-3">
         {/* Brand + Live Free Courts Badge */}
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap">
+        <div className="flex min-w-0 shrink-0 items-center gap-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5">
             <img
               src="/assets/images/company_logo.png"
               alt="T Sports — No Man Show"
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-xl border border-[hsl(var(--border))] object-cover"
+              width={38}
+              height={38}
+              className="h-9 w-9 shrink-0 rounded-xl border border-[hsl(var(--border))] object-cover"
             />
-            <div>
-              <span className="font-heading block text-base font-bold tracking-tight">
+            <div className="min-w-0">
+              <span className="font-heading block truncate text-sm font-bold tracking-tight sm:text-base">
                 T SPORTS{" "}
-                <span className="text-[hsl(var(--primary-bright))]">NO MAN SHOW</span>
+                <span className="hidden text-[hsl(var(--primary-bright))] sm:inline">
+                  NO MAN SHOW
+                </span>
               </span>
-              <span className="block text-[11px] font-medium tracking-wider text-[hsl(var(--muted-foreground))] uppercase">
+              <span className="hidden text-[10px] font-medium tracking-wider text-[hsl(var(--muted-foreground))] uppercase sm:block">
                 24/7 Autonomous Arena
               </span>
             </div>
           </Link>
 
-          <span className="hidden items-center gap-1.5 rounded-full border border-[hsl(var(--primary-bright))]/35 bg-[hsl(var(--primary-bright))]/10 px-2.5 py-1 text-[11px] font-semibold text-[hsl(var(--primary-bright))] xl:inline-flex">
+          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[hsl(var(--primary-bright))]/35 bg-[hsl(var(--primary-bright))]/10 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[hsl(var(--primary-bright))] 2xl:inline-flex">
             <span className="h-2 w-2 rounded-full bg-[hsl(var(--primary-bright))]" />
             {freeCount}/{branchTables.length} FREE
           </span>
         </div>
 
-        {/* Desktop Nav (>= 1024px per 09-responsive-qa.md) */}
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
+        {/* Desktop Nav (>= 1024px) */}
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Main navigation">
           {DESKTOP_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -92,15 +93,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Right Utility + Signature Dual-CTA Pill */}
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 py-1.5 xl:flex">
-            <Building2 className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" />
+        {/* Right Utility + Dual-CTA Pill */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="hidden max-w-[170px] items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 py-1.5 xl:flex">
+            <Building2 className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--primary-bright))]" />
             <select
               value={activeBranchId}
               onChange={(e) => setActiveBranchId(e.target.value)}
               aria-label="Select active branch"
-              className="bg-transparent text-xs font-medium text-[hsl(var(--foreground))] outline-none"
+              className="w-full truncate bg-transparent text-xs font-medium text-[hsl(var(--foreground))] outline-none"
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id} className="bg-slate-900 text-white">
@@ -112,7 +113,7 @@ export function SiteHeader() {
 
           <Link
             href="/tv"
-            className="hidden h-10 items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 text-xs font-semibold hover:border-[hsl(var(--primary-bright))] md:inline-flex"
+            className="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 text-xs font-semibold whitespace-nowrap hover:border-[hsl(var(--primary-bright))] md:inline-flex"
             title="55-inch Venue TV Broadcast"
           >
             <MonitorPlay className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" />
@@ -121,7 +122,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setInboxOpen(true)}
-            className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
             aria-label="Open notifications inbox"
           >
             <Bell className="h-4 w-4" />
@@ -134,7 +135,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setThemeDrawerOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
             aria-label="Open live color studio"
             title="Live Color & Surface Studio"
           >
@@ -147,7 +148,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] lg:hidden"
             aria-label="Toggle mobile navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -176,18 +177,10 @@ export function SiteHeader() {
             <Link
               href="/tv"
               onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[hsl(var(--card))] px-3.5 text-sm font-medium"
+              className="col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[hsl(var(--card))] px-3.5 text-sm font-medium"
             >
               <MonitorPlay className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
-              55&quot; TV Feed
-            </Link>
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center gap-2 rounded-lg bg-[hsl(var(--card))] px-3.5 text-sm font-medium"
-            >
-              <ShieldCheck className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
-              Admin Console
+              55&quot; Stadium TV Feed
             </Link>
           </div>
           <div className="mt-4 flex justify-center sm:hidden">
