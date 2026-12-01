@@ -126,12 +126,41 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* ============== 1. CINEMATIC HERO STAGE (60:40 + PRESERVED HERO VIDEO) ============== */}
-      <section className="hero-spotlight relative border-b border-[hsl(var(--hairline))] py-12 md:py-20 lg:py-24">
-        <div className="arefin-container">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* LEFT 60% — Crisp Typography & Dual-CTA (stays above fold on mobile) */}
-            <div className="lg:col-span-7">
+      {/* ============== 1. FULL-BLEED BLENDED CINEMATIC HERO STAGE ============== */}
+      <section className="relative flex min-h-[560px] items-center overflow-hidden border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-16 md:min-h-[640px] md:py-24 lg:min-h-[680px]">
+        {/* Full-Section Blended Highlight Video */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <video
+            src="/assets/videos/arena_highlight.mp4"
+            poster="/assets/images/arena_live_rally.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-cover object-center opacity-70"
+          />
+          {/* Left-to-right readability scrim blending into full canvas */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.92) 38%, hsl(var(--background) / 0.56) 68%, hsl(var(--background) / 0.28) 100%)",
+            }}
+          />
+          {/* Top and bottom seamless canvas edge blend */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, hsl(var(--background) / 0.72) 0%, transparent 22%, transparent 72%, hsl(var(--background)) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="arefin-container relative z-10 w-full">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+            {/* LEFT — Crisp Typography & Dual-CTA over blended backdrop */}
+            <div className="lg:col-span-8">
               <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
                 Malaysia&apos;s First 24/7 Unmanned Table-Sports Arena
               </p>
@@ -149,7 +178,7 @@ export default function HomePage() {
               </h1>
 
               <p
-                className="mt-5 max-w-2xl text-[hsl(var(--muted-foreground))]"
+                className="mt-5 max-w-2xl text-[hsl(var(--foreground))]/80"
                 style={{ fontSize: "var(--fs-lede)", lineHeight: 1.65 }}
               >
                 Walk in at 2 AM or challenge rivals after work at{" "}
@@ -175,7 +204,7 @@ export default function HomePage() {
               </div>
 
               {/* Quick Live Badges */}
-              <div className="mt-8 flex flex-wrap items-center gap-5 text-xs font-medium text-[hsl(var(--muted-foreground))]">
+              <div className="mt-8 flex flex-wrap items-center gap-5 text-xs font-medium text-[hsl(var(--foreground))]/75">
                 <span className="inline-flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--status-live))]" />
                   <strong className="text-[hsl(var(--foreground))]">
@@ -194,48 +223,23 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* RIGHT 40% — PRESERVED HERO VIDEO STAGE (arena_highlight.mp4) */}
-            <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card))]">
-                <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[4/4.4]">
-                  <video
-                    src="/assets/videos/arena_highlight.mp4"
-                    poster="/assets/images/arena_live_rally.jpg"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
-
-                  {/* Honest Showcase Caption Overlay (No Fake Live Scoreboard) */}
-                  <div className="absolute top-3 right-3 left-3 flex items-center justify-between sm:top-4 sm:right-4 sm:left-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md sm:text-[11px]">
-                      ARENA SHOWCASE · 3 DAMANSARA
-                    </span>
-                    <span className="rounded-full bg-black/75 px-3 py-1 font-mono text-[10px] font-medium text-slate-200 backdrop-blur-md sm:text-[11px]">
-                      10 ITTF COURTS · 500 LUX
-                    </span>
+            {/* RIGHT BOTTOM — Subtle Blended Venue Showcase Caption */}
+            <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+              <div className="inline-flex flex-wrap items-center gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))]/80 px-4 py-3 backdrop-blur-md">
+                <div>
+                  <div className="text-[10px] font-semibold tracking-wider text-[hsl(var(--status-gold))] uppercase">
+                    Arena Showcase · {activeBranch.code}
                   </div>
-
-                  <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/75 p-3.5 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
-                    <div>
-                      <div className="text-[11px] font-semibold tracking-wider text-[hsl(var(--status-gold))] uppercase">
-                        Venue Highlight Reel
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-200 sm:text-sm">
-                        24/7 Self-Serve Play · Zero Front-Desk Staff
-                      </div>
-                    </div>
-                    <Link
-                      href="/tables"
-                      className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[hsl(var(--primary-bright))] hover:text-white"
-                    >
-                      Court Radar →
-                    </Link>
+                  <div className="mt-0.5 text-xs font-medium text-[hsl(var(--foreground))]/85">
+                    10 ITTF Courts · 500 Lux
                   </div>
                 </div>
+                <Link
+                  href="/tables"
+                  className="rounded-lg bg-[hsl(var(--card))] px-3 py-1.5 text-xs font-semibold text-[hsl(var(--foreground))] transition hover:bg-[hsl(var(--primary-bright))] hover:text-white"
+                >
+                  Court Radar →
+                </Link>
               </div>
             </div>
           </div>
