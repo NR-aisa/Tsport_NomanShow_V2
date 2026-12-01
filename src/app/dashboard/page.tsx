@@ -297,8 +297,8 @@ export default function PlayerDashboardPage() {
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5">
+          <div className="-mx-1 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
                   {currentUser.membership === "active" ? "Active Member Check-In" : "Monthly Unlimited"}
@@ -324,7 +324,7 @@ export default function PlayerDashboardPage() {
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
+            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-amber-400 uppercase">Walk-In Guest Pass</span>
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold">
@@ -348,7 +348,7 @@ export default function PlayerDashboardPage() {
               </button>
             </div>
 
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
+            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#f9a816] uppercase">VIP Annual Tournament</span>
                 <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-400">
@@ -375,11 +375,17 @@ export default function PlayerDashboardPage() {
         </div>
 
         {/* 3. V1 GAMIFIED ACTION TILES */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {heroTiles.map((tile) => {
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
+          {heroTiles.map((tile, idx) => {
             const Icon = tile.icon;
             return (
-              <Link key={tile.href} href={tile.href} className="atto-card rounded-2xl p-6">
+              <Link
+                key={tile.href}
+                href={tile.href}
+                className={`atto-card rounded-2xl p-4 sm:p-6 ${
+                  idx === heroTiles.length - 1 ? "col-span-2 lg:col-span-1" : ""
+                }`}
+              >
                 <div className="flex items-center justify-between">
                   <div
                     className="flex h-11 w-11 items-center justify-center rounded-xl"
@@ -407,17 +413,17 @@ export default function PlayerDashboardPage() {
 
         {/* 3. INLINE OPEN CHALLENGES + MINI PODIUM */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="atto-card rounded-2xl p-6 lg:col-span-7">
-            <div className="flex items-center justify-between">
-              <div>
+          <div className="atto-card rounded-2xl p-5 sm:p-6 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-widest text-[#f13b60] uppercase">
                   Active Arena Pots
                 </p>
-                <h2 className="font-heading mt-1 text-xl font-bold">
-                  Open 1v1 Challenges (Instant Accept)
+                <h2 className="font-heading mt-1 text-lg font-bold sm:text-xl">
+                  Open 1v1 Challenges
                 </h2>
               </div>
-              <Link href="/challenges/post" className="btn-brand rounded-xl px-4 py-2 text-xs">
+              <Link href="/challenges/post" className="btn-brand shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs">
                 + Post Match
               </Link>
             </div>

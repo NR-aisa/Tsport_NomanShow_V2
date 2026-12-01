@@ -44,7 +44,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]/95 backdrop-blur-md">
-      <div className="arefin-container flex h-20 items-center justify-between gap-3">
+      <div className="arefin-container flex h-16 items-center justify-between gap-3 md:h-20">
         {/* Brand + Live Free Courts Badge */}
         <div className="flex min-w-0 shrink-0 items-center gap-3">
           <Link href="/" className="flex min-w-0 items-center gap-2.5">
@@ -123,7 +123,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setInboxOpen(true)}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
+            className="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
             aria-label="Open notifications inbox"
           >
             <Bell className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setThemeDrawerOpen(true)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))]"
+            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
             aria-label="Open live color studio"
             title="Live Color & Surface Studio"
           >
@@ -149,10 +149,13 @@ export function SiteHeader() {
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
             aria-label="Toggle mobile navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {!mobileOpen && unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[hsl(var(--status-crimson))] sm:hidden" />
+            )}
           </button>
         </div>
       </div>
@@ -160,6 +163,30 @@ export function SiteHeader() {
       {/* Mobile & Tablet Navigation Panel (< 1280px) */}
       {mobileOpen && (
         <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-6 py-5 xl:hidden">
+          <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                setInboxOpen(true);
+              }}
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-xs font-semibold"
+            >
+              <Bell className="h-3.5 w-3.5 text-[hsl(var(--status-crimson))]" />
+              Inbox ({unreadCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                setThemeDrawerOpen(true);
+              }}
+              className="flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-xs font-semibold"
+            >
+              <Palette className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" />
+              Color Studio
+            </button>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             {DESKTOP_LINKS.map((item) => (
               <Link

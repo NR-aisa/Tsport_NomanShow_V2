@@ -126,10 +126,79 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* ============== 1. FULL-BLEED BLENDED CINEMATIC HERO STAGE ============== */}
-      <section className="relative flex min-h-[560px] items-center overflow-hidden border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-16 md:min-h-[640px] md:py-24 lg:min-h-[680px]">
+      {/* ============== 1A. MOBILE & TABLET VIDEO-FIRST HERO (< 1024px) ============== */}
+      <section className="border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] pt-4 pb-8 lg:hidden">
+        <div className="arefin-container space-y-5">
+          {/* Top Video Showcase Stage (with photo layer underneath so visual is instant) */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card))]">
+            <img
+              src="/assets/images/arena_live_rally.jpg"
+              alt="T Sports table tennis rally"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <video
+              src="/assets/videos/arena_highlight.mp4"
+              poster="/assets/images/arena_live_rally.jpg"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="relative z-10 h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+            <div className="absolute right-3 bottom-3 left-3 z-30 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold text-white">
+                <span className="h-2 w-2 rounded-full bg-[hsl(var(--status-live))]" />
+                {freeCount}/{displayTables.length} Courts Free
+              </span>
+              <span className="rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-[hsl(var(--status-gold))]">
+                500 LUX · {activeBranch.code}
+              </span>
+            </div>
+          </div>
+
+          {/* Crisp Visual-First Copy (Zero Paragraph Wall) */}
+          <div className="space-y-3">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
+              24/7 Unmanned Table Tennis
+            </p>
+            <h1 className="font-heading text-[2rem] leading-[1.08] font-bold tracking-tight">
+              Play Anytime.{" "}
+              <span className="text-[hsl(var(--primary-bright))]">Zero Staff.</span>
+            </h1>
+            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+              {activeBranch.name} · 10 ITTF courts · RM {fees.walkInFee.toFixed(0)} Walk-In
+            </p>
+
+            {/* Primary App Action Row */}
+            <div className="grid grid-cols-2 gap-2.5 pt-2">
+              <Link
+                href="/entry"
+                className="btn-brand flex min-h-[46px] items-center justify-center rounded-xl px-4 text-sm"
+              >
+                Enter Arena
+              </Link>
+              <Link
+                href="/plan?mode=walkin"
+                className="btn-brand-outline flex min-h-[46px] items-center justify-center rounded-xl px-4 text-sm"
+              >
+                Walk-In RM {fees.walkInFee.toFixed(0)}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============== 1B. DESKTOP FULL-BLEED BLENDED CINEMA HERO (>= 1024px) ============== */}
+      <section className="relative hidden min-h-[640px] items-center overflow-hidden border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-24 lg:flex lg:min-h-[680px]">
         {/* Full-Section Blended Highlight Video */}
         <div className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src="/assets/images/arena_live_rally.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-55"
+          />
           <video
             src="/assets/videos/arena_highlight.mp4"
             poster="/assets/images/arena_live_rally.jpg"
@@ -137,7 +206,7 @@ export default function HomePage() {
             loop
             muted
             playsInline
-            className="h-full w-full object-cover object-center opacity-70"
+            className="relative h-full w-full object-cover object-center opacity-70"
           />
           {/* Left-to-right readability scrim blending into full canvas */}
           <div
@@ -247,24 +316,26 @@ export default function HomePage() {
       </section>
 
       {/* ============== 2. GAP-PX PRECISION LIVE TELEMETRY TICKER ============== */}
-      <section className="bg-[hsl(var(--surface-section))] py-10" aria-label="Arena specifications at a glance">
+      <section className="bg-[hsl(var(--surface-section))] py-7 lg:py-10" aria-label="Arena specifications at a glance">
         <div className="arefin-container">
-          <div className="gap-px-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="gap-px-grid grid-cols-2 lg:grid-cols-5">
             {[
-              { value: "24/7", label: "UNMANNED ACCESS", accent: "text-[hsl(var(--primary-bright))]" },
-              { value: "10", label: "ITTF COURTS", accent: "text-[hsl(var(--foreground))]" },
-              { value: "0.3s", label: "TURNSTILE QR GATE", accent: "text-[hsl(var(--primary-bright))]" },
-              { value: `RM ${fees.visitFee.toFixed(2)}`, label: "MEMBER PER VISIT", accent: "text-[hsl(var(--status-gold))]" },
-              { value: `${activeBranch.telemetry.lightingLux} Lux`, label: "AUTO SMART LIGHTING", accent: "text-[hsl(var(--status-crimson))]" },
+              { value: "24/7", label: "UNMANNED ACCESS", accent: "text-[hsl(var(--primary-bright))]", hideMobile: false },
+              { value: "10", label: "ITTF COURTS", accent: "text-[hsl(var(--foreground))]", hideMobile: false },
+              { value: "0.3s", label: "TURNSTILE QR GATE", accent: "text-[hsl(var(--primary-bright))]", hideMobile: false },
+              { value: `RM ${fees.visitFee.toFixed(2)}`, label: "MEMBER PER VISIT", accent: "text-[hsl(var(--status-gold))]", hideMobile: false },
+              { value: `${activeBranch.telemetry.lightingLux} Lux`, label: "AUTO SMART LIGHTING", accent: "text-[hsl(var(--status-crimson))]", hideMobile: true },
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="bg-[hsl(var(--card-bg))] p-6 transition-colors hover:bg-[hsl(var(--card-bg-hover))]"
+                className={`bg-[hsl(var(--card-bg))] p-4 sm:p-6 transition-colors hover:bg-[hsl(var(--card-bg-hover))] ${
+                  stat.hideMobile ? "hidden lg:block" : ""
+                }`}
               >
-                <div className={`font-heading text-2xl font-bold md:text-3xl ${stat.accent}`}>
+                <div className={`font-heading text-xl font-bold sm:text-2xl md:text-3xl ${stat.accent}`}>
                   {stat.value}
                 </div>
-                <div className="mt-1 text-[11px] font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
+                <div className="mt-1 text-[10px] font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase sm:text-[11px]">
                   {stat.label}
                 </div>
               </div>
@@ -274,26 +345,26 @@ export default function HomePage() {
       </section>
 
       {/* ============== 2B. TRANSPARENT 3-TIER PRICING MATRIX (LAYER 2) ============== */}
-      <section className="border-t border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-20 md:py-24" id="pricing">
+      <section className="border-t border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-12 md:py-20 lg:py-24" id="pricing">
         <div className="arefin-container">
-          <div className="mx-auto mb-14 max-w-2xl text-center">
+          <div className="mx-auto mb-8 max-w-2xl text-center lg:mb-14">
             <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--status-gold))] uppercase">
               Transparent Dynamic Rates
             </p>
             <h2
-              className="font-heading mt-3 font-bold tracking-tight"
+              className="font-heading mt-2 font-bold tracking-tight lg:mt-3"
               style={{ fontSize: "var(--fs-h2)" }}
             >
               Passes Built for Casual &amp; Competitive Play
             </h2>
-            <p className="mt-3 text-base text-[hsl(var(--muted-foreground))]">
+            <p className="mt-2 hidden text-base text-[hsl(var(--muted-foreground))] sm:block">
               All rates are configurable live per branch. Overstay contractual fine: RM {settings.overstayFineAmount.toFixed(0)}.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
             {/* Walk-In */}
-            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
+            <div className="atto-card flex w-[82%] shrink-0 snap-center flex-col justify-between rounded-2xl p-6 sm:w-[58%] lg:w-auto lg:p-8">
               <div>
                 <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
                   Ad-Hoc Session
@@ -301,31 +372,31 @@ export default function HomePage() {
                 <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
                   Walk-In Guest Pass
                 </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold">
+                <div className="mt-4 flex items-baseline gap-2 lg:mt-5">
+                  <span className="font-heading text-3xl font-bold lg:text-4xl">
                     RM {fees.walkInFee.toFixed(0)}
                   </span>
                   <span className="text-sm text-[hsl(var(--muted-foreground))]">
                     / {settings.walkInDurationMinutes / 60} hours
                   </span>
                 </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Instant DuitNow QR or Card entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Full 500 Lux court access</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Digital scoreboard &amp; 1500 XP start</li>
+                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Instant DuitNow QR or Card entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Full 500 Lux court access</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Digital scoreboard &amp; 1500 XP start</li>
                 </ul>
               </div>
               <Link
                 href="/plan?mode=walkin"
-                className="btn-brand-outline mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+                className="btn-brand-outline mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm lg:mt-8"
               >
                 Book Walk-In Pass
               </Link>
             </div>
 
             {/* Monthly Unlimited (Most Popular) */}
-            <div className="atto-card relative flex flex-col justify-between rounded-2xl !border-2 !border-[hsl(var(--status-gold))] p-8">
-              <span className="absolute -top-3.5 left-8 rounded-full bg-[hsl(var(--status-gold))] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase">
+            <div className="atto-card relative flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-2xl !border-2 !border-[hsl(var(--status-gold))] p-6 sm:w-[60%] lg:w-auto lg:p-8">
+              <span className="absolute -top-3.5 left-6 rounded-full bg-[hsl(var(--status-gold))] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase lg:left-8">
                 Most Popular · ~90 sen / day
               </span>
               <div>
@@ -335,31 +406,31 @@ export default function HomePage() {
                 <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
                   Monthly Membership
                 </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-[hsl(var(--status-gold))]">
+                <div className="mt-4 flex items-baseline gap-2 lg:mt-5">
+                  <span className="font-heading text-3xl font-bold text-[hsl(var(--status-gold))] lg:text-4xl">
                     RM {fees.monthlyFee.toFixed(0)}
                   </span>
                   <span className="text-sm text-[hsl(var(--muted-foreground))]">
                     / month + RM {fees.visitFee.toFixed(2)} / visit
                   </span>
                 </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Unlimited 24/7 turnstile entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Free DHS paddle &amp; 3-star ball rentals</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> 50% Happy Hour &amp; full XP Challenges</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Priority Champion Bidding queue</li>
+                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> Unlimited 24/7 turnstile entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> Free DHS paddle &amp; 3-star ball rentals</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> 50% Happy Hour &amp; full XP Challenges</li>
+                  <li className="hidden items-center gap-2.5 sm:flex"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> Priority Champion Bidding queue</li>
                 </ul>
               </div>
               <Link
                 href="/plan?mode=membership"
-                className="btn-brand mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+                className="btn-brand mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm lg:mt-8"
               >
                 Join Membership
               </Link>
             </div>
 
             {/* VIP Annual */}
-            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
+            <div className="atto-card flex w-[82%] shrink-0 snap-center flex-col justify-between rounded-2xl p-6 sm:w-[58%] lg:w-auto lg:p-8">
               <div>
                 <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-crimson))] uppercase">
                   Pro &amp; League Tier
@@ -367,24 +438,24 @@ export default function HomePage() {
                 <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
                   Annual VIP Tournament
                 </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold">
+                <div className="mt-4 flex items-baseline gap-2 lg:mt-5">
+                  <span className="font-heading text-3xl font-bold lg:text-4xl">
                     RM {fees.vipAnnualFee.toFixed(0)}
                   </span>
                   <span className="text-sm text-[hsl(var(--muted-foreground))]">
                     / year (Save RM 230)
                   </span>
                 </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Everything in Monthly Unlimited</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Dedicated smart gear locker</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> 5 free guest passes every month</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Official jersey &amp; tournament entries</li>
+                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Everything in Monthly Unlimited</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Dedicated smart gear locker</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> 5 free guest passes every month</li>
+                  <li className="hidden items-center gap-2.5 sm:flex"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Official jersey &amp; tournament entries</li>
                 </ul>
               </div>
               <Link
                 href="/plan?mode=vip"
-                className="btn-brand-outline mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+                className="btn-brand-outline mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm lg:mt-8"
               >
                 Choose VIP Annual
               </Link>
@@ -394,9 +465,9 @@ export default function HomePage() {
       </section>
 
       {/* ============== 3. HOW "NO MAN SHOW" WORKS (STADIUM FROST + FOLDABLE STICKY DECK) ============== */}
-      <section className="contrast-band border-y border-[hsl(var(--hairline))] py-20 md:py-28" id="how-it-works">
+      <section className="contrast-band border-y border-[hsl(var(--hairline))] py-14 md:py-24 lg:py-28" id="how-it-works">
         <div className="arefin-container">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-10 max-w-3xl text-center lg:mb-14">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#1051d4] uppercase">
               Autonomous 4-Step Experience
             </p>
@@ -406,7 +477,7 @@ export default function HomePage() {
             >
               How <span className="keyword-hover text-[#1051d4]">&ldquo;No Man Show&rdquo;</span> Works
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[hsl(var(--muted-foreground))]">
+            <p className="mt-3 hidden text-base leading-relaxed text-[hsl(var(--muted-foreground))] sm:block">
               The web app is your receptionist, gate key, light switch, and referee—designed so you spend zero seconds waiting.
             </p>
           </div>
@@ -429,11 +500,11 @@ export default function HomePage() {
                     borderColor: item.cardStyle.border,
                   }}
                 >
-                  <div className="flex flex-col justify-between p-8 md:p-10">
+                  <div className="flex flex-col justify-between p-6 md:p-10">
                     <div>
                       <div className="flex items-center gap-3">
                         <span
-                          className="font-heading text-3xl font-bold"
+                          className="font-heading text-2xl font-bold md:text-3xl"
                           style={{ color: item.cardStyle.tagColor }}
                         >
                           {item.step}
@@ -445,24 +516,24 @@ export default function HomePage() {
                           {item.tag}
                         </span>
                       </div>
-                      <h3 className="font-heading mt-3 text-2xl font-bold md:text-3xl">
+                      <h3 className="font-heading mt-2 text-xl font-bold md:mt-3 md:text-3xl">
                         {item.title}
                       </h3>
                       <p
-                        className="mt-3 max-w-xl text-sm leading-relaxed md:text-base"
+                        className="mt-2 line-clamp-2 max-w-xl text-sm leading-relaxed sm:line-clamp-none md:mt-3 md:text-base"
                         style={{ color: item.cardStyle.muted }}
                       >
                         {item.desc}
                       </p>
                     </div>
 
-                    <div className="mt-8 flex flex-wrap items-end justify-between gap-6 border-t pt-6" style={{ borderColor: item.cardStyle.border }}>
-                      <div className="flex gap-8">
+                    <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t pt-4 md:mt-8 md:gap-6 md:pt-6" style={{ borderColor: item.cardStyle.border }}>
+                      <div className="flex gap-6 md:gap-8">
                         {item.stats.map((st) => (
                           <div key={st.label}>
-                            <div className="font-heading text-xl font-bold">{st.value}</div>
+                            <div className="font-heading text-lg font-bold md:text-xl">{st.value}</div>
                             <div
-                              className="text-[11px] font-semibold tracking-wider uppercase"
+                              className="text-[10px] font-semibold tracking-wider uppercase md:text-[11px]"
                               style={{ color: item.cardStyle.muted }}
                             >
                               {st.label}
@@ -480,7 +551,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="relative min-h-[240px]">
+                  <div className="order-first relative min-h-[190px] md:order-last md:min-h-[240px]">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -496,9 +567,9 @@ export default function HomePage() {
       </section>
 
       {/* ============== 4. "ARE YOU FEELING THE ENERGY?" VIBE & CULTURE BENTO ============== */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-24 lg:py-28">
         <div className="arefin-container">
-          <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-3 md:mb-12 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--status-crimson))] uppercase">
                 Arena Atmosphere
@@ -521,7 +592,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {[
               {
                 img: "/assets/images/arena_live_rally.jpg",
@@ -545,7 +616,7 @@ export default function HomePage() {
                 body: "Members unlock complimentary gear lockers on check-in—show up straight from work or at 2 AM.",
               },
             ].map((card) => (
-              <article key={card.title} className="atto-card overflow-hidden rounded-2xl">
+              <article key={card.title} className="atto-card w-[82%] shrink-0 snap-center overflow-hidden rounded-2xl sm:w-[58%] md:w-auto">
                 <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={card.img}
@@ -745,9 +816,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
+            <div className="-mx-2 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-2 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-7">
               {podium.map((p, idx) => (
-                <div key={p.id} className="atto-card flex flex-col items-center rounded-2xl p-6 text-center">
+                <div key={p.id} className="atto-card flex w-[72%] shrink-0 snap-center flex-col items-center rounded-2xl p-6 text-center sm:w-auto">
                   <span
                     className={`mb-3 rounded-full px-3 py-1 text-[11px] font-bold uppercase ${
                       idx === 0
