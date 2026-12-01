@@ -75,14 +75,14 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop Nav (>= 1024px) */}
-        <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Main navigation">
+        <nav className="hidden items-center gap-3.5 lg:flex xl:gap-4" aria-label="Main navigation">
           {DESKTOP_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`text-[13px] font-medium whitespace-nowrap transition-colors ${
                   active
                     ? "text-[hsl(var(--primary-bright))]"
                     : "text-[hsl(var(--foreground))]/85 hover:text-[hsl(var(--primary-bright))]"
@@ -95,8 +95,8 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Utility + Dual-CTA Pill */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <div className="hidden max-w-[170px] items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 py-1.5 xl:flex">
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div className="hidden max-w-[138px] items-center gap-1 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2 py-1.5 2xl:flex">
             <Building2 className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--primary-bright))]" />
             <select
               value={activeBranchId}
@@ -106,7 +106,7 @@ export function SiteHeader() {
             >
               {branches.map((b) => (
                 <option key={b.id} value={b.id} className="bg-slate-900 text-white">
-                  {b.name}
+                  {b.code}
                 </option>
               ))}
             </select>

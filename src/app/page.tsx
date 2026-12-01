@@ -36,7 +36,7 @@ const HOW_IT_WORKS_STEPS = [
     ],
     ctaLabel: "Select a Pass",
     href: "/plan",
-    image: "/assets/images/arena_table_equipment.jpg",
+    image: "/assets/images/arena_modern_courts.jpg",
     cardStyle: {
       bg: "#FFFFFF",
       text: "#0B1120",
@@ -56,7 +56,7 @@ const HOW_IT_WORKS_STEPS = [
     ],
     ctaLabel: "Preview Gate Pass",
     href: "/pass",
-    image: "/assets/images/arena_live_rally.jpg",
+    image: "/assets/images/arena_table_equipment.jpg",
     cardStyle: {
       bg: "#1E293B",
       text: "#F8FAFC",
@@ -96,7 +96,7 @@ const HOW_IT_WORKS_STEPS = [
     ],
     ctaLabel: "Explore Challenges",
     href: "/challenges",
-    image: "/assets/images/arena_live_rally.jpg",
+    image: "/assets/images/arena_championship_rally.jpg",
     cardStyle: {
       bg: "#090D16",
       text: "#F8FAFC",
@@ -209,38 +209,31 @@ export default function HomePage() {
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/25" />
 
-                  {/* Top Live HUD Strip */}
+                  {/* Honest Showcase Caption Overlay (No Fake Live Scoreboard) */}
                   <div className="absolute top-3 right-3 left-3 flex items-center justify-between sm:top-4 sm:right-4 sm:left-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md sm:px-3 sm:text-[11px]">
-                      <span className="h-2 w-2 rounded-full bg-[hsl(var(--primary-bright))]" />
-                      LIVE ARENA FEED
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md sm:text-[11px]">
+                      ARENA SHOWCASE · 3 DAMANSARA
                     </span>
-                    <span className="rounded-full bg-black/70 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300 backdrop-blur-md sm:px-3 sm:text-[11px]">
-                      {activeBranch.telemetry.lightingLux} LUX · {activeBranch.telemetry.tempC}°C
+                    <span className="rounded-full bg-black/75 px-3 py-1 font-mono text-[10px] font-medium text-slate-200 backdrop-blur-md sm:text-[11px]">
+                      10 ITTF COURTS · 500 LUX
                     </span>
                   </div>
 
-                  {/* Bottom Match Telemetry Overlay */}
-                  <div className="absolute right-3 bottom-3 left-3 rounded-2xl border border-white/15 bg-black/75 p-3 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
-                    <div className="flex items-center justify-between text-[11px] text-slate-300 sm:text-xs">
-                      <span className="font-semibold text-[hsl(var(--primary-bright))]">
-                        TABLE 04 · AI RALLY TRACKING
-                      </span>
-                      <span className="font-mono">SET 3 · 45m</span>
-                    </div>
-                    <div className="mt-1.5 flex items-center justify-between sm:mt-2">
-                      <div className="flex items-center gap-2">
-                        <img
-                          src="/assets/images/avatars/dp_amir.png"
-                          alt="Amir Hassan"
-                          className="h-7 w-7 rounded-full border border-[hsl(var(--primary-bright))] object-cover sm:h-8 sm:w-8"
-                        />
-                        <span className="text-xs font-semibold sm:text-sm">Amir vs Priya</span>
+                  <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/75 p-3.5 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
+                    <div>
+                      <div className="text-[11px] font-semibold tracking-wider text-[hsl(var(--primary-bright))] uppercase">
+                        Venue Highlight Reel
                       </div>
-                      <span className="font-heading text-lg font-bold tracking-tight text-[hsl(var(--primary-bright))] sm:text-xl">
-                        14 — 11
-                      </span>
+                      <div className="mt-0.5 text-xs text-slate-200 sm:text-sm">
+                        24/7 Self-Serve Play · Zero Front-Desk Staff
+                      </div>
                     </div>
+                    <Link
+                      href="/tables"
+                      className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#19bd52] hover:text-black"
+                    >
+                      Court Radar →
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -272,6 +265,126 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============== 2B. TRANSPARENT 3-TIER PRICING MATRIX (LAYER 2) ============== */}
+      <section className="border-t border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-20 md:py-24" id="pricing">
+        <div className="arefin-container">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
+              Transparent Dynamic Rates
+            </p>
+            <h2
+              className="font-heading mt-3 font-bold tracking-tight"
+              style={{ fontSize: "var(--fs-h2)" }}
+            >
+              Passes Built for Casual &amp; Competitive Play
+            </h2>
+            <p className="mt-3 text-base text-[hsl(var(--muted-foreground))]">
+              All rates are configurable live per branch. Overstay contractual fine: RM {settings.overstayFineAmount.toFixed(0)}.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {/* Walk-In */}
+            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
+              <div>
+                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
+                  Ad-Hoc Session
+                </p>
+                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
+                  Walk-In Guest Pass
+                </h3>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="font-heading text-4xl font-bold">
+                    RM {fees.walkInFee.toFixed(0)}
+                  </span>
+                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
+                    / {settings.walkInDurationMinutes / 60} hours
+                  </span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Instant DuitNow QR or Card entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Full 500 Lux court access</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Digital scoreboard &amp; 1500 XP start</li>
+                </ul>
+              </div>
+              <Link
+                href="/plan?mode=walkin"
+                className="btn-brand-outline mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+              >
+                Book Walk-In Pass
+              </Link>
+            </div>
+
+            {/* Monthly Unlimited (Most Popular) */}
+            <div className="atto-card relative flex flex-col justify-between rounded-2xl !border-2 !border-[#14bb3e] p-8 shadow-xl">
+              <span className="absolute -top-3.5 left-8 rounded-full bg-[#14bb3e] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase">
+                Most Popular · ~90 sen / day
+              </span>
+              <div>
+                <p className="text-xs font-semibold tracking-widest text-[#079a14] uppercase">
+                  24/7 Unlimited Access
+                </p>
+                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
+                  Monthly Membership
+                </h3>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="font-heading text-4xl font-bold text-[#079a14]">
+                    RM {fees.monthlyFee.toFixed(0)}
+                  </span>
+                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
+                    / month + RM {fees.visitFee.toFixed(2)} / visit
+                  </span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Unlimited 24/7 turnstile entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Free DHS paddle &amp; 3-star ball rentals</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 50% Happy Hour &amp; full XP Challenges</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Priority Champion Bidding queue</li>
+                </ul>
+              </div>
+              <Link
+                href="/plan?mode=membership"
+                className="btn-brand mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+              >
+                Join Membership
+              </Link>
+            </div>
+
+            {/* VIP Annual */}
+            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
+              <div>
+                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
+                  Pro &amp; League Tier
+                </p>
+                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
+                  Annual VIP Tournament
+                </h3>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="font-heading text-4xl font-bold">
+                    RM {fees.vipAnnualFee.toFixed(0)}
+                  </span>
+                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
+                    / year (Save RM 230)
+                  </span>
+                </div>
+                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Everything in Monthly Unlimited</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Dedicated smart gear locker</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 5 free guest passes every month</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Official jersey &amp; tournament entries</li>
+                </ul>
+              </div>
+              <Link
+                href="/plan?mode=vip"
+                className="btn-brand-outline mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
+              >
+                Choose VIP Annual
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -413,13 +526,13 @@ export default function HomePage() {
                 body: "Every court uses tournament-grade matte surfaces with automated overhead broadcast lighting.",
               },
               {
-                img: "/assets/images/arena_match_intensity.jpg",
+                img: "/assets/images/arena_tournament_hall.jpg",
                 tag: "COMPETITIVE LADDER",
                 title: "XP Wagers & Mortal Kombat Match Reveals",
                 body: "Challenge players on neighboring tables for 200 or 500 XP and light up the 55\" TV wall.",
               },
               {
-                img: "/assets/images/arena_table_equipment.jpg",
+                img: "/assets/images/arena_paddles_closeup.jpg",
                 tag: "ZERO GEAR NEEDED",
                 title: "Complimentary DHS Paddles & 3-Star Balls",
                 body: "Members unlock complimentary gear lockers on check-in—show up straight from work or at 2 AM.",
@@ -546,126 +659,6 @@ export default function HomePage() {
                 </div>
               </div>
             )}
-          </div>
-        </div>
-      </section>
-
-      {/* ============== 6. TRANSPARENT 3-TIER PRICING MATRIX (STADIUM FROST CONTRAST) ============== */}
-      <section className="contrast-band py-20 md:py-28" id="pricing">
-        <div className="arefin-container">
-          <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#0f963d] uppercase">
-              Transparent Dynamic Rates
-            </p>
-            <h2
-              className="font-heading mt-3 font-bold tracking-tight"
-              style={{ fontSize: "var(--fs-h2)" }}
-            >
-              Passes Built for Casual &amp; Competitive Play
-            </h2>
-            <p className="mt-3 text-base text-[hsl(var(--muted-foreground))]">
-              All rates are configurable live per branch. Overstay contractual fine: RM {settings.overstayFineAmount.toFixed(0)}.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {/* Walk-In */}
-            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
-                  Ad-Hoc Session
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
-                  Walk-In Guest Pass
-                </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold">
-                    RM {fees.walkInFee.toFixed(0)}
-                  </span>
-                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
-                    / {settings.walkInDurationMinutes / 60} hours
-                  </span>
-                </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Instant DuitNow QR or Card entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Full 500 Lux court access</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Digital scoreboard &amp; 1500 XP start</li>
-                </ul>
-              </div>
-              <Link
-                href="/plan?mode=walkin"
-                className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#14bb3e] hover:text-[#079a14]"
-              >
-                Book Walk-In Pass
-              </Link>
-            </div>
-
-            {/* Monthly Unlimited (Most Popular) */}
-            <div className="atto-card relative flex flex-col justify-between rounded-2xl !border-2 !border-[#14bb3e] p-8 shadow-xl">
-              <span className="absolute -top-3.5 left-8 rounded-full bg-[#14bb3e] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase">
-                Most Popular · ~90 sen / day
-              </span>
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-[#079a14] uppercase">
-                  24/7 Unlimited Access
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
-                  Monthly Membership
-                </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-[#079a14]">
-                    RM {fees.monthlyFee.toFixed(0)}
-                  </span>
-                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
-                    / month + RM {fees.visitFee.toFixed(2)} / visit
-                  </span>
-                </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Unlimited 24/7 turnstile entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Free DHS paddle &amp; 3-star ball rentals</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 50% Happy Hour &amp; full XP Challenges</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Priority Champion Bidding queue</li>
-                </ul>
-              </div>
-              <Link
-                href="/plan?mode=membership"
-                className="btn-brand mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm"
-              >
-                Join Membership
-              </Link>
-            </div>
-
-            {/* VIP Annual */}
-            <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
-                  Pro &amp; League Tier
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
-                  Annual VIP Tournament
-                </h3>
-                <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold">
-                    RM {fees.vipAnnualFee.toFixed(0)}
-                  </span>
-                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
-                    / year (Save RM 230)
-                  </span>
-                </div>
-                <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Everything in Monthly Unlimited</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Dedicated smart gear locker</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 5 free guest passes every month</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Official jersey &amp; tournament entries</li>
-                </ul>
-              </div>
-              <Link
-                href="/plan?mode=vip"
-                className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-xl border border-black/15 px-5 py-3 text-sm font-semibold transition hover:border-[#14bb3e] hover:text-[#079a14]"
-              >
-                Choose VIP Annual
-              </Link>
-            </div>
           </div>
         </div>
       </section>

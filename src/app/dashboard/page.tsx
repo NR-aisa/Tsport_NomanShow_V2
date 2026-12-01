@@ -32,6 +32,9 @@ export default function PlayerDashboardPage() {
     currentUser,
     players,
     activeBranch,
+    getEffectiveFees,
+    settings,
+    setSelectedPlan,
     tables,
     activeTableId,
     sessionSecondsRemaining,
@@ -43,6 +46,8 @@ export default function PlayerDashboardPage() {
     acceptChallenge,
     adjustPlayerXp,
   } = useArena();
+
+  const fees = getEffectiveFees();
 
   const [chestOpened, setChestOpened] = useState(false);
   const [challengeErr, setChallengeErr] = useState("");
@@ -273,7 +278,103 @@ export default function PlayerDashboardPage() {
           </div>
         </div>
 
-        {/* 2. V1 GAMIFIED ACTION TILES */}
+        {/* 2. SECOND LAYER: PRICING STATEMENT & INSTANT CHECK-IN */}
+        <div className="atto-card rounded-3xl p-6 md:p-8">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold tracking-widest text-[#19bd52] uppercase">
+                Layer 2 · Dynamic Pricing Statement &amp; Check-In
+              </p>
+              <h2 className="font-heading mt-1 text-2xl font-bold">
+                Choose Your Pass &amp; Check In Now
+              </h2>
+              <p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">
+                Rates update dynamically per branch ({activeBranch.name}). Overstay fine policy: RM {settings.overstayFineAmount.toFixed(0)}.
+              </p>
+            </div>
+            <Link href="/plan" className="text-xs font-semibold text-[#19bd52] hover:underline">
+              Compare All Plan Details →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-[#19bd52]/50 bg-[hsl(var(--surface-section))] p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#19bd52] uppercase">
+                  {currentUser.membership === "active" ? "Active Member Check-In" : "Monthly Unlimited"}
+                </span>
+                <span className="rounded-full bg-[#19bd52]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#19bd52]">
+                  ~90 sen / day
+                </span>
+              </div>
+              <div className="font-heading mt-3 text-2xl font-bold">
+                RM {currentUser.membership === "active" ? fees.visitFee.toFixed(2) : fees.monthlyFee.toFixed(0)}
+                <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
+                  {currentUser.membership === "active" ? "/ visit" : `/ mo + RM ${fees.visitFee.toFixed(2)}/visit`}
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setSelectedPlan("membership");
+                  router.push("/payment");
+                }}
+                className="btn-brand mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
+              >
+                {currentUser.membership === "active" ? `Check In (RM ${fees.visitFee.toFixed(2)})` : "Join & Check In"}
+              </button>
+            </div>
+
+            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-amber-400 uppercase">Walk-In Guest Pass</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold">
+                  {settings.walkInDurationMinutes / 60} Hours
+                </span>
+              </div>
+              <div className="font-heading mt-3 text-2xl font-bold">
+                RM {fees.walkInFee.toFixed(0)}
+                <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
+                  / single session
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setSelectedPlan("walkin");
+                  router.push("/payment");
+                }}
+                className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
+              >
+                Walk-In Check-In (RM {fees.walkInFee.toFixed(0)})
+              </button>
+            </div>
+
+            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#f9a816] uppercase">VIP Annual Tournament</span>
+                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-400">
+                  Save RM 230
+                </span>
+              </div>
+              <div className="font-heading mt-3 text-2xl font-bold">
+                RM {fees.vipAnnualFee.toFixed(0)}
+                <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
+                  / year
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  setSelectedPlan("vip");
+                  router.push("/payment");
+                }}
+                className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
+              >
+                Upgrade to VIP
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. V1 GAMIFIED ACTION TILES */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {heroTiles.map((tile) => {
             const Icon = tile.icon;
