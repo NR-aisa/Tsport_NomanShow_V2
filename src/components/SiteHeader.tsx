@@ -74,8 +74,8 @@ export function SiteHeader() {
           </span>
         </div>
 
-        {/* Desktop Nav (>= 1024px) */}
-        <nav className="hidden items-center gap-3.5 lg:flex xl:gap-4" aria-label="Main navigation">
+        {/* Desktop Nav (>= 1280px so 1024px tablet/small laptop keeps full CTA pill unclipped) */}
+        <nav className="hidden items-center gap-3.5 xl:flex xl:gap-4" aria-label="Main navigation">
           {DESKTOP_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -149,7 +149,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
             aria-label="Toggle mobile navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -157,9 +157,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Navigation Panel (< 1024px) */}
+      {/* Mobile & Tablet Navigation Panel (< 1280px) */}
       {mobileOpen && (
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-6 py-5 lg:hidden">
+        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-6 py-5 xl:hidden">
           <div className="grid grid-cols-2 gap-2">
             {DESKTOP_LINKS.map((item) => (
               <Link
