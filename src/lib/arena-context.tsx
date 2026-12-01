@@ -24,7 +24,7 @@ import {
   XpLoan,
 } from "@/data/arena-data";
 
-export type ThemePresetId = "arefin-dark" | "arefin-light" | "slate-crimson";
+export type ThemePresetId = "arena-dark" | "arena-light" | "slate-crimson";
 
 export interface CustomColors {
   primaryBright: string;
@@ -142,23 +142,23 @@ interface ArenaContextValue {
 const ArenaContext = createContext<ArenaContextValue | null>(null);
 
 const PRESET_DEFAULTS: Record<ThemePresetId, CustomColors> = {
-  "arefin-dark": {
-    primaryBright: "#14bb3e",
-    primaryDarker: "#079a14",
-    canvasBg: "#0c0f14",
-    cardBg: "#131926",
+  "arena-dark": {
+    primaryBright: "#19bd52",
+    primaryDarker: "#0f963d",
+    canvasBg: "#0b0e14",
+    cardBg: "#161b26",
   },
-  "arefin-light": {
-    primaryBright: "#14bb3e",
-    primaryDarker: "#079a14",
-    canvasBg: "#f5f9f6",
+  "arena-light": {
+    primaryBright: "#18b34e",
+    primaryDarker: "#0c8c38",
+    canvasBg: "#f5f7fa",
     cardBg: "#ffffff",
   },
   "slate-crimson": {
-    primaryBright: "#ed3b5f",
-    primaryDarker: "#d4163c",
-    canvasBg: "#0e1118",
-    cardBg: "#171c29",
+    primaryBright: "#f13b60",
+    primaryDarker: "#d61a40",
+    canvasBg: "#0b0d14",
+    cardBg: "#171b28",
   },
 };
 
@@ -193,7 +193,7 @@ function hexToHslTuple(hex: string): string {
 }
 
 export function ArenaProvider({ children }: { children: React.ReactNode }) {
-  const [themePreset, setThemePresetState] = useState<ThemePresetId>("arefin-dark");
+  const [themePreset, setThemePresetState] = useState<ThemePresetId>("arena-dark");
   const [customColors, setCustomColors] = useState<CustomColors | null>(null);
   const [themeDrawerOpen, setThemeDrawerOpen] = useState(false);
 

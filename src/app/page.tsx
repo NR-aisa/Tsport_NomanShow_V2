@@ -38,11 +38,11 @@ const HOW_IT_WORKS_STEPS = [
     href: "/plan",
     image: "/assets/images/arena_table_equipment.jpg",
     cardStyle: {
-      bg: "#FAF6EE",
-      text: "#0B0E14",
+      bg: "#FFFFFF",
+      text: "#0B1120",
       muted: "#475569",
-      border: "rgba(0,0,0,0.12)",
-      tagColor: "#079a14",
+      border: "rgba(15,23,42,0.10)",
+      tagColor: "#0f963d",
     },
   },
   {
@@ -58,11 +58,11 @@ const HOW_IT_WORKS_STEPS = [
     href: "/pass",
     image: "/assets/images/arena_live_rally.jpg",
     cardStyle: {
-      bg: "#E8F5E9",
-      text: "#0B2912",
-      muted: "#2d5234",
-      border: "rgba(11,41,18,0.14)",
-      tagColor: "#079a14",
+      bg: "#1E293B",
+      text: "#F8FAFC",
+      muted: "#94A3B8",
+      border: "rgba(255,255,255,0.14)",
+      tagColor: "#f9a816",
     },
   },
   {
@@ -78,10 +78,10 @@ const HOW_IT_WORKS_STEPS = [
     href: "/tables",
     image: "/assets/images/arena_match_intensity.jpg",
     cardStyle: {
-      bg: "#14bb3e",
+      bg: "#19bd52",
       text: "#051409",
       muted: "#072610",
-      border: "rgba(0,0,0,0.18)",
+      border: "rgba(0,0,0,0.16)",
       tagColor: "#051409",
     },
   },
@@ -98,11 +98,11 @@ const HOW_IT_WORKS_STEPS = [
     href: "/challenges",
     image: "/assets/images/arena_live_rally.jpg",
     cardStyle: {
-      bg: "#0B1733",
+      bg: "#090D16",
       text: "#F8FAFC",
       muted: "#94A3B8",
       border: "rgba(255,255,255,0.14)",
-      tagColor: "#14bb3e",
+      tagColor: "#f13b60",
     },
   },
 ];
@@ -276,40 +276,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== 3. HOW "NO MAN SHOW" WORKS (MINT CONTRAST + STICKY-STACK DECK) ============== */}
-      <section className="mint-band border-y border-[hsl(var(--hairline))] py-20 md:py-28" id="how-it-works">
+      {/* ============== 3. HOW "NO MAN SHOW" WORKS (STADIUM FROST + FOLDABLE STICKY DECK) ============== */}
+      <section className="contrast-band border-y border-[hsl(var(--hairline))] py-20 md:py-28" id="how-it-works">
         <div className="arefin-container">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#079a14] uppercase">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#0f963d] uppercase">
               Autonomous 4-Step Experience
             </p>
             <h2
               className="font-heading mt-3 font-bold tracking-tight"
               style={{ fontSize: "var(--fs-h2)", lineHeight: 1.18 }}
             >
-              How <span className="keyword-hover text-[#079a14]">&ldquo;No Man Show&rdquo;</span> Works
+              How <span className="keyword-hover text-[#0f963d]">&ldquo;No Man Show&rdquo;</span> Works
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[hsl(var(--muted-foreground))]">
               The web app is your receptionist, gate key, light switch, and referee—designed so you spend zero seconds waiting.
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="sss-stack">
             {HOW_IT_WORKS_STEPS.map((item, idx) => (
               <div
                 key={item.step}
-                className="lg:sticky"
-                style={{ top: `${92 + idx * 18}px`, zIndex: idx + 1 }}
+                className="sss-sticky-wrapper"
+                style={{
+                  ["--sss-top" as string]: `${92 + idx * 20}px`,
+                  zIndex: idx + 1,
+                }}
               >
                 <article
-                  className="grid grid-cols-1 overflow-hidden rounded-3xl border shadow-lg lg:grid-cols-12"
+                  className="sss-card grid grid-cols-1 border md:grid-cols-2"
                   style={{
                     backgroundColor: item.cardStyle.bg,
                     color: item.cardStyle.text,
                     borderColor: item.cardStyle.border,
                   }}
                 >
-                  <div className="flex flex-col justify-between p-8 md:p-10 lg:col-span-7">
+                  <div className="flex flex-col justify-between p-8 md:p-10">
                     <div>
                       <div className="flex items-center gap-3">
                         <span
@@ -352,7 +355,7 @@ export default function HomePage() {
                       </div>
                       <Link
                         href={item.href}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-black/90 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#079a14]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-black/90 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f963d]"
                       >
                         {item.ctaLabel}
                         <ArrowRight className="h-4 w-4" />
@@ -360,7 +363,7 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="relative min-h-[240px] lg:col-span-5">
+                  <div className="relative min-h-[240px]">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -547,11 +550,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== 6. TRANSPARENT 3-TIER PRICING MATRIX (MINT CONTRAST) ============== */}
-      <section className="mint-band py-20 md:py-28" id="pricing">
+      {/* ============== 6. TRANSPARENT 3-TIER PRICING MATRIX (STADIUM FROST CONTRAST) ============== */}
+      <section className="contrast-band py-20 md:py-28" id="pricing">
         <div className="arefin-container">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#079a14] uppercase">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#0f963d] uppercase">
               Transparent Dynamic Rates
             </p>
             <h2

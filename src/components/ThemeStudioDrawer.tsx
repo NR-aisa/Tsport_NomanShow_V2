@@ -5,9 +5,9 @@ import { Check, Copy, Palette, RotateCcw, X } from "lucide-react";
 import { ThemePresetId, useArena } from "@/lib/arena-context";
 
 const PRESETS: { id: ThemePresetId; name: string; subtitle: string; sw: [string, string, string] }[] = [
-  { id: "arefin-dark", name: "Arefin Slate Dark", subtitle: "Approved Cool Slate + 2 Greens", sw: ["#0c0f14", "#14bb3e", "#079a14"] },
-  { id: "arefin-light", name: "Arefin Mint Light", subtitle: "Clean White + Mint Contrast", sw: ["#f5f9f6", "#14bb3e", "#079a14"] },
-  { id: "slate-crimson", name: "Arena Crimson", subtitle: "Tournament Slate + Coral Red", sw: ["#0e1118", "#ed3b5f", "#d4163c"] },
+  { id: "arena-dark", name: "Midnight Stadium", subtitle: "Obsidian Slate + Volt/Gold/Crimson", sw: ["#0b0e14", "#19bd52", "#f9a816"] },
+  { id: "arena-light", name: "Day Arena Frost", subtitle: "Clean Athletic White + Slate", sw: ["#f5f7fa", "#18b34e", "#0c8c38"] },
+  { id: "slate-crimson", name: "VS Crimson Arena", subtitle: "Tournament Slate + Coral Red", sw: ["#0b0d14", "#f13b60", "#f9a816"] },
 ];
 
 export function ThemeStudioDrawer() {

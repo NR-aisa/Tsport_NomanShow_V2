@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="arefin-dark"
+      data-theme="arena-dark"
       className={`${ubuntu.variable} ${poppins.variable}`}
     >
       <body className="min-h-screen antialiased">

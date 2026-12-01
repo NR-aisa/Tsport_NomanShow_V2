@@ -1,120 +1,122 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   T SPORTS — NO MAN SHOW V2 :: DR. AREFIN APPROVED DESIGN TOKEN SYSTEM
+   T SPORTS — NO MAN SHOW V2 :: SPORTS-GAMIFIED DESIGN TOKEN SYSTEM
    ----------------------------------------------------------------------------
-   Adopted from Dr. Arefin Project (src/index.css, 01-design-system.md)
-   with Cool Slate elevation ladder, Two-Greens-Only accent rule,
-   alternating .mint-band contrast, Atto 5px left-border card hover,
-   Dual-CTA pill, Sticky-Stack deck, and fluid clamp() typography.
+   Combines Dr. Arefin's Cool Slate elevation ladder, 0-shift Atto card hovers,
+   Dual-CTA pill, and pure-CSS sticky-stack deck with an athletic, gamified
+   sports-arena palette (Midnight Stadium Slate + Emerald + Gold + Crimson).
    ============================================================================ */
 
 :root,
-[data-theme="arefin-dark"] {
-  /* Cool Slate Blue Elevation Ladder (HSL) */
-  --background: 220 20% 6%;
-  --surface-section: 220 15% 9%;
-  --card: 220 18% 14%;
-  --card-bg: 222 30% 11%;
-  --card-bg-hover: 222 26% 16%;
-  --popover: 220 14% 17%;
-  --background-deepest: 220 30% 4%;
+[data-theme="arena-dark"] {
+  /* Midnight Stadium Slate Elevation Ladder */
+  --background: 222 28% 6%;
+  --surface-section: 222 24% 10%;
+  --card: 222 22% 14%;
+  --card-bg: 222 26% 12%;
+  --card-bg-hover: 222 24% 17%;
+  --popover: 222 20% 16%;
+  --background-deepest: 224 32% 4%;
 
-  --foreground: 0 0% 95%;
-  --card-foreground: 0 0% 95%;
-  --muted-foreground: 220 8% 67%;
-  --border: 220 15% 20%;
+  --foreground: 210 40% 98%;
+  --card-foreground: 210 40% 98%;
+  --muted-foreground: 218 14% 68%;
+  --border: 220 20% 20%;
   --card-border: 220 20% 22%;
-  --card-border-hover: 220 22% 28%;
-  --hairline: 160 12% 22%;
+  --card-border-hover: 142 60% 42%;
+  --hairline: 220 18% 20%;
 
-  /* Two-Greens-Only Brand Discipline */
-  --primary-bright: 133 80% 41%;   /* #14bb3e — resting brand green */
-  --primary-darker: 128 91% 32%;   /* #079a14 — hover / emphasis only */
+  /* Sports-Gamified Semantic Accents */
+  --primary-bright: 142 76% 42%;   /* #19bd52 — live courts, active pass, primary CTA */
+  --primary-darker: 142 82% 32%;   /* #0f963d — hover / emphasis state */
   --primary: var(--primary-bright);
   --primary-hover: var(--primary-darker);
 
-  /* Semantic Status Tokens (only for live status/badges) */
-  --status-gold: 38 92% 50%;
+  --status-gold: 38 95% 54%;       /* #f9a816 — XP, streaks, loot chests, podium */
+  --status-crimson: 348 86% 58%;   /* #f13b60 — 1v1 VS challenges & high stakes */
+  --status-info: 217 91% 60%;      /* #3b82f6 — ITTF telemetry & info */
   --status-danger: 0 84% 60%;
-  --status-info: 217 91% 60%;
-  --mint-band-bg: 134 61% 93%;     /* #E2F8E7 alternating high-contrast band */
+
+  /* Crisp Athletic Frost Band (replaces clinical mint for section contrast) */
+  --contrast-band-bg: 220 22% 95%;
 
   /* Dual CTA Pill */
-  --cta-pill-left-bg: 160 18% 18%;
+  --cta-pill-left-bg: 222 24% 18%;
   --cta-pill-left-fg: 0 0% 100%;
   --cta-pill-right-bg: var(--primary-bright);
   --cta-pill-right-fg: 0 0% 0%;
 
-  /* Shadows & Hover Ink */
   --hover-shadow-ink: 0 0 0;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.42);
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
 }
 
-[data-theme="arefin-light"] {
-  --background: 140 20% 97%;
-  --surface-section: 150 14% 94%;
+[data-theme="arena-light"] {
+  --background: 220 25% 97%;
+  --surface-section: 220 20% 93%;
   --card: 0 0% 100%;
   --card-bg: 0 0% 100%;
-  --card-bg-hover: 140 25% 98%;
+  --card-bg-hover: 220 25% 98%;
   --popover: 0 0% 100%;
-  --background-deepest: 160 30% 12%;
+  --background-deepest: 222 32% 10%;
 
-  --foreground: 160 20% 10%;
-  --card-foreground: 160 20% 10%;
-  --muted-foreground: 160 9% 42%;
-  --border: 150 13% 90%;
-  --card-border: 150 13% 89%;
-  --card-border-hover: 142 30% 76%;
-  --hairline: 150 13% 86%;
+  --foreground: 222 32% 11%;
+  --card-foreground: 222 32% 11%;
+  --muted-foreground: 220 12% 44%;
+  --border: 220 15% 88%;
+  --card-border: 220 15% 87%;
+  --card-border-hover: 142 55% 42%;
+  --hairline: 220 15% 84%;
 
-  --primary-bright: 133 80% 41%;
-  --primary-darker: 128 91% 32%;
+  --primary-bright: 142 76% 40%;
+  --primary-darker: 142 84% 30%;
   --primary: var(--primary-bright);
   --primary-hover: var(--primary-darker);
 
-  --status-gold: 35 92% 45%;
-  --status-danger: 0 84% 55%;
-  --status-info: 217 91% 52%;
-  --mint-band-bg: 134 61% 93%;
+  --status-gold: 36 92% 46%;
+  --status-crimson: 348 84% 52%;
+  --status-info: 217 91% 54%;
+  --status-danger: 0 84% 54%;
+  --contrast-band-bg: 220 20% 93%;
 
-  --cta-pill-left-bg: 213 39% 17%;
+  --cta-pill-left-bg: 222 34% 16%;
   --cta-pill-left-fg: 0 0% 100%;
   --cta-pill-right-bg: var(--primary-bright);
   --cta-pill-right-fg: 0 0% 100%;
 
-  --hover-shadow-ink: 40 61 5;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.18);
+  --hover-shadow-ink: 15 23 42;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --card-shadow-hover: 0 12px 26px rgba(15, 23, 42, 0.14);
 }
 
 [data-theme="slate-crimson"] {
-  --background: 225 22% 7%;
-  --surface-section: 225 18% 10%;
-  --card: 225 20% 14%;
-  --card-bg: 225 24% 12%;
-  --card-bg-hover: 225 22% 17%;
-  --popover: 225 18% 16%;
-  --background-deepest: 225 28% 4%;
+  --background: 228 25% 6%;
+  --surface-section: 228 22% 10%;
+  --card: 228 20% 14%;
+  --card-bg: 228 24% 12%;
+  --card-bg-hover: 228 22% 17%;
+  --popover: 228 20% 16%;
+  --background-deepest: 228 30% 4%;
 
-  --foreground: 0 0% 96%;
-  --card-foreground: 0 0% 96%;
-  --muted-foreground: 220 10% 66%;
-  --border: 225 16% 21%;
+  --foreground: 0 0% 97%;
+  --card-foreground: 0 0% 97%;
+  --muted-foreground: 220 12% 66%;
+  --border: 225 18% 21%;
   --card-border: 225 18% 23%;
-  --card-border-hover: 348 50% 42%;
-  --hairline: 225 16% 20%;
+  --card-border-hover: 348 65% 48%;
+  --hairline: 225 18% 20%;
 
-  --primary-bright: 348 84% 58%;
+  --primary-bright: 348 86% 58%;
   --primary-darker: 348 82% 46%;
   --primary: var(--primary-bright);
   --primary-hover: var(--primary-darker);
 
   --status-gold: 42 96% 54%;
-  --status-danger: 0 84% 60%;
+  --status-crimson: 348 86% 58%;
   --status-info: 217 91% 62%;
-  --mint-band-bg: 350 45% 94%;
+  --status-danger: 0 84% 60%;
+  --contrast-band-bg: 225 22% 95%;
 
   --cta-pill-left-bg: 225 20% 19%;
   --cta-pill-left-fg: 0 0% 100%;
@@ -122,8 +124,8 @@
   --cta-pill-right-fg: 0 0% 100%;
 
   --hover-shadow-ink: 0 0 0;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.45);
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
 }
 
 /* ============================================================================
@@ -148,6 +150,7 @@
   --color-brand: hsl(var(--primary-bright));
   --color-brand-hover: hsl(var(--primary-darker));
   --color-gold: hsl(var(--status-gold));
+  --color-crimson: hsl(var(--status-crimson));
   --color-danger: hsl(var(--status-danger));
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-ubuntu), ui-sans-serif, system-ui, sans-serif;
@@ -157,13 +160,14 @@
   box-sizing: border-box;
 }
 
+/* CRITICAL: overflow-x: clip preserves position: sticky across all descendants! */
 html,
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-heading {
@@ -194,22 +198,23 @@ body {
 }
 
 /* ============================================================================
-   ALTERNATING LIGHT-MINT CONTRAST BAND (.mint-band)
+   ATHLETIC HIGH-CONTRAST BAND (.contrast-band & .mint-band alias)
    ============================================================================ */
+.contrast-band,
 .mint-band {
-  background-color: hsl(var(--mint-band-bg));
-  --foreground: 160 22% 10%;
+  background-color: hsl(var(--contrast-band-bg));
+  --foreground: 222 32% 11%;
   --card: 0 0% 100%;
   --card-bg: 0 0% 100%;
-  --card-bg-hover: 140 25% 98%;
-  --card-foreground: 160 22% 10%;
-  --muted-foreground: 160 10% 34%;
-  --border: 140 20% 80%;
-  --card-border: 140 20% 82%;
-  --card-border-hover: 133 55% 48%;
-  --hover-shadow-ink: 40 61 5;
-  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --card-shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.16);
+  --card-bg-hover: 220 25% 98%;
+  --card-foreground: 222 32% 11%;
+  --muted-foreground: 220 12% 38%;
+  --border: 220 15% 84%;
+  --card-border: 220 15% 86%;
+  --card-border-hover: 142 55% 44%;
+  --hover-shadow-ink: 15 23 42;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --card-shadow-hover: 0 12px 26px rgba(15, 23, 42, 0.14);
   color: hsl(var(--foreground));
 }
 
@@ -237,12 +242,48 @@ body {
 }
 
 /* ============================================================================
-   HERO RADIAL SPOTLIGHT & BUTTONS (Two-Greens Discipline)
+   STICKY-STACK FOLDABLE DECK (.sss-stack — Dr. Arefin 1:1 Stepped Deck)
+   ============================================================================ */
+.sss-stack {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 32px;
+}
+
+.sss-sticky-wrapper {
+  position: sticky;
+  top: var(--sss-top, 92px);
+  margin-bottom: 24px;
+}
+
+.sss-card {
+  min-height: 420px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.32);
+  transition: box-shadow 280ms ease;
+}
+
+@media (max-width: 767px) {
+  .sss-stack {
+    padding-bottom: 16px;
+  }
+  .sss-sticky-wrapper {
+    margin-bottom: 18px;
+  }
+  .sss-card {
+    min-height: 360px;
+    border-radius: 18px;
+  }
+}
+
+/* ============================================================================
+   HERO RADIAL SPOTLIGHT & BUTTONS
    ============================================================================ */
 .hero-spotlight {
   background:
     radial-gradient(58% 65% at 80% 45%, hsl(var(--primary-bright) / 0.16) 0%, hsl(var(--surface-section)) 42%, transparent 78%),
-    radial-gradient(30% 42% at 10% 90%, hsl(var(--surface-section)) 0%, transparent 75%);
+    radial-gradient(38% 46% at 15% 20%, hsl(var(--status-gold) / 0.08) 0%, transparent 65%);
 }
 
 .btn-brand {
@@ -270,7 +311,6 @@ body {
   color: hsl(var(--primary-bright));
 }
 
-/* Word hover shadow (sharp 0-blur per Dr. Arefin heading-link spec) */
 .keyword-hover:hover {
   color: hsl(var(--primary-bright));
   text-shadow: 1px 0.7px 0 rgb(var(--hover-shadow-ink));
@@ -278,7 +318,7 @@ body {
 }
 
 /* ============================================================================
-   DUAL-STATE CTA PILL (Atto / Dr. Arefin Exact Spec)
+   DUAL-STATE CTA PILL (Centered Seam Badge)
    ============================================================================ */
 .dual-cta-pill {
   position: relative;
@@ -349,9 +389,6 @@ body {
   overflow: hidden;
 }
 
-/* ============================================================================
-   ACCESSIBILITY: REDUCED MOTION
-   ============================================================================ */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
