@@ -247,7 +247,7 @@ body {
 .sss-stack {
   display: flex;
   flex-direction: column;
-  padding-bottom: 32px;
+  padding-bottom: 112px;
 }
 
 .sss-sticky-wrapper {
