@@ -1,0 +1,399 @@
+export type MembershipStatus = "active" | "walkin" | "expired";
+export type TableStatus = "free" | "occupied" | "reserved" | "maintenance";
+export type BetTier = "friendly" | "standard" | "high" | "custom";
+export type TvDisplayMode = "leaderboard" | "challenge" | "bidding" | "tables" | "announcement";
+
+export interface DynamicSettings {
+  membershipMonthlyFee: number;       // RM 90.00
+  membershipVisitFee: number;         // RM 0.90
+  walkInSessionFee: number;           // RM 17.00
+  walkInDurationMinutes: number;      // 180 min (3 hrs)
+  overstayFineAmount: number;         // RM 200.00
+  xpPurchaseRatePerRm: number;        // 100 XP per RM 1
+  xpStartingBalance: number;          // 1500 XP
+  betTierStandardXp: number;          // 200 XP
+  betTierHighXp: number;              // 500 XP
+  screenRotationSeconds: number;      // 30s
+  branchOpenTime: string;
+  branchCloseTime: string;
+}
+
+export interface Branch {
+  id: string;
+  companyName: string;
+  name: string;
+  city: string;
+  code: string;
+  groups: string[];
+  monthlyFeeOverride?: number;
+  walkInFeeOverride?: number;
+}
+
+export interface Player {
+  id: string;
+  name: string;
+  displayName: string;
+  email: string;
+  phone: string;
+  icLast4: string;
+  avatar: string;
+  xp: number;
+  wins: number;
+  losses: number;
+  membership: MembershipStatus;
+  outstandingFine: number;
+  isChampion?: boolean;
+  leaderboardOptOut?: boolean;
+  suspended?: boolean;
+  branchId: string;
+}
+
+export interface VenueTable {
+  id: string;
+  name: string;
+  branchId: string;
+  group: string;
+  sport: "Table Tennis" | "Snooker" | "9-Ball Pool";
+  status: TableStatus;
+  currentPlayerId?: string;
+  minutesElapsed?: number;
+  sessionLimitMinutes: number;
+}
+
+export interface Challenge {
+  id: string;
+  challengerId: string;
+  opponentId?: string;
+  tableId: string;
+  branchId: string;
+  betTier: BetTier;
+  xpStake: number;
+  note: string;
+  status: "open" | "accepted" | "completed";
+  createdMinutesAgo: number;
+}
+
+export interface ChampionBid {
+  id: string;
+  playerId: string;
+  amountXp: number;
+  message: string;
+  timestamp: string;
+}
+
+export interface XpLoan {
+  id: string;
+  lenderId: string;
+  borrowerId: string;
+  amountXp: number;
+  status: "OUTSTANDING" | "REPAID";
+  note: string;
+  createdAt: string;
+}
+
+export interface TransactionRecord {
+  id: string;
+  playerId: string;
+  branchId: string;
+  type: "Membership" | "Check-In" | "Walk-In" | "XP Pack" | "Overstay Fine";
+  method: "DuitNow QR" | "Card (Stripe)" | "Wise";
+  amountRm: number;
+  status: "PAID" | "REFUNDED" | "WAIVED";
+  timestamp: string;
+}
+
+export const DEFAULT_SETTINGS: DynamicSettings = {
+  membershipMonthlyFee: 90.0,
+  membershipVisitFee: 0.9,
+  walkInSessionFee: 17.0,
+  walkInDurationMinutes: 180,
+  overstayFineAmount: 200.0,
+  xpPurchaseRatePerRm: 100,
+  xpStartingBalance: 1500,
+  betTierStandardXp: 200,
+  betTierHighXp: 500,
+  screenRotationSeconds: 30,
+  branchOpenTime: "09:00",
+  branchCloseTime: "02:00",
+};
+
+export const INITIAL_BRANCHES: Branch[] = [
+  {
+    id: "br-cheras",
+    companyName: "T Sports Sdn. Bhd.",
+    name: "T Sports Cheras HQ",
+    city: "Kuala Lumpur",
+    code: "TS-CHR-01",
+    groups: ["Main Arena", "VIP Glass Room", "Pro Training Zone"],
+  },
+  {
+    id: "br-pj",
+    companyName: "T Sports Sdn. Bhd.",
+    name: "T Sports PJ Flagship",
+    city: "Petaling Jaya",
+    code: "TS-PJ-02",
+    groups: ["Championship Hall", "Lounge Tables"],
+    walkInFeeOverride: 19.0,
+  },
+  {
+    id: "br-bangsar",
+    companyName: "T Sports Sdn. Bhd.",
+    name: "T Sports Bangsar South",
+    city: "Kuala Lumpur",
+    code: "TS-BGS-03",
+    groups: ["Rooftop Deck", "VIP Pods"],
+    monthlyFeeOverride: 95.0,
+  },
+];
+
+export const INITIAL_PLAYERS: Player[] = [
+  {
+    id: "u002",
+    name: "Amir Hassan",
+    displayName: "Amir 'Apex' H.",
+    email: "amir@tsports.my",
+    phone: "+60 12-881 4402",
+    icLast4: "5512",
+    avatar: "/assets/images/avatars/dp_amir.png",
+    xp: 2340,
+    wins: 56,
+    losses: 8,
+    membership: "active",
+    outstandingFine: 0,
+    isChampion: true,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u003",
+    name: "Priya Nair",
+    displayName: "Priya N.",
+    email: "priya@tsports.my",
+    phone: "+60 16-229 1903",
+    icLast4: "8841",
+    avatar: "/assets/images/avatars/dp_priya.png",
+    xp: 1890,
+    wins: 41,
+    losses: 14,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u004",
+    name: "Lee Wei Ming",
+    displayName: "Wei Ming",
+    email: "weiming@tsports.my",
+    phone: "+60 17-340 7721",
+    icLast4: "3390",
+    avatar: "/assets/images/avatars/dp_lee.png",
+    xp: 1650,
+    wins: 35,
+    losses: 18,
+    membership: "walkin",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u005",
+    name: "Farah Zainudin",
+    displayName: "Farah Z.",
+    email: "farah@tsports.my",
+    phone: "+60 19-412 8830",
+    icLast4: "7120",
+    avatar: "/assets/images/avatars/dp_nurul.png",
+    xp: 1540,
+    wins: 29,
+    losses: 15,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-pj",
+  },
+  {
+    id: "u006",
+    name: "Rajan Kumar",
+    displayName: "Rajan K.",
+    email: "rajan@tsports.my",
+    phone: "+60 11-903 2219",
+    icLast4: "4408",
+    avatar: "/assets/images/avatars/dp_rajan.png",
+    xp: 1500,
+    wins: 25,
+    losses: 20,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u007",
+    name: "Siti Rahimah",
+    displayName: "Siti R.",
+    email: "siti@tsports.my",
+    phone: "+60 13-552 6011",
+    icLast4: "9032",
+    avatar: "/assets/images/avatars/dp_siti.png",
+    xp: 1480,
+    wins: 22,
+    losses: 17,
+    membership: "expired",
+    outstandingFine: 200,
+    branchId: "br-bangsar",
+  },
+  {
+    id: "u001",
+    name: "Noman Rashid",
+    displayName: "Noman R.",
+    email: "noman@tsports.my",
+    phone: "+60 12-345 6789",
+    icLast4: "6124",
+    avatar: "/assets/images/avatars/dp_user.png",
+    xp: 1500,
+    wins: 23,
+    losses: 11,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u008",
+    name: "Mei Lin Tan",
+    displayName: "Mei Lin",
+    email: "meilin@tsports.my",
+    phone: "+60 14-778 9012",
+    icLast4: "2091",
+    avatar: "/assets/images/avatars/dp_mei.png",
+    xp: 1390,
+    wins: 18,
+    losses: 13,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-pj",
+  },
+  {
+    id: "u009",
+    name: "Daniel Chong",
+    displayName: "Dan C.",
+    email: "daniel@tsports.my",
+    phone: "+60 18-610 3314",
+    icLast4: "1183",
+    avatar: "/assets/images/avatars/dp_daniel.png",
+    xp: 1340,
+    wins: 16,
+    losses: 14,
+    membership: "walkin",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+  {
+    id: "u010",
+    name: "Jason Lim",
+    displayName: "Jason L.",
+    email: "jason@tsports.my",
+    phone: "+60 12-990 1128",
+    icLast4: "6731",
+    avatar: "/assets/images/avatars/dp_jason.png",
+    xp: 1290,
+    wins: 14,
+    losses: 16,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-bangsar",
+  },
+  {
+    id: "u011",
+    name: "Sara Al-Mansoor",
+    displayName: "Sara M.",
+    email: "sara@tsports.my",
+    phone: "+60 16-771 4520",
+    icLast4: "8819",
+    avatar: "/assets/images/avatars/dp_sara.png",
+    xp: 1250,
+    wins: 12,
+    losses: 10,
+    membership: "active",
+    outstandingFine: 0,
+    branchId: "br-cheras",
+  },
+];
+
+export const INITIAL_TABLES: VenueTable[] = [
+  { id: "t01", name: "Table 01", branchId: "br-cheras", group: "VIP Glass Room", sport: "Table Tennis", status: "occupied", currentPlayerId: "u002", minutesElapsed: 80, sessionLimitMinutes: 180 },
+  { id: "t02", name: "Table 02", branchId: "br-cheras", group: "VIP Glass Room", sport: "Table Tennis", status: "free", sessionLimitMinutes: 180 },
+  { id: "t03", name: "Table 03", branchId: "br-cheras", group: "Main Arena", sport: "Table Tennis", status: "free", sessionLimitMinutes: 180 },
+  { id: "t04", name: "Table 04", branchId: "br-cheras", group: "Main Arena", sport: "Snooker", status: "occupied", currentPlayerId: "u003", minutesElapsed: 45, sessionLimitMinutes: 180 },
+  { id: "t05", name: "Table 05", branchId: "br-cheras", group: "Main Arena", sport: "9-Ball Pool", status: "reserved", sessionLimitMinutes: 180 },
+  { id: "t06", name: "Table 06", branchId: "br-cheras", group: "Pro Training Zone", sport: "Table Tennis", status: "free", sessionLimitMinutes: 180 },
+  { id: "t07", name: "Table 07", branchId: "br-cheras", group: "Pro Training Zone", sport: "Table Tennis", status: "occupied", currentPlayerId: "u004", minutesElapsed: 155, sessionLimitMinutes: 180 },
+  { id: "t08", name: "Table 08", branchId: "br-cheras", group: "Main Arena", sport: "Snooker", status: "maintenance", sessionLimitMinutes: 180 },
+  { id: "t09", name: "Table PJ-01", branchId: "br-pj", group: "Championship Hall", sport: "Table Tennis", status: "occupied", currentPlayerId: "u005", minutesElapsed: 35, sessionLimitMinutes: 180 },
+  { id: "t10", name: "Table PJ-02", branchId: "br-pj", group: "Lounge Tables", sport: "9-Ball Pool", status: "free", sessionLimitMinutes: 180 },
+  { id: "t11", name: "Table BGS-01", branchId: "br-bangsar", group: "Rooftop Deck", sport: "Table Tennis", status: "free", sessionLimitMinutes: 180 },
+  { id: "t12", name: "Table BGS-02", branchId: "br-bangsar", group: "VIP Pods", sport: "Snooker", status: "occupied", currentPlayerId: "u010", minutesElapsed: 60, sessionLimitMinutes: 180 },
+];
+
+export const INITIAL_CHALLENGES: Challenge[] = [
+  {
+    id: "c001",
+    challengerId: "u002",
+    tableId: "t01",
+    branchId: "br-cheras",
+    betTier: "high",
+    xpStake: 500,
+    note: "Best of 5 sets — VIP Glass Room. Pro spin players welcome.",
+    status: "open",
+    createdMinutesAgo: 4,
+  },
+  {
+    id: "c002",
+    challengerId: "u004",
+    tableId: "t07",
+    branchId: "br-cheras",
+    betTier: "standard",
+    xpStake: 200,
+    note: "Quick 200 XP ladder match before my 3-hour window closes.",
+    status: "open",
+    createdMinutesAgo: 11,
+  },
+  {
+    id: "c003",
+    challengerId: "u006",
+    tableId: "t03",
+    branchId: "br-cheras",
+    betTier: "friendly",
+    xpStake: 0,
+    note: "Warm-up friendly rally, zero XP risk.",
+    status: "open",
+    createdMinutesAgo: 18,
+  },
+];
+
+export const INITIAL_BIDS: ChampionBid[] = [
+  { id: "b01", playerId: "u003", amountXp: 650, message: "Ready to challenge Amir for the Cheras Crown tonight.", timestamp: "14:22" },
+  { id: "b02", playerId: "u004", amountXp: 450, message: "Putting 450 XP on the table for the 9 PM showcase.", timestamp: "13:50" },
+];
+
+export const INITIAL_LOANS: XpLoan[] = [
+  {
+    id: "ln01",
+    lenderId: "u002",
+    borrowerId: "u009",
+    amountXp: 200,
+    status: "OUTSTANDING",
+    note: "For tonight's Standard ladder entry — auto-settle next win.",
+    createdAt: "Today, 12:40",
+  },
+];
+
+export const INITIAL_TRANSACTIONS: TransactionRecord[] = [
+  { id: "TX-9041", playerId: "u001", branchId: "br-cheras", type: "Check-In", method: "DuitNow QR", amountRm: 0.9, status: "PAID", timestamp: "Today, 14:15" },
+  { id: "TX-9040", playerId: "u004", branchId: "br-cheras", type: "Walk-In", method: "DuitNow QR", amountRm: 17.0, status: "PAID", timestamp: "Today, 12:10" },
+  { id: "TX-9039", playerId: "u003", branchId: "br-cheras", type: "XP Pack", method: "Card (Stripe)", amountRm: 10.0, status: "PAID", timestamp: "Today, 11:32" },
+  { id: "TX-9038", playerId: "u007", branchId: "br-bangsar", type: "Overstay Fine", method: "DuitNow QR", amountRm: 200.0, status: "PAID", timestamp: "Yesterday, 23:45" },
+  { id: "TX-9037", playerId: "u005", branchId: "br-pj", type: "Membership", method: "Card (Stripe)", amountRm: 90.0, status: "PAID", timestamp: "Yesterday, 19:08" },
+  { id: "TX-9036", playerId: "u009", branchId: "br-cheras", type: "Walk-In", method: "Wise", amountRm: 17.0, status: "PAID", timestamp: "Yesterday, 17:20" },
+];
+
+export const XP_BUNDLES = [
+  { id: "xp-500", label: "Starter Boost", xp: 500, priceRm: 5, bonus: "+0%" },
+  { id: "xp-1200", label: "Club Challenger", xp: 1200, priceRm: 10, bonus: "+20%" },
+  { id: "xp-3000", label: "Champion Vault", xp: 3000, priceRm: 22, bonus: "+36%" },
+];
