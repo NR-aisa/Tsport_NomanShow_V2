@@ -79,7 +79,7 @@ export default function SeekPlayerPage() {
                         {p.displayName}
                       </h2>
                       {p.seekingOpponent && (
-                        <span className="rounded-full bg-[#14bb3e]/15 px-2 py-0.5 text-[10px] font-bold text-[#14bb3e]">
+                        <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-2 py-0.5 text-[10px] font-bold text-[hsl(var(--primary-bright))]">
                           SEEKING
                         </span>
                       )}
@@ -95,7 +95,7 @@ export default function SeekPlayerPage() {
                   disabled={invited}
                   className={`mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-xs font-semibold ${
                     invited
-                      ? "bg-[#14bb3e]/15 text-[#14bb3e]"
+                      ? "bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]"
                       : "btn-brand"
                   }`}
                 >

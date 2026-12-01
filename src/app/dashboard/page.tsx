@@ -88,7 +88,7 @@ export default function PlayerDashboardPage() {
       title: "MASTERY PATH",
       subtitle: "Duolingo S-Curve",
       badge: `LVL ${playerLevel}`,
-      accent: "#19bd52",
+      accent: "#3b82f6",
       icon: Route,
     },
     {
@@ -102,7 +102,7 @@ export default function PlayerDashboardPage() {
     {
       href: "/leaderboard",
       title: "LEADERBOARD",
-      subtitle: "Live TV Rank",
+      subtitle: "Arena TV Rank",
       badge: `TOP: ${top3[0]?.xp ?? 2340} XP`,
       accent: "#f9a816",
       icon: Trophy,
@@ -146,14 +146,14 @@ export default function PlayerDashboardPage() {
               />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#19bd52]/15 px-3 py-0.5 text-[11px] font-bold text-[#19bd52] uppercase">
+                  <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-0.5 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
                     NO-MAN HUB · LVL {playerLevel}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-400">
                     <Flame className="h-3.5 w-3.5" /> 7-Day Streak
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs text-[hsl(var(--muted-foreground))]">
-                    <MapPin className="h-3.5 w-3.5 text-[#19bd52]" />
+                    <MapPin className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" />
                     {activeBranch.name}
                   </span>
                 </div>
@@ -184,7 +184,7 @@ export default function PlayerDashboardPage() {
                   </span>
                   <Link
                     href="/path"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#19bd52]/15 px-2.5 py-1 text-[11px] font-bold text-[#19bd52] hover:bg-[#19bd52] hover:text-black"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[hsl(var(--primary-bright))]/15 px-2.5 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] hover:bg-[hsl(var(--primary-bright))] hover:text-white"
                   >
                     <Route className="h-3 w-3" /> Open S-Curve Path →
                   </Link>
@@ -192,7 +192,7 @@ export default function PlayerDashboardPage() {
               </div>
               <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-black/40">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#19bd52] to-[#f9a816] transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-[#2f73f0] to-[#f9a816] transition-all duration-500"
                   style={{ width: `${levelProgressPct}%` }}
                 />
               </div>
@@ -203,15 +203,15 @@ export default function PlayerDashboardPage() {
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#19bd52] uppercase">
+                <span className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[hsl(var(--status-live))] uppercase">
                   <Clock className="h-4 w-4" />
                   {activeTable ? `Active on ${activeTable.name}` : "No Table Claimed"}
                 </span>
                 <button
                   onClick={() => setInboxOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] px-2.5 py-1 text-xs font-semibold hover:border-[#19bd52]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] px-2.5 py-1 text-xs font-semibold hover:border-[hsl(var(--primary-bright))]"
                 >
-                  <Bell className="h-3.5 w-3.5 text-[#19bd52]" /> Inbox ({unreadCount})
+                  <Bell className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" /> Inbox ({unreadCount})
                 </button>
               </div>
               <div className="font-heading mt-2 text-3xl font-bold tabular-nums">
@@ -262,7 +262,7 @@ export default function PlayerDashboardPage() {
                 disabled={chestOpened}
                 className={`min-h-[40px] shrink-0 rounded-xl px-4 text-xs font-bold ${
                   chestOpened
-                    ? "bg-[#19bd52]/20 text-[#19bd52]"
+                    ? "bg-[hsl(var(--primary-bright))]/20 text-[hsl(var(--primary-bright))]"
                     : "bg-amber-400 text-black hover:bg-amber-300"
                 }`}
               >
@@ -282,7 +282,7 @@ export default function PlayerDashboardPage() {
         <div className="atto-card rounded-3xl p-6 md:p-8">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-[#19bd52] uppercase">
+              <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
                 Layer 2 · Dynamic Pricing Statement &amp; Check-In
               </p>
               <h2 className="font-heading mt-1 text-2xl font-bold">
@@ -292,18 +292,18 @@ export default function PlayerDashboardPage() {
                 Rates update dynamically per branch ({activeBranch.name}). Overstay fine policy: RM {settings.overstayFineAmount.toFixed(0)}.
               </p>
             </div>
-            <Link href="/plan" className="text-xs font-semibold text-[#19bd52] hover:underline">
+            <Link href="/plan" className="text-xs font-semibold text-[hsl(var(--primary-bright))] hover:underline">
               Compare All Plan Details →
             </Link>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#19bd52]/50 bg-[hsl(var(--surface-section))] p-5">
+            <div className="rounded-2xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#19bd52] uppercase">
+                <span className="text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
                   {currentUser.membership === "active" ? "Active Member Check-In" : "Monthly Unlimited"}
                 </span>
-                <span className="rounded-full bg-[#19bd52]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#19bd52]">
+                <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-2.5 py-0.5 text-[10px] font-bold text-[hsl(var(--primary-bright))]">
                   ~90 sen / day
                 </span>
               </div>
@@ -411,7 +411,7 @@ export default function PlayerDashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold tracking-widest text-[#f13b60] uppercase">
-                  Live Arena Pots
+                  Active Arena Pots
                 </p>
                 <h2 className="font-heading mt-1 text-xl font-bold">
                   Open 1v1 Challenges (Instant Accept)
@@ -470,7 +470,7 @@ export default function PlayerDashboardPage() {
             <div className="atto-card rounded-2xl p-6">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-xl font-bold">Top 3 Rivals</h2>
-                <Link href="/leaderboard" className="text-xs font-semibold text-[#19bd52] hover:underline">
+                <Link href="/leaderboard" className="text-xs font-semibold text-[hsl(var(--primary-bright))] hover:underline">
                   Full Ranks →
                 </Link>
               </div>
@@ -487,7 +487,7 @@ export default function PlayerDashboardPage() {
                       <img src={p.avatar} alt={p.displayName} className="h-8 w-8 rounded-full object-cover" />
                       <span className="text-sm font-semibold">{p.displayName}</span>
                     </div>
-                    <span className="font-heading text-sm font-bold text-[#19bd52]">
+                    <span className="font-heading text-sm font-bold text-amber-400">
                       {p.xp.toLocaleString()} XP
                     </span>
                   </div>
@@ -504,7 +504,7 @@ export default function PlayerDashboardPage() {
                     href={u.href}
                     className="atto-card flex items-center gap-2.5 rounded-xl p-4 text-xs font-semibold"
                   >
-                    <Icon className="h-4 w-4 text-[#19bd52]" />
+                    <Icon className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
                     <span>{u.label}</span>
                   </Link>
                 );

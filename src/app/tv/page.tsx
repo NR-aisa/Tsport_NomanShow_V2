@@ -48,17 +48,17 @@ export default function TvDisplayPage() {
           <img
             src="/assets/images/company_logo.png"
             alt="T Sports Broadcast"
-            className="h-12 w-12 rounded-xl border border-[#14bb3e]/50 object-cover"
+            className="h-12 w-12 rounded-xl border border-[hsl(var(--primary-bright))]/50 object-cover"
           />
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#14bb3e]" />
-              <span className="text-xs font-bold tracking-widest text-[#14bb3e] uppercase">
-                55&quot; STADIUM TV BROADCAST · {activeBranch.name}
+              <span className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--status-live))]" />
+              <span className="text-xs font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
+                55&quot; STADIUM TV DISPLAY · {activeBranch.name}
               </span>
             </div>
             <h1 className="font-heading text-2xl font-bold">
-              T SPORTS — NO MAN SHOW LIVE
+              T SPORTS — NO MAN SHOW ARENA WALL
             </h1>
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function TvDisplayPage() {
               key={m}
               onClick={() => setTvMode(m)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase transition ${
-                tvMode === m ? "bg-[#14bb3e] text-black" : "bg-white/10 text-slate-300 hover:bg-white/15"
+                tvMode === m ? "bg-[hsl(var(--primary-bright))] text-white" : "bg-white/10 text-slate-300 hover:bg-white/15"
               }`}
             >
               {m}
@@ -95,8 +95,8 @@ export default function TvDisplayPage() {
         <div className="lg:col-span-9">
           {tvMode === "leaderboard" && (
             <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#14bb3e] uppercase">
-                <Trophy className="h-4 w-4" /> Live Branch Rankings
+              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-amber-400 uppercase">
+                <Trophy className="h-4 w-4" /> Branch Standings
               </div>
               <div className="mt-6 space-y-3">
                 {ranked.slice(0, 7).map((p, idx) => (
@@ -109,7 +109,7 @@ export default function TvDisplayPage() {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <span className="font-heading w-8 text-2xl font-bold text-[#14bb3e]">
+                      <span className="font-heading w-8 text-2xl font-bold text-[hsl(var(--primary-bright))]">
                         #{idx + 1}
                       </span>
                       <img src={p.avatar} alt={p.displayName} className="h-12 w-12 rounded-full object-cover" />
@@ -131,16 +131,16 @@ export default function TvDisplayPage() {
 
           {tvMode === "challenge" && (
             <div className="rounded-3xl border border-white/10 bg-[#111723] p-10 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#14bb3e]/20 px-4 py-1 text-xs font-bold text-[#14bb3e] uppercase">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--status-crimson))]/20 px-4 py-1 text-xs font-bold text-[hsl(var(--status-crimson))] uppercase">
                 <Swords className="h-4 w-4" /> Featured Challenge Match · {topChallenge?.xpStake ?? 200} XP Pot
               </span>
               <div className="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-11">
                 <div className="md:col-span-5">
-                  <img src={challenger.avatar} alt={challenger.displayName} className="mx-auto h-32 w-32 rounded-full border-4 border-[#14bb3e] object-cover" />
+                  <img src={challenger.avatar} alt={challenger.displayName} className="mx-auto h-32 w-32 rounded-full border-4 border-[hsl(var(--primary-bright))] object-cover" />
                   <h2 className="font-heading mt-4 text-3xl font-bold">{challenger.displayName}</h2>
-                  <p className="text-lg font-bold text-[#14bb3e]">{challenger.xp.toLocaleString()} XP</p>
+                  <p className="text-lg font-bold text-[hsl(var(--primary-bright))]">{challenger.xp.toLocaleString()} XP</p>
                 </div>
-                <div className="font-heading text-5xl font-bold text-amber-400 md:col-span-1">VS</div>
+                <div className="font-heading text-5xl font-bold text-[hsl(var(--status-crimson))] md:col-span-1">VS</div>
                 <div className="md:col-span-5">
                   <img src={opponent.avatar} alt={opponent.displayName} className="mx-auto h-32 w-32 rounded-full border-4 border-amber-400 object-cover" />
                   <h2 className="font-heading mt-4 text-3xl font-bold">{opponent.displayName}</h2>
@@ -153,7 +153,7 @@ export default function TvDisplayPage() {
           {tvMode === "bidding" && (
             <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-amber-400 uppercase">
-                <Crown className="h-4 w-4" /> Live Champion Bidding Board
+                <Crown className="h-4 w-4" /> Champion Bidding Board
               </div>
               <div className="mt-6 space-y-4">
                 {bids.slice(0, 3).map((b, idx) => {
@@ -168,7 +168,7 @@ export default function TvDisplayPage() {
                           <div className="text-xs text-slate-400">{b.message}</div>
                         </div>
                       </div>
-                      <div className="font-heading text-3xl font-bold text-[#14bb3e]">
+                      <div className="font-heading text-3xl font-bold text-amber-400">
                         {b.amountXp} XP
                       </div>
                     </div>
@@ -180,8 +180,8 @@ export default function TvDisplayPage() {
 
           {tvMode === "tables" && (
             <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#14bb3e] uppercase">
-                <Table2 className="h-4 w-4" /> Live Court Occupancy Wall
+              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
+                <Table2 className="h-4 w-4" /> Court Occupancy Wall
               </div>
               <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
                 {branchTables.map((t) => (
@@ -189,7 +189,7 @@ export default function TvDisplayPage() {
                     key={t.id}
                     className={`rounded-2xl border p-4 ${
                       t.status === "free"
-                        ? "border-[#14bb3e]/50 bg-[#14bb3e]/10"
+                        ? "border-[hsl(var(--status-live))]/50 bg-[hsl(var(--status-live))]/10"
                         : "border-white/10 bg-white/[0.04]"
                     }`}
                   >
@@ -203,8 +203,8 @@ export default function TvDisplayPage() {
           )}
 
           {tvMode === "announcement" && (
-            <div className="rounded-3xl border border-[#14bb3e]/40 bg-[#111723] p-12">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#14bb3e] uppercase">
+            <div className="rounded-3xl border border-[hsl(var(--primary-bright))]/40 bg-[#111723] p-12">
+              <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
                 <Megaphone className="h-4 w-4" /> Venue Announcement
               </div>
               <h2 className="font-heading mt-6 text-4xl leading-snug font-bold">

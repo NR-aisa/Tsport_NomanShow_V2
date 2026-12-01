@@ -75,7 +75,13 @@ export default function ChallengesPage() {
               <article key={ch.id} className="atto-card flex flex-col justify-between rounded-2xl p-6">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-[#14bb3e]/15 px-3 py-1 text-[11px] font-bold text-[#14bb3e] uppercase">
+                    <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase ${
+                      ch.xpStake >= 500
+                        ? "bg-[hsl(var(--status-crimson))]/15 text-[hsl(var(--status-crimson))]"
+                        : ch.xpStake > 0
+                        ? "bg-[hsl(var(--status-gold))]/15 text-[hsl(var(--status-gold))]"
+                        : "bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]"
+                    }`}>
                       {ch.xpStake === 0 ? "Friendly (0 XP)" : `${ch.xpStake} XP Stake`}
                     </span>
                     <span className="text-xs text-[hsl(var(--muted-foreground))]">

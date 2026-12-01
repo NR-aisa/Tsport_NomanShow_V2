@@ -11,31 +11,32 @@
 :root,
 [data-theme="arena-dark"] {
   /* Midnight Stadium Slate Elevation Ladder */
-  --background: 222 28% 6%;
-  --surface-section: 222 24% 10%;
+  --background: 222 28% 7%;
+  --surface-section: 222 24% 11%;
   --card: 222 22% 14%;
-  --card-bg: 222 26% 12%;
-  --card-bg-hover: 222 24% 17%;
+  --card-bg: 222 24% 12%;
+  --card-bg-hover: 222 22% 16%;
   --popover: 222 20% 16%;
-  --background-deepest: 224 32% 4%;
+  --background-deepest: 224 32% 5%;
 
   --foreground: 210 40% 98%;
   --card-foreground: 210 40% 98%;
-  --muted-foreground: 218 14% 68%;
-  --border: 220 20% 20%;
-  --card-border: 220 20% 22%;
-  --card-border-hover: 142 60% 42%;
+  --muted-foreground: 218 14% 70%;
+  --border: 220 18% 22%;
+  --card-border: 220 18% 23%;
+  --card-border-hover: 217 75% 58%;
   --hairline: 220 18% 20%;
 
-  /* Sports-Gamified Semantic Accents */
-  --primary-bright: 142 76% 42%;   /* #19bd52 — live courts, active pass, primary CTA */
-  --primary-darker: 142 82% 32%;   /* #0f963d — hover / emphasis state */
+  /* Sports-Gamified Non-Green Palette (Cobalt + Gold + Crimson; Green = Tiny Status Only) */
+  --primary-bright: 217 85% 56%;   /* #2f73f0 — Electric Court Cobalt primary */
+  --primary-darker: 217 86% 45%;   /* #1051d4 — Hover / emphasis cobalt */
   --primary: var(--primary-bright);
   --primary-hover: var(--primary-darker);
 
   --status-gold: 38 95% 54%;       /* #f9a816 — XP, streaks, loot chests, podium */
   --status-crimson: 348 86% 58%;   /* #f13b60 — 1v1 VS challenges & high stakes */
-  --status-info: 217 91% 60%;      /* #3b82f6 — ITTF telemetry & info */
+  --status-info: 217 85% 56%;      /* #2f73f0 — ITTF telemetry & info */
+  --status-live: 142 70% 42%;      /* #20b757 — strictly for FREE / LIVE status dots */
   --status-danger: 0 84% 60%;
 
   /* Crisp Athletic Frost Band (replaces clinical mint for section contrast) */
@@ -45,11 +46,11 @@
   --cta-pill-left-bg: 222 24% 18%;
   --cta-pill-left-fg: 0 0% 100%;
   --cta-pill-right-bg: var(--primary-bright);
-  --cta-pill-right-fg: 0 0% 0%;
+  --cta-pill-right-fg: 0 0% 100%;
 
   --hover-shadow-ink: 0 0 0;
-  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
+  --card-shadow: none;
+  --card-shadow-hover: none;
 }
 
 [data-theme="arena-light"] {
@@ -66,17 +67,18 @@
   --muted-foreground: 220 12% 44%;
   --border: 220 15% 88%;
   --card-border: 220 15% 87%;
-  --card-border-hover: 142 55% 42%;
+  --card-border-hover: 217 75% 52%;
   --hairline: 220 15% 84%;
 
-  --primary-bright: 142 76% 40%;
-  --primary-darker: 142 84% 30%;
+  --primary-bright: 217 83% 53%;
+  --primary-darker: 217 85% 42%;
   --primary: var(--primary-bright);
   --primary-hover: var(--primary-darker);
 
   --status-gold: 36 92% 46%;
   --status-crimson: 348 84% 52%;
-  --status-info: 217 91% 54%;
+  --status-info: 217 83% 53%;
+  --status-live: 142 70% 38%;
   --status-danger: 0 84% 54%;
   --contrast-band-bg: 220 20% 93%;
 
@@ -86,8 +88,8 @@
   --cta-pill-right-fg: 0 0% 100%;
 
   --hover-shadow-ink: 15 23 42;
-  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --card-shadow-hover: 0 12px 26px rgba(15, 23, 42, 0.14);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --card-shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 [data-theme="slate-crimson"] {
@@ -114,7 +116,8 @@
 
   --status-gold: 42 96% 54%;
   --status-crimson: 348 86% 58%;
-  --status-info: 217 91% 62%;
+  --status-info: 217 85% 56%;
+  --status-live: 142 70% 42%;
   --status-danger: 0 84% 60%;
   --contrast-band-bg: 225 22% 95%;
 
@@ -124,8 +127,8 @@
   --cta-pill-right-fg: 0 0% 100%;
 
   --hover-shadow-ink: 0 0 0;
-  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.48);
+  --card-shadow: none;
+  --card-shadow-hover: none;
 }
 
 /* ============================================================================
@@ -211,38 +214,36 @@ body {
   --muted-foreground: 220 12% 38%;
   --border: 220 15% 84%;
   --card-border: 220 15% 86%;
-  --card-border-hover: 142 55% 44%;
+  --card-border-hover: 217 75% 52%;
   --hover-shadow-ink: 15 23 42;
-  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --card-shadow-hover: 0 12px 26px rgba(15, 23, 42, 0.14);
+  --card-shadow: none;
+  --card-shadow-hover: none;
   color: hsl(var(--foreground));
 }
 
 /* ============================================================================
-   ATTO CANONICAL CARD HOVER (Zero Position Shift, 5px Left Accent)
+   ATTO CANONICAL CARD HOVER (Zero Position Shift, Crisp 5px Left Accent, No Glow)
    ============================================================================ */
 .atto-card {
   background-color: hsl(var(--card-bg));
   color: hsl(var(--card-foreground));
   border: 1px solid hsl(var(--card-border));
   border-left: 5px solid transparent;
-  box-shadow: var(--card-shadow);
-  transition: box-shadow 300ms ease, border-left-color 300ms ease, background-color 300ms ease;
+  transition: border-left-color 220ms ease, background-color 220ms ease, border-color 220ms ease;
 }
 
 .atto-card:hover {
   background-color: hsl(var(--card-bg-hover));
   border-left-color: hsl(var(--primary-bright));
-  box-shadow: var(--card-shadow-hover);
 }
 
 .atto-card:hover .atto-card-title {
-  color: hsl(var(--primary-darker));
-  transition: color 300ms ease;
+  color: hsl(var(--primary-bright));
+  transition: color 220ms ease;
 }
 
 /* ============================================================================
-   STICKY-STACK FOLDABLE DECK (.sss-stack — Dr. Arefin 1:1 Stepped Deck)
+   STICKY-STACK FOLDABLE DECK (.sss-stack — Crisp Flat Bordered Deck)
    ============================================================================ */
 .sss-stack {
   display: flex;
@@ -260,8 +261,6 @@ body {
   min-height: 420px;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.32);
-  transition: box-shadow 280ms ease;
 }
 
 @media (max-width: 767px) {
@@ -278,19 +277,17 @@ body {
 }
 
 /* ============================================================================
-   HERO RADIAL SPOTLIGHT & BUTTONS
+   CLEAN FLAT HERO & CRISP BUTTONS (ZERO GLOWS)
    ============================================================================ */
 .hero-spotlight {
-  background:
-    radial-gradient(58% 65% at 80% 45%, hsl(var(--primary-bright) / 0.16) 0%, hsl(var(--surface-section)) 42%, transparent 78%),
-    radial-gradient(38% 46% at 15% 20%, hsl(var(--status-gold) / 0.08) 0%, transparent 65%);
+  background-color: hsl(var(--background));
 }
 
 .btn-brand {
   background-color: hsl(var(--primary-bright));
-  color: #000000;
+  color: #ffffff;
   font-weight: 600;
-  transition: background-color 250ms ease, color 250ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .btn-brand:hover {
@@ -303,18 +300,18 @@ body {
   background-color: hsl(var(--card));
   color: hsl(var(--foreground));
   font-weight: 600;
-  transition: border-color 250ms ease, color 250ms ease;
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease;
 }
 
 .btn-brand-outline:hover {
   border-color: hsl(var(--primary-bright));
-  color: hsl(var(--primary-bright));
+  background-color: hsl(var(--card-bg-hover));
+  color: hsl(var(--foreground));
 }
 
 .keyword-hover:hover {
   color: hsl(var(--primary-bright));
-  text-shadow: 1px 0.7px 0 rgb(var(--hover-shadow-ink));
-  transition: color 200ms ease, text-shadow 200ms ease;
+  transition: color 200ms ease;
 }
 
 /* ============================================================================

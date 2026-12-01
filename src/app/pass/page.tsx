@@ -29,7 +29,7 @@ export default function GatePassPage() {
         <div className="mx-auto max-w-2xl">
           <div className="atto-card rounded-3xl p-8 md:p-10">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#14bb3e]/15 px-3.5 py-1 text-xs font-bold text-[#14bb3e]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--status-live))]/15 px-3.5 py-1 text-xs font-bold text-[hsl(var(--status-live))]">
                 <CheckCircle2 className="h-4 w-4" /> PAYMENT CONFIRMED · ENTRY READY
               </span>
               <span className="font-mono text-xs text-[hsl(var(--muted-foreground))]">
@@ -66,13 +66,13 @@ export default function GatePassPage() {
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3">
                     <div className="text-[hsl(var(--muted-foreground))]">Door Status</div>
-                    <div className={`mt-1 font-bold ${gateUnlocked ? "text-[#14bb3e]" : "text-amber-400"}`}>
+                    <div className={`mt-1 font-bold ${gateUnlocked ? "text-[hsl(var(--status-live))]" : "text-amber-400"}`}>
                       {gateUnlocked ? "UNLOCKED (0.3s)" : "READY TO SCAN"}
                     </div>
                   </div>
                   <div className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-3">
                     <div className="text-[hsl(var(--muted-foreground))]">Court Lighting</div>
-                    <div className="mt-1 flex items-center gap-1 font-bold text-[#14bb3e]">
+                    <div className="mt-1 flex items-center gap-1 font-bold text-[hsl(var(--status-gold))]">
                       <Lightbulb className="h-3.5 w-3.5" /> 500 Lux Ready
                     </div>
                   </div>

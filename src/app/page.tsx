@@ -42,7 +42,7 @@ const HOW_IT_WORKS_STEPS = [
       text: "#0B1120",
       muted: "#475569",
       border: "rgba(15,23,42,0.10)",
-      tagColor: "#0f963d",
+      tagColor: "#1051d4",
     },
   },
   {
@@ -78,16 +78,16 @@ const HOW_IT_WORKS_STEPS = [
     href: "/tables",
     image: "/assets/images/arena_match_intensity.jpg",
     cardStyle: {
-      bg: "#19bd52",
-      text: "#051409",
-      muted: "#072610",
-      border: "rgba(0,0,0,0.16)",
-      tagColor: "#051409",
+      bg: "#1d4ed8",
+      text: "#FFFFFF",
+      muted: "#DBEAFE",
+      border: "rgba(255,255,255,0.22)",
+      tagColor: "#fde047",
     },
   },
   {
     step: "04",
-    tag: "AI SCORE & 55\" TV FEED",
+    tag: "AI SCORE & 55\" TV DISPLAY",
     title: "Play Ranked Matches & Climb the League",
     desc: "Overhead AI cameras track rallies, sync Mortal Kombat-style 1v1 challenge cards to the 55\" Stadium TV, and settle XP pots automatically.",
     stats: [
@@ -170,21 +170,21 @@ export default function HomePage() {
                   className="btn-brand-outline inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
                 >
                   <MonitorPlay className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
-                  Watch 55&quot; TV Feed
+                  Open 55&quot; TV Display
                 </Link>
               </div>
 
               {/* Quick Live Badges */}
               <div className="mt-8 flex flex-wrap items-center gap-5 text-xs font-medium text-[hsl(var(--muted-foreground))]">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--primary-bright))]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--status-live))]" />
                   <strong className="text-[hsl(var(--foreground))]">
                     {freeCount} of {displayTables.length} Courts Free
                   </strong>{" "}
                   Right Now
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Zap className="h-3.5 w-3.5 text-amber-400" />
+                  <Zap className="h-3.5 w-3.5 text-[hsl(var(--status-gold))]" />
                   Happy Hour: 50 sen/hr rates
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -196,7 +196,7 @@ export default function HomePage() {
 
             {/* RIGHT 40% — PRESERVED HERO VIDEO STAGE (arena_highlight.mp4) */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card))] shadow-2xl">
+              <div className="relative overflow-hidden rounded-3xl border border-[hsl(var(--card-border))] bg-[hsl(var(--card))]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-[4/4.4]">
                   <video
                     src="/assets/videos/arena_highlight.mp4"
@@ -221,7 +221,7 @@ export default function HomePage() {
 
                   <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-black/75 p-3.5 text-white backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:p-4">
                     <div>
-                      <div className="text-[11px] font-semibold tracking-wider text-[hsl(var(--primary-bright))] uppercase">
+                      <div className="text-[11px] font-semibold tracking-wider text-[hsl(var(--status-gold))] uppercase">
                         Venue Highlight Reel
                       </div>
                       <div className="mt-0.5 text-xs text-slate-200 sm:text-sm">
@@ -230,7 +230,7 @@ export default function HomePage() {
                     </div>
                     <Link
                       href="/tables"
-                      className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#19bd52] hover:text-black"
+                      className="shrink-0 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[hsl(var(--primary-bright))] hover:text-white"
                     >
                       Court Radar →
                     </Link>
@@ -247,17 +247,17 @@ export default function HomePage() {
         <div className="arefin-container">
           <div className="gap-px-grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
             {[
-              { value: "24/7", label: "UNMANNED ACCESS" },
-              { value: "10", label: "ITTF COURTS" },
-              { value: "0.3s", label: "TURNSTILE QR GATE" },
-              { value: `RM ${fees.visitFee.toFixed(2)}`, label: "MEMBER PER VISIT" },
-              { value: `${activeBranch.telemetry.lightingLux} Lux`, label: "AUTO SMART LIGHTING" },
+              { value: "24/7", label: "UNMANNED ACCESS", accent: "text-[hsl(var(--primary-bright))]" },
+              { value: "10", label: "ITTF COURTS", accent: "text-[hsl(var(--foreground))]" },
+              { value: "0.3s", label: "TURNSTILE QR GATE", accent: "text-[hsl(var(--primary-bright))]" },
+              { value: `RM ${fees.visitFee.toFixed(2)}`, label: "MEMBER PER VISIT", accent: "text-[hsl(var(--status-gold))]" },
+              { value: `${activeBranch.telemetry.lightingLux} Lux`, label: "AUTO SMART LIGHTING", accent: "text-[hsl(var(--status-crimson))]" },
             ].map((stat) => (
               <div
                 key={stat.label}
                 className="bg-[hsl(var(--card-bg))] p-6 transition-colors hover:bg-[hsl(var(--card-bg-hover))]"
               >
-                <div className="font-heading text-2xl font-bold text-[hsl(var(--primary-bright))] md:text-3xl">
+                <div className={`font-heading text-2xl font-bold md:text-3xl ${stat.accent}`}>
                   {stat.value}
                 </div>
                 <div className="mt-1 text-[11px] font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
@@ -273,7 +273,7 @@ export default function HomePage() {
       <section className="border-t border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-20 md:py-24" id="pricing">
         <div className="arefin-container">
           <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--status-gold))] uppercase">
               Transparent Dynamic Rates
             </p>
             <h2
@@ -306,9 +306,9 @@ export default function HomePage() {
                   </span>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Instant DuitNow QR or Card entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Full 500 Lux court access</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Digital scoreboard &amp; 1500 XP start</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Instant DuitNow QR or Card entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Full 500 Lux court access</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Digital scoreboard &amp; 1500 XP start</li>
                 </ul>
               </div>
               <Link
@@ -320,19 +320,19 @@ export default function HomePage() {
             </div>
 
             {/* Monthly Unlimited (Most Popular) */}
-            <div className="atto-card relative flex flex-col justify-between rounded-2xl !border-2 !border-[#14bb3e] p-8 shadow-xl">
-              <span className="absolute -top-3.5 left-8 rounded-full bg-[#14bb3e] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase">
+            <div className="atto-card relative flex flex-col justify-between rounded-2xl !border-2 !border-[hsl(var(--status-gold))] p-8">
+              <span className="absolute -top-3.5 left-8 rounded-full bg-[hsl(var(--status-gold))] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase">
                 Most Popular · ~90 sen / day
               </span>
               <div>
-                <p className="text-xs font-semibold tracking-widest text-[#079a14] uppercase">
+                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-gold))] uppercase">
                   24/7 Unlimited Access
                 </p>
                 <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
                   Monthly Membership
                 </h3>
                 <div className="mt-5 flex items-baseline gap-2">
-                  <span className="font-heading text-4xl font-bold text-[#079a14]">
+                  <span className="font-heading text-4xl font-bold text-[hsl(var(--status-gold))]">
                     RM {fees.monthlyFee.toFixed(0)}
                   </span>
                   <span className="text-sm text-[hsl(var(--muted-foreground))]">
@@ -340,10 +340,10 @@ export default function HomePage() {
                   </span>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Unlimited 24/7 turnstile entry</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Free DHS paddle &amp; 3-star ball rentals</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 50% Happy Hour &amp; full XP Challenges</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Priority Champion Bidding queue</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Unlimited 24/7 turnstile entry</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Free DHS paddle &amp; 3-star ball rentals</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> 50% Happy Hour &amp; full XP Challenges</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Priority Champion Bidding queue</li>
                 </ul>
               </div>
               <Link
@@ -357,7 +357,7 @@ export default function HomePage() {
             {/* VIP Annual */}
             <div className="atto-card flex flex-col justify-between rounded-2xl p-8">
               <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
+                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-crimson))] uppercase">
                   Pro &amp; League Tier
                 </p>
                 <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
@@ -372,10 +372,10 @@ export default function HomePage() {
                   </span>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-[hsl(var(--muted-foreground))]">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Everything in Monthly Unlimited</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Dedicated smart gear locker</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> 5 free guest passes every month</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[#14bb3e]" /> Official jersey &amp; tournament entries</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Everything in Monthly Unlimited</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Dedicated smart gear locker</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> 5 free guest passes every month</li>
+                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 text-[hsl(var(--status-crimson))]" /> Official jersey &amp; tournament entries</li>
                 </ul>
               </div>
               <Link
@@ -393,14 +393,14 @@ export default function HomePage() {
       <section className="contrast-band border-y border-[hsl(var(--hairline))] py-20 md:py-28" id="how-it-works">
         <div className="arefin-container">
           <div className="mx-auto mb-14 max-w-3xl text-center">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#0f963d] uppercase">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#1051d4] uppercase">
               Autonomous 4-Step Experience
             </p>
             <h2
               className="font-heading mt-3 font-bold tracking-tight"
               style={{ fontSize: "var(--fs-h2)", lineHeight: 1.18 }}
             >
-              How <span className="keyword-hover text-[#0f963d]">&ldquo;No Man Show&rdquo;</span> Works
+              How <span className="keyword-hover text-[#1051d4]">&ldquo;No Man Show&rdquo;</span> Works
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[hsl(var(--muted-foreground))]">
               The web app is your receptionist, gate key, light switch, and referee—designed so you spend zero seconds waiting.
@@ -468,7 +468,7 @@ export default function HomePage() {
                       </div>
                       <Link
                         href={item.href}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-black/90 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f963d]"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-black/90 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[hsl(var(--primary-darker))]"
                       >
                         {item.ctaLabel}
                         <ArrowRight className="h-4 w-4" />
@@ -496,7 +496,7 @@ export default function HomePage() {
         <div className="arefin-container">
           <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--primary-bright))] uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[hsl(var(--status-crimson))] uppercase">
                 Arena Atmosphere
               </p>
               <h2
@@ -504,14 +504,14 @@ export default function HomePage() {
                 style={{ fontSize: "var(--fs-h2)" }}
               >
                 Built for Midnight Rallies &amp;{" "}
-                <span className="keyword-hover text-[hsl(var(--primary-bright))]">
+                <span className="keyword-hover text-[hsl(var(--status-crimson))]">
                   Tournament Focus
                 </span>
               </h2>
             </div>
             <Link
               href="/entry"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--primary-bright))] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(var(--status-crimson))] hover:underline"
             >
               Book your first session <ArrowRight className="h-4 w-4" />
             </Link>
@@ -522,18 +522,21 @@ export default function HomePage() {
               {
                 img: "/assets/images/arena_live_rally.jpg",
                 tag: "ITTF REGULATION",
+                tagColor: "text-[hsl(var(--primary-bright))]",
                 title: "Anti-Glare Stadium Flooring & 500 Lux",
                 body: "Every court uses tournament-grade matte surfaces with automated overhead broadcast lighting.",
               },
               {
                 img: "/assets/images/arena_tournament_hall.jpg",
                 tag: "COMPETITIVE LADDER",
+                tagColor: "text-[hsl(var(--status-crimson))]",
                 title: "XP Wagers & Mortal Kombat Match Reveals",
                 body: "Challenge players on neighboring tables for 200 or 500 XP and light up the 55\" TV wall.",
               },
               {
                 img: "/assets/images/arena_paddles_closeup.jpg",
                 tag: "ZERO GEAR NEEDED",
+                tagColor: "text-[hsl(var(--status-gold))]",
                 title: "Complimentary DHS Paddles & 3-Star Balls",
                 body: "Members unlock complimentary gear lockers on check-in—show up straight from work or at 2 AM.",
               },
@@ -548,7 +551,7 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-6">
-                  <p className="text-[11px] font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
+                  <p className={`text-[11px] font-semibold tracking-widest uppercase ${card.tagColor}`}>
                     {card.tag}
                   </p>
                   <h3 className="atto-card-title font-heading mt-2 text-xl font-bold">
@@ -594,9 +597,9 @@ export default function HomePage() {
                 const selected = inspectedTable?.id === t.id;
                 const badgeColor =
                   t.status === "free"
-                    ? "bg-[#14bb3e]/15 text-[#14bb3e] border-[#14bb3e]/40"
+                    ? "bg-[hsl(var(--status-live))]/15 text-[hsl(var(--status-live))] border-[hsl(var(--status-live))]/40"
                     : t.status === "occupied"
-                    ? "bg-red-500/15 text-red-400 border-red-500/40"
+                    ? "bg-[hsl(var(--status-crimson))]/15 text-[hsl(var(--status-crimson))] border-[hsl(var(--status-crimson))]/40"
                     : t.status === "reserved"
                     ? "bg-amber-500/15 text-amber-400 border-amber-500/40"
                     : "bg-slate-500/15 text-slate-400 border-slate-500/40";
@@ -606,7 +609,7 @@ export default function HomePage() {
                     key={t.id}
                     onClick={() => setSelectedCourtId(t.id)}
                     className={`atto-card flex min-h-[116px] flex-col justify-between rounded-xl p-4 text-left ${
-                      selected ? "!border-[hsl(var(--primary-bright))] ring-1 ring-[hsl(var(--primary-bright))]" : ""
+                      selected ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1.5">
@@ -713,7 +716,7 @@ export default function HomePage() {
           {/* Olympic Podium & 55" Stadium TV Teaser */}
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
+              <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-gold))] uppercase">
                 Arena League &amp; 55&quot; Stadium TV
               </p>
               <h2
@@ -721,7 +724,7 @@ export default function HomePage() {
                 style={{ fontSize: "var(--fs-h2)" }}
               >
                 Climb the{" "}
-                <span className="keyword-hover text-[hsl(var(--primary-bright))]">
+                <span className="keyword-hover text-[hsl(var(--status-gold))]">
                   Olympic Podium
                 </span>
               </h2>
@@ -755,12 +758,18 @@ export default function HomePage() {
                   <img
                     src={p.avatar}
                     alt={p.displayName}
-                    className="h-16 w-16 rounded-full border-2 border-[hsl(var(--primary-bright))] object-cover"
+                    className={`h-16 w-16 rounded-full border-2 object-cover ${
+                      idx === 0
+                        ? "border-amber-400"
+                        : idx === 1
+                        ? "border-slate-300"
+                        : "border-orange-400"
+                    }`}
                   />
                   <h3 className="atto-card-title font-heading mt-3 text-lg font-bold">
                     {p.displayName}
                   </h3>
-                  <div className="mt-1 text-sm font-bold text-[hsl(var(--primary-bright))]">
+                  <div className="mt-1 text-sm font-bold text-[hsl(var(--status-gold))]">
                     {p.xp.toLocaleString()} XP
                   </div>
                   <div className="mt-2 inline-flex items-center gap-1 text-xs text-[hsl(var(--muted-foreground))]">

@@ -241,7 +241,7 @@ export default function PaymentPage() {
                 type="checkbox"
                 checked={fineAck}
                 onChange={(e) => setFineAck(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#14bb3e]"
+                className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary-bright))]"
               />
               <span>
                 I acknowledge the RM {settings.overstayFineAmount.toFixed(0)} contractual overstay penalty if I exceed my booked session window ({settings.walkInDurationMinutes / 60} hours for walk-in).

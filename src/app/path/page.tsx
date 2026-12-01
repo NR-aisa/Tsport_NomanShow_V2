@@ -109,7 +109,7 @@ export default function GamificationPathPage() {
             <img
               src={currentUser.avatar}
               alt={currentUser.displayName}
-              className="h-11 w-11 rounded-full border-2 border-[#19bd52] object-cover"
+              className="h-11 w-11 rounded-full border-2 border-[hsl(var(--primary-bright))] object-cover"
             />
             <div>
               <div className="text-xs font-semibold text-[hsl(var(--muted-foreground))] uppercase">
@@ -125,7 +125,7 @@ export default function GamificationPathPage() {
             <div className="flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-400">
               <Flame className="h-4 w-4" /> 7-Day Streak
             </div>
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#19bd52]/40 bg-[#19bd52]/10 px-3.5 py-2 text-xs font-bold text-[#19bd52]">
+            <div className="flex items-center gap-1.5 rounded-xl border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 px-3.5 py-2 text-xs font-bold text-[hsl(var(--primary-bright))]">
               <Star className="h-4 w-4 fill-current" /> {currentUser.xp.toLocaleString()} XP
             </div>
             <div className="flex items-center gap-1.5 rounded-xl border border-[#f13b60]/40 bg-[#f13b60]/10 px-3.5 py-2 text-xs font-bold text-[#f13b60]">
@@ -146,7 +146,7 @@ export default function GamificationPathPage() {
               onClick={() => setActiveTab(t.id)}
               className={`min-h-[44px] rounded-xl px-5 text-xs font-bold uppercase transition ${
                 activeTab === t.id
-                  ? "btn-brand border-b-4 border-[#0c722f]"
+                  ? "btn-brand border-b-4 border-[#1051d4]"
                   : "border border-[hsl(var(--border))] bg-[hsl(var(--card))]"
               }`}
             >
@@ -156,7 +156,7 @@ export default function GamificationPathPage() {
         </div>
 
         {celebrationMsg && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#19bd52]/50 bg-[#19bd52]/15 p-4 text-xs font-bold text-[#19bd52]">
+          <div className="flex items-center gap-2 rounded-xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--primary-bright))]/15 p-4 text-xs font-bold text-[hsl(var(--primary-bright))]">
             <Sparkles className="h-4 w-4 shrink-0" /> {celebrationMsg}
           </div>
         )}
@@ -169,7 +169,7 @@ export default function GamificationPathPage() {
               {/* Unit Header Banner */}
               <div className="flex items-center justify-between rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
                 <div>
-                  <p className="text-[11px] font-bold tracking-widest text-[#19bd52] uppercase">
+                  <p className="text-[11px] font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
                     SECTION 3 · DIVISION 1
                   </p>
                   <h2 className="font-heading mt-1 text-lg font-bold">
@@ -201,7 +201,7 @@ export default function GamificationPathPage() {
                   <path
                     d="M 200 50 C 200 115, 112 115, 112 195 C 112 275, 288 275, 288 355"
                     fill="none"
-                    stroke="#19bd52"
+                    stroke="#2f73f0"
                     strokeWidth="8"
                     strokeLinecap="round"
                   />
@@ -228,28 +228,23 @@ export default function GamificationPathPage() {
                               : "0%",
                         }}
                       >
-                        {/* Floating Bouncing Duolingo "START" Bubble */}
+                        {/* Floating Crisp "START" Badge (No Heavy Glow/Shadow) */}
                         {isCurrent && (
-                          <div className="mb-2 animate-bounce rounded-xl border border-[#f9a816]/60 bg-[#f9a816] px-3 py-1 text-[11px] font-extrabold text-black uppercase shadow-lg">
+                          <div className="mb-2 rounded-xl border border-[#f9a816] bg-[#f9a816] px-3 py-1 text-[11px] font-extrabold text-black uppercase">
                             Start Here · {node.xpReq} XP
                           </div>
                         )}
 
                         <div className="relative flex items-center justify-center">
-                          {/* Pulsing Glow Ring on Active Node */}
-                          {isCurrent && (
-                            <span className="absolute h-24 w-24 animate-ping rounded-full bg-[#f9a816]/30" />
-                          )}
-
-                          {/* Tactile 3D Duolingo Node Button */}
+                          {/* Tactile 3D Duolingo Node Button (Crisp Border, Zero Glow Halo) */}
                           <button
                             type="button"
                             onClick={() => node.hasChest && openChest(node.level)}
-                            className={`relative flex h-20 w-20 items-center justify-center rounded-full border-b-[6px] shadow-xl transition active:translate-y-1 active:border-b-2 ${
+                            className={`relative flex h-20 w-20 items-center justify-center rounded-full border-b-[6px] transition active:translate-y-1 active:border-b-2 ${
                               unlocked
-                                ? "border-[#0e7a34] bg-[#19bd52] text-black"
+                                ? "border-[#1051d4] bg-[#2f73f0] text-white"
                                 : isCurrent
-                                ? "border-[#b47409] bg-[#f9a816] text-black"
+                                ? "border-[#b47409] bg-[#f9a816] text-black ring-2 ring-[#f9a816]/60"
                                 : "border-slate-800 bg-[hsl(var(--surface-section))] text-[hsl(var(--muted-foreground))]"
                             }`}
                             title={node.title}
@@ -279,7 +274,7 @@ export default function GamificationPathPage() {
                             disabled={chestClaimed}
                             className={`mt-2 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold ${
                               chestClaimed
-                                ? "bg-[#19bd52]/15 text-[#19bd52]"
+                                ? "bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]"
                                 : "border-b-2 border-amber-700 bg-amber-400 text-black hover:bg-amber-300"
                             }`}
                           >
@@ -296,9 +291,9 @@ export default function GamificationPathPage() {
 
             {/* RIGHT 42% — Active Node & Matchmaker Sidebar */}
             <div className="space-y-5 lg:col-span-5">
-              <div className="atto-card rounded-3xl !border-[#19bd52]/40 p-7">
+              <div className="atto-card rounded-3xl !border-[hsl(var(--primary-bright))]/40 p-7">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-md bg-[#19bd52]/15 px-2.5 py-1 text-[11px] font-bold text-[#19bd52] uppercase">
+                  <span className="rounded-md bg-[hsl(var(--primary-bright))]/15 px-2.5 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
                     ACTIVE NODE • 0{activeNode.level}
                   </span>
                   <span className="text-xs font-bold text-amber-400">
@@ -346,13 +341,13 @@ export default function GamificationPathPage() {
                   <div>
                     <Gift className="h-6 w-6 text-amber-400" />
                     <h2 className="atto-card-title font-heading mt-3 text-lg font-bold">{q.title}</h2>
-                    <div className="mt-1 text-xs font-bold text-[#19bd52]">+{q.reward} XP</div>
+                    <div className="mt-1 text-xs font-bold text-[hsl(var(--status-gold))]">+{q.reward} XP</div>
                   </div>
                   <button
                     onClick={() => claimQuest(q.id, q.reward)}
                     disabled={claimed}
                     className={`mt-5 min-h-[44px] rounded-xl text-xs font-semibold ${
-                      claimed ? "bg-[#19bd52]/15 text-[#19bd52]" : "btn-brand"
+                      claimed ? "bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]" : "btn-brand"
                     }`}
                   >
                     {claimed ? (
@@ -375,7 +370,7 @@ export default function GamificationPathPage() {
             {drills.map((d) => (
               <div key={d.id} className="atto-card flex flex-col justify-between rounded-2xl p-6">
                 <div>
-                  <Swords className="h-6 w-6 text-[#19bd52]" />
+                  <Swords className="h-6 w-6 text-[hsl(var(--status-crimson))]" />
                   <h2 className="atto-card-title font-heading mt-3 text-lg font-bold">{d.title}</h2>
                   <p className="mt-1 text-xs text-amber-400">+{d.xp} Practice XP</p>
                 </div>

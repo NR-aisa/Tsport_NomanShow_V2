@@ -58,7 +58,7 @@ export function SiteFooter() {
               <li><Link href="/seek" className="hover:text-[hsl(var(--primary-bright))]">Seek Opponent Radar</Link></li>
               <li><Link href="/bidding" className="hover:text-[hsl(var(--primary-bright))]">Champion Bidding</Link></li>
               <li><Link href="/xp-store" className="hover:text-[hsl(var(--primary-bright))]">XP Store &amp; Social Loans</Link></li>
-              <li><Link href="/tv" className="hover:text-[hsl(var(--primary-bright))]">55&quot; Stadium TV Feed</Link></li>
+              <li><Link href="/tv" className="hover:text-[hsl(var(--primary-bright))]">55&quot; Stadium TV Display</Link></li>
               <li><Link href="/admin" className="hover:text-[hsl(var(--primary-bright))]">Multi-Tenant Admin Console</Link></li>
             </ul>
           </div>

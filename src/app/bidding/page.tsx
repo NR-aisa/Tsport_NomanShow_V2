@@ -48,7 +48,7 @@ export default function ChampionBiddingPage() {
               </span>
               <h1 className="font-heading mt-3 text-3xl font-bold">{champion.displayName}</h1>
               <p className="mt-1 flex items-center gap-3 text-sm text-[hsl(var(--muted-foreground))]">
-                <span className="font-bold text-[#14bb3e]">{champion.xp.toLocaleString()} XP</span>
+                <span className="font-bold text-[hsl(var(--status-gold))]">{champion.xp.toLocaleString()} XP</span>
                 <span className="inline-flex items-center gap-1">
                   <Flame className="h-4 w-4 text-amber-400" /> {champion.wins}W – {champion.losses}L
                 </span>
@@ -71,7 +71,7 @@ export default function ChampionBiddingPage() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <form onSubmit={handleBid} className="atto-card space-y-4 rounded-2xl p-6 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#14bb3e] uppercase">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <Gavel className="h-4 w-4" /> Place Challenger Bid
             </div>
             <h2 className="font-heading text-xl font-bold">
@@ -96,7 +96,7 @@ export default function ChampionBiddingPage() {
                   type="button"
                   key={preset}
                   onClick={() => setBidAmount(preset)}
-                  className="rounded-lg border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-semibold hover:border-[#14bb3e]"
+                  className="rounded-lg border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-semibold hover:border-[hsl(var(--primary-bright))]"
                 >
                   {preset} XP
                 </button>
@@ -137,14 +137,14 @@ export default function ChampionBiddingPage() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="font-heading text-lg font-bold text-[#14bb3e]">
+                      <span className="font-heading text-lg font-bold text-[hsl(var(--status-gold))]">
                         {b.amountXp} XP
                       </span>
                       {b.status === "pending" ? (
                         <div className="flex gap-1.5">
                           <button
                             onClick={() => resolveChampionBid(b.id, "accepted")}
-                            className="rounded-lg bg-[#14bb3e] px-2.5 py-1 text-[11px] font-bold text-black"
+                            className="rounded-lg bg-[hsl(var(--primary-bright))] px-2.5 py-1 text-[11px] font-bold text-white"
                           >
                             Accept
                           </button>

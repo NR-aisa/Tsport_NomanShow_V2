@@ -72,7 +72,7 @@ export default function XpStorePage() {
         </div>
 
         {banner && (
-          <div className="flex items-center gap-2 rounded-xl border border-[#14bb3e]/40 bg-[#14bb3e]/10 p-4 text-xs font-semibold text-[#14bb3e]">
+          <div className="flex items-center gap-2 rounded-xl border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-4 text-xs font-semibold text-[hsl(var(--primary-bright))]">
             <CheckCircle2 className="h-4 w-4 shrink-0" /> {banner}
           </div>
         )}
@@ -110,7 +110,7 @@ export default function XpStorePage() {
         {/* Social XP Loans (§7.5) */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <form onSubmit={handleLoan} className="atto-card space-y-4 rounded-2xl p-6 lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#14bb3e] uppercase">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <HandCoins className="h-4 w-4" /> Lend XP to a Rival
             </div>
             <h2 className="font-heading text-xl font-bold">Issue Social XP Loan</h2>
@@ -187,7 +187,7 @@ export default function XpStorePage() {
                         Repay {l.amountXp} XP
                       </button>
                     ) : (
-                      <span className="rounded-full bg-[#14bb3e]/15 px-3 py-1 text-xs font-bold text-[#14bb3e]">
+                      <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-1 text-xs font-bold text-[hsl(var(--primary-bright))]">
                         REPAID
                       </span>
                     )}

@@ -27,10 +27,10 @@ export default function ProfilePage() {
             <img
               src={currentUser.avatar}
               alt={currentUser.displayName}
-              className="h-20 w-20 rounded-2xl border-2 border-[#14bb3e] object-cover"
+              className="h-20 w-20 rounded-2xl border-2 border-[hsl(var(--primary-bright))] object-cover"
             />
             <div>
-              <span className="rounded-full bg-[#14bb3e]/15 px-3 py-0.5 text-xs font-bold text-[#14bb3e] uppercase">
+              <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-0.5 text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
                 {currentUser.membership} Membership
               </span>
               <h1 className="font-heading mt-2 text-3xl font-bold">{currentUser.name}</h1>
@@ -56,7 +56,7 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* PDPA Privacy Toggle (§9.3) */}
           <div className="atto-card rounded-2xl p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[#14bb3e] uppercase">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <ShieldCheck className="h-4 w-4" /> PDPA 2010 Privacy Controls
             </div>
             <h2 className="font-heading mt-2 text-xl font-bold">
@@ -74,7 +74,7 @@ export default function ProfilePage() {
                 type="checkbox"
                 checked={!!currentUser.leaderboardOptOut}
                 onChange={toggleLeaderboardOptOut}
-                className="h-5 w-5 accent-[#14bb3e]"
+                className="h-5 w-5 accent-[hsl(var(--primary-bright))]"
               />
             </label>
           </div>
@@ -102,7 +102,7 @@ export default function ProfilePage() {
                   Pay Fine Now
                 </button>
               ) : (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#14bb3e]">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[hsl(var(--status-live))]">
                   <Award className="h-4 w-4" /> Clear Standing
                 </span>
               )}
@@ -131,7 +131,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-xs text-[hsl(var(--muted-foreground))]">{t.timestamp}</span>
-                  <span className="font-heading font-bold text-[#14bb3e]">
+                  <span className="font-heading font-bold text-[hsl(var(--status-gold))]">
                     RM {t.amountRm.toFixed(2)}
                   </span>
                 </div>

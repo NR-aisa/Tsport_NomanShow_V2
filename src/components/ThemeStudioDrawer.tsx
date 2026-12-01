@@ -5,8 +5,8 @@ import { Check, Copy, Palette, RotateCcw, X } from "lucide-react";
 import { ThemePresetId, useArena } from "@/lib/arena-context";
 
 const PRESETS: { id: ThemePresetId; name: string; subtitle: string; sw: [string, string, string] }[] = [
-  { id: "arena-dark", name: "Midnight Stadium", subtitle: "Obsidian Slate + Volt/Gold/Crimson", sw: ["#0b0e14", "#19bd52", "#f9a816"] },
-  { id: "arena-light", name: "Day Arena Frost", subtitle: "Clean Athletic White + Slate", sw: ["#f5f7fa", "#18b34e", "#0c8c38"] },
+  { id: "arena-dark", name: "Midnight Stadium Cobalt", subtitle: "Obsidian Slate + Court Cobalt / Gold / Crimson", sw: ["#0c1018", "#2f73f0", "#f9a816"] },
+  { id: "arena-light", name: "Day Arena Frost", subtitle: "Clean Athletic White + Cobalt Slate", sw: ["#f5f7fa", "#2563eb", "#f9a816"] },
   { id: "slate-crimson", name: "VS Crimson Arena", subtitle: "Tournament Slate + Coral Red", sw: ["#0b0d14", "#f13b60", "#f9a816"] },
 ];
 
@@ -33,7 +33,7 @@ export function ThemeStudioDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-      <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))] shadow-2xl">
+      <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))]">
         <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
           <div className="flex items-center gap-2.5">
             <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-xl">
@@ -136,7 +136,7 @@ export function ThemeStudioDrawer() {
         </div>
 
         <div className="mt-6 space-y-3">
-          <pre className="overflow-x-auto rounded-xl border border-[hsl(var(--border))] bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-emerald-300">
+          <pre className="overflow-x-auto rounded-xl border border-[hsl(var(--border))] bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-sky-300">
             {cssSnippet}
           </pre>
           <button

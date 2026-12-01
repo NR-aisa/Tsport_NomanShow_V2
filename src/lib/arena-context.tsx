@@ -143,14 +143,14 @@ const ArenaContext = createContext<ArenaContextValue | null>(null);
 
 const PRESET_DEFAULTS: Record<ThemePresetId, CustomColors> = {
   "arena-dark": {
-    primaryBright: "#19bd52",
-    primaryDarker: "#0f963d",
-    canvasBg: "#0b0e14",
-    cardBg: "#161b26",
+    primaryBright: "#2f73f0",
+    primaryDarker: "#1051d4",
+    canvasBg: "#0c1018",
+    cardBg: "#171d28",
   },
   "arena-light": {
-    primaryBright: "#18b34e",
-    primaryDarker: "#0c8c38",
+    primaryBright: "#2563eb",
+    primaryDarker: "#1d4ed8",
     canvasBg: "#f5f7fa",
     cardBg: "#ffffff",
   },

@@ -88,7 +88,7 @@ export default function AdminDashboardPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3.5 py-2">
-              <Building2 className="h-4 w-4 text-[#14bb3e]" />
+              <Building2 className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
               <select
                 value={activeBranchId}
                 onChange={(e) => setActiveBranchId(e.target.value)}
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {adminToast && (
-          <div className="rounded-xl border border-[#14bb3e]/40 bg-[#14bb3e]/10 p-3 text-xs font-semibold text-[#14bb3e]">
+          <div className="rounded-xl border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-3 text-xs font-semibold text-[hsl(var(--primary-bright))]">
             {adminToast}
           </div>
         )}
@@ -155,7 +155,7 @@ export default function AdminDashboardPage() {
                   <div className="text-[11px] font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
                     {kpi.label}
                   </div>
-                  <div className="font-heading mt-2 text-2xl font-bold text-[#14bb3e]">
+                  <div className="font-heading mt-2 text-2xl font-bold text-[hsl(var(--primary-bright))]">
                     {kpi.val}
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
                 ].map((bar) => (
                   <div key={bar.hr} className="flex h-full flex-col items-center justify-end gap-2">
                     <div
-                      className="w-full rounded-t-lg bg-[#14bb3e]"
+                      className="w-full rounded-t-lg bg-[hsl(var(--primary-bright))]"
                       style={{ height: `${bar.pct}%` }}
                     />
                     <span className="text-[11px] text-[hsl(var(--muted-foreground))]">{bar.hr}</span>
@@ -215,7 +215,7 @@ export default function AdminDashboardPage() {
                       onClick={() => setTableStatus(t.id, st)}
                       className={`rounded-lg py-1.5 text-[11px] font-semibold uppercase ${
                         t.status === st
-                          ? "bg-[#14bb3e] text-black"
+                          ? "bg-[hsl(var(--primary-bright))] text-white"
                           : "border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]"
                       }`}
                     >
@@ -306,7 +306,7 @@ export default function AdminDashboardPage() {
                     <span className="font-mono font-bold">{t.id}</span> · {t.type} ({t.method}) · {t.timestamp}
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-heading text-sm font-bold text-[#14bb3e]">
+                    <span className="font-heading text-sm font-bold text-[hsl(var(--status-gold))]">
                       RM {t.amountRm.toFixed(2)}
                     </span>
                     <span className="rounded bg-white/10 px-2 py-0.5 font-semibold">{t.status}</span>
@@ -334,7 +334,7 @@ export default function AdminDashboardPage() {
             <div className="atto-card space-y-4 rounded-2xl p-6">
               <h2 className="font-heading text-xl font-bold">55&quot; Display Screen Controller</h2>
               <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                Active TV Mode: <strong className="text-[#14bb3e] uppercase">{tvMode}</strong>
+                Active TV Mode: <strong className="text-[hsl(var(--primary-bright))] uppercase">{tvMode}</strong>
               </p>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {(["leaderboard", "challenge", "bidding", "tables", "announcement"] as TvDisplayMode[]).map((m) => (
@@ -404,7 +404,7 @@ export default function AdminDashboardPage() {
                     step={field.step}
                     value={settings[field.key]}
                     onChange={(e) => updateSettings({ [field.key]: Number(e.target.value) })}
-                    className="mt-2 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 font-mono text-base font-bold outline-none focus:border-[#14bb3e]"
+                    className="mt-2 w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 font-mono text-base font-bold outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </label>
               ))}

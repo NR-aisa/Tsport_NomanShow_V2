@@ -80,26 +80,26 @@ function PlanSelectionContent() {
         )}
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Membership Plan — Highlighted Emerald when already a member */}
+          {/* Membership Plan — Highlighted Cobalt/Gold */}
           <button
             type="button"
             onClick={() => setSelectedPlan("membership")}
             className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
               selectedPlan === "membership"
-                ? "!border-2 !border-[#14bb3e]"
+                ? "!border-2 !border-[hsl(var(--primary-bright))]"
                 : isActiveMember
-                ? "!border-[#14bb3e]/50"
+                ? "!border-[hsl(var(--primary-bright))]/50"
                 : ""
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14bb3e]/15 px-3 py-1 text-[11px] font-bold text-[#14bb3e] uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
                   <Sparkles className="h-3.5 w-3.5" />
                   {isActiveMember ? "Active Member · Check-In" : "Best Value"}
                 </span>
                 {selectedPlan === "membership" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#14bb3e] text-black">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-white">
                     <Check className="h-4 w-4" />
                   </span>
                 )}
@@ -109,7 +109,7 @@ function PlanSelectionContent() {
                 {isActiveMember ? "Member Visit Check-In" : "Monthly Membership"}
               </h2>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="font-heading text-4xl font-bold text-[#14bb3e]">
+                <span className="font-heading text-4xl font-bold text-[hsl(var(--status-gold))]">
                   RM {isActiveMember ? fees.visitFee.toFixed(2) : fees.monthlyFee.toFixed(0)}
                 </span>
                 <span className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -120,9 +120,9 @@ function PlanSelectionContent() {
               </div>
 
               <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> 24/7 unlimited turnstile entry</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> Full XP Challenge &amp; Bidding access</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> Free DHS paddle &amp; ball gear</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> 24/7 unlimited turnstile entry</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Full XP Challenge &amp; Bidding access</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Free DHS paddle &amp; ball gear</li>
               </ul>
             </div>
           </button>
@@ -132,7 +132,7 @@ function PlanSelectionContent() {
             type="button"
             onClick={() => setSelectedPlan("walkin")}
             className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
-              selectedPlan === "walkin" ? "!border-2 !border-[#14bb3e]" : ""
+              selectedPlan === "walkin" ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
             }`}
           >
             <div>
@@ -141,7 +141,7 @@ function PlanSelectionContent() {
                   <Zap className="h-3.5 w-3.5 text-amber-400" /> Walk-In Pass
                 </span>
                 {selectedPlan === "walkin" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#14bb3e] text-black">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-white">
                     <Check className="h-4 w-4" />
                   </span>
                 )}
@@ -160,9 +160,9 @@ function PlanSelectionContent() {
               </div>
 
               <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> No recurring subscription</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> Live session countdown timer</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> No recurring subscription</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Live session countdown timer</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
               </ul>
             </div>
           </button>
@@ -172,7 +172,7 @@ function PlanSelectionContent() {
             type="button"
             onClick={() => setSelectedPlan("vip")}
             className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
-              selectedPlan === "vip" ? "!border-2 !border-[#14bb3e]" : ""
+              selectedPlan === "vip" ? "!border-2 !border-[hsl(var(--status-gold))]" : ""
             }`}
           >
             <div>
@@ -181,7 +181,7 @@ function PlanSelectionContent() {
                   <Crown className="h-3.5 w-3.5" /> Annual VIP
                 </span>
                 {selectedPlan === "vip" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#14bb3e] text-black">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--status-gold))] text-black">
                     <Check className="h-4 w-4" />
                   </span>
                 )}
@@ -200,9 +200,9 @@ function PlanSelectionContent() {
               </div>
 
               <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> Dedicated smart gear locker</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> 5 free guest passes / month</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[#14bb3e]" /> Free cash tournament entries</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Dedicated smart gear locker</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> 5 free guest passes / month</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Free cash tournament entries</li>
               </ul>
             </div>
           </button>

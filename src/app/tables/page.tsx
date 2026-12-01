@@ -53,9 +53,9 @@ export default function TablesPage() {
             const isMine = activeTableId === t.id;
             const statusClasses =
               t.status === "free"
-                ? "bg-[#14bb3e]/15 text-[#14bb3e] border-[#14bb3e]/40"
+                ? "bg-[hsl(var(--status-live))]/15 text-[hsl(var(--status-live))] border-[hsl(var(--status-live))]/40"
                 : t.status === "occupied"
-                ? "bg-red-500/15 text-red-400 border-red-500/40"
+                ? "bg-[hsl(var(--status-crimson))]/15 text-[hsl(var(--status-crimson))] border-[hsl(var(--status-crimson))]/40"
                 : t.status === "reserved"
                 ? "bg-amber-500/15 text-amber-400 border-amber-500/40"
                 : "bg-slate-500/15 text-slate-400 border-slate-500/40";
@@ -64,7 +64,7 @@ export default function TablesPage() {
               <div
                 key={t.id}
                 className={`atto-card flex flex-col justify-between rounded-2xl p-5 ${
-                  isMine ? "!border-2 !border-[#14bb3e]" : ""
+                  isMine ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
                 }`}
               >
                 <div>
@@ -109,7 +109,7 @@ export default function TablesPage() {
                       <Sparkles className="h-3.5 w-3.5" /> Claim Court
                     </button>
                   ) : isMine ? (
-                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#14bb3e]/15 text-xs font-bold text-[#14bb3e]">
+                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[hsl(var(--primary-bright))]/15 text-xs font-bold text-[hsl(var(--primary-bright))]">
                       <CheckCircle2 className="h-4 w-4" /> Checked In
                     </div>
                   ) : t.status === "occupied" ? (

@@ -19,9 +19,9 @@ export function NotificationsDrawer() {
   const iconFor = (kind: string) => {
     switch (kind) {
       case "challenge":
-        return <Swords className="h-4 w-4 text-[hsl(var(--primary-bright))]" />;
+        return <Swords className="h-4 w-4 text-[hsl(var(--status-crimson))]" />;
       case "bid":
-        return <Trophy className="h-4 w-4 text-amber-400" />;
+        return <Trophy className="h-4 w-4 text-[hsl(var(--status-gold))]" />;
       case "fine":
         return <ShieldAlert className="h-4 w-4 text-red-400" />;
       default:
@@ -31,7 +31,7 @@ export function NotificationsDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-      <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))] shadow-2xl">
+      <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))]">
         <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
           <div className="flex items-center gap-2.5">
             <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-xl">

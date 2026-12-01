@@ -90,7 +90,7 @@ export default function LeaderboardPage() {
                   return (
                     <tr
                       key={p.id}
-                      className={isMe ? "bg-[#14bb3e]/10" : "hover:bg-white/[0.02]"}
+                      className={isMe ? "bg-[hsl(var(--primary-bright))]/10" : "hover:bg-white/[0.02]"}
                     >
                       <td className="px-6 py-4 font-heading font-bold">#{idx + 1}</td>
                       <td className="px-6 py-4">
@@ -98,7 +98,7 @@ export default function LeaderboardPage() {
                           <img src={p.avatar} alt={p.displayName} className="h-9 w-9 rounded-full object-cover" />
                           <div>
                             <div className="font-semibold">
-                              {p.displayName} {isMe && <span className="text-xs text-[#14bb3e]">(You)</span>}
+                              {p.displayName} {isMe && <span className="text-xs text-[hsl(var(--primary-bright))]">(You)</span>}
                             </div>
                             {p.isChampion && (
                               <span className="text-[10px] font-bold text-amber-400 uppercase">
@@ -111,16 +111,16 @@ export default function LeaderboardPage() {
                       <td className="px-6 py-4 text-xs text-[hsl(var(--muted-foreground))]">
                         {p.wins}W – {p.losses}L
                       </td>
-                      <td className="px-6 py-4 font-heading font-bold text-[hsl(var(--primary-bright))]">
+                      <td className="px-6 py-4 font-heading font-bold text-[hsl(var(--status-gold))]">
                         {p.xp.toLocaleString()} XP
                       </td>
                       <td className="px-6 py-4 text-right">
                         {!isMe && (
                           <Link
                             href="/challenges/post"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-semibold hover:border-[#14bb3e]"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] px-3 py-1.5 text-xs font-semibold hover:border-[hsl(var(--status-crimson))]"
                           >
-                            <Swords className="h-3.5 w-3.5 text-[#14bb3e]" /> Challenge
+                            <Swords className="h-3.5 w-3.5 text-[hsl(var(--status-crimson))]" /> Challenge
                           </Link>
                         )}
                       </td>

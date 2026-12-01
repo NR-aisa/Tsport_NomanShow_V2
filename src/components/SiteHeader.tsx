@@ -68,8 +68,8 @@ export function SiteHeader() {
             </div>
           </Link>
 
-          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[hsl(var(--primary-bright))]/35 bg-[hsl(var(--primary-bright))]/10 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[hsl(var(--primary-bright))] 2xl:inline-flex">
-            <span className="h-2 w-2 rounded-full bg-[hsl(var(--primary-bright))]" />
+          <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[hsl(var(--status-live))]/40 bg-[hsl(var(--status-live))]/10 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[hsl(var(--status-live))] 2xl:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-[hsl(var(--status-live))]" />
             {freeCount}/{branchTables.length} FREE
           </span>
         </div>
@@ -128,7 +128,7 @@ export function SiteHeader() {
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-[10px] font-bold text-black">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[hsl(var(--status-crimson))] text-[10px] font-bold text-white">
                 {unreadCount}
               </span>
             )}
@@ -168,7 +168,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className={`flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium ${
                   pathname === item.href
-                    ? "bg-[hsl(var(--primary-bright))] font-semibold text-black"
+                    ? "bg-[hsl(var(--primary-bright))] font-semibold text-white"
                     : "bg-[hsl(var(--card))] text-[hsl(var(--foreground))]"
                 }`}
               >
@@ -181,7 +181,7 @@ export function SiteHeader() {
               className="col-span-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[hsl(var(--card))] px-3.5 text-sm font-medium"
             >
               <MonitorPlay className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
-              55&quot; Stadium TV Feed
+              55&quot; Stadium TV Wall
             </Link>
           </div>
           <div className="mt-4 flex justify-center sm:hidden">

@@ -176,7 +176,7 @@ export default function RegisterPage() {
                       setPdpaConsent(e.target.checked);
                       setError("");
                     }}
-                    className="h-5 w-5 accent-[#14bb3e]"
+                    className="h-5 w-5 accent-[hsl(var(--primary-bright))]"
                   />
                   <span>I have read and agree to the PDPA 2010 Privacy Statement &amp; RM {settings.overstayFineAmount.toFixed(0)} fine terms.</span>
                 </label>
