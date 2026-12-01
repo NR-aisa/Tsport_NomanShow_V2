@@ -16,8 +16,9 @@
 
 ---
 
-## 2. V2 Design Principles ("The Luxury of Restraint")
-1. **Editable Token Hierarchy:** 4 curated presets (`midnight-arena`, `crimson-pro`, `royal-cobalt`, `warm-sand`) controlled solely via CSS variables (`--bg-canvas`, `--bg-surface`, `--accent-primary`, `--accent-secondary`, `--accent-gold`, `--gradient-hero`, `--gradient-cta`).
-2. **`gap-px` Precision Grids:** Stat strips use a `1px` border background with `gap-px` so every divider is razor-sharp with zero clipping.
-3. **No-Shift Hover Stability:** Interactive cards use border/opacity/glow transitions rather than layout-shifting geometry jumps.
-4. **Dual-State CTA Capsule:** Unifies quick conversion (`Walk-In Pass RM 17`) with regular entry (`Arena Hub →`) in one signature header pill.
+## 2. V2 Design Principles (Adopted from Dr. Arefin Approved UI Spec)
+See [`docs/05_DR_AREFIN_DESIGN_SPEC_EXTRACTION.md`](./05_DR_AREFIN_DESIGN_SPEC_EXTRACTION.md) for full codebase evidence.
+1. **Two-Green & Slate-Elevation Discipline:** Dark canvas (`220 20% 6%`), alternating section band (`9%`), lifted slate cards (`14%`), and Dr. Arefin's two-green accent discipline (`#14bb3e` resting / `#079a14` hover) + high-contrast mint/light alternating bands (`#E2F8E7`)—all live-customizable via CSS variables (`src/app/globals.css`) and the **Live Color Studio**.
+2. **Atto Canonical Card Hover (No-Shift Stability):** `5px solid transparent` left border at rest → `5px solid #14bb3e` + soft dark drop shadow (`0 10px 25px rgba(0,0,0,0.25)`) + dark-green heading shift on hover—zero `translateY/X` layout jumps.
+3. **Hero Video Stage (`arena_highlight.mp4`) Inside 60:40 Split:** Preserves T Sports' signature hero video from V1 inside Dr. Arefin's asymmetric `60:40` hero layout with soft radial spotlighting and crisp left-column typography.
+4. **Dual-State CTA Capsule & Sticky-Stack Flow:** Exact Atto/Arefin dual-pill (`Walk-In RM 17` · `Or` · `Arena Hub →`) in the sticky navbar, plus staggered sticky-stack narrative cards (`How "No Man Show" Works`).

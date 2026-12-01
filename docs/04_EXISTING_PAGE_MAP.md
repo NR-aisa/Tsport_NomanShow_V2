@@ -5,7 +5,7 @@
 ---
 
 ## A. Commercial Entrance & Onboarding (7 Pages)
-1. `/` — **Commercial Venue Landing & Entrance** *(V1: `arena_landing_screen` + `01. splash_screen`)*
+1. `/` — **Commercial Venue Landing & Entrance** *(V1: `arena_landing_screen` + `01. splash_screen` — redesigned with Dr. Arefin's `60:40` Hero split, Dual-CTA pill, Atto card hover, Sticky-Stack How It Works, alternating light-mint contrast bands, AND preserving V1's looping `arena_highlight.mp4` Hero Video stage)*
 2. `/entry` — **Entry Gate (Member / New / Walk-In Guest)** *(V1: `18. entry_gate_screen`)*
 3. `/login` — **Member Sign-In (Phone/Email + OTP)** *(V1: `19. login_screen`)*
 4. `/register` — **New Guest Registration + PDPA Consent** *(V1: `13. register_screen`)*

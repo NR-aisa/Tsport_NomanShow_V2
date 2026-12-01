@@ -11,6 +11,7 @@
 | Layer | Technology | Why It Solves V1's Pain Points |
 |---|---|---|
 | **Framework** | **Next.js 16 (App Router)** + **React 19** + **TypeScript** | Clean file-based routing for every page, zero Flutter Web canvas limits, native Vercel deployment. |
+| **Design Reference** | **Dr. Arefin Approved UI Spec** (`docs/05_DR_AREFIN_DESIGN_SPEC_EXTRACTION.md`) | Adopts proven slate-dark elevation (`220 20% 6%` → `14%`), two-green restraint (`#14bb3e` / `#079a14`), Atto 5px left-border card hovers, Dual-CTA pill, and sticky-stack rhythm—while keeping **T Sports' Hero Video (`arena_highlight.mp4`)**. |
 | **Styling & Gradients** | **Tailwind CSS v4** + CSS Variables (`src/app/globals.css`) | Every color, gradient stop, surface, glow, and border is editable in one CSS file—plus a live **Color & Gradient Studio** drawer (`src/components/ThemeStudioDrawer.tsx`). |
 | **Motion & Media** | Native CSS keyframes, transitions, and HTML5 video (`arena_highlight.mp4`) | 60fps browser motion with zero Python dependencies. |
 | **Icons** | `lucide-react` | Crisp, scalable vector iconography across light and dark themes. |
