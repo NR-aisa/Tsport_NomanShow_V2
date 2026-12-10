@@ -129,13 +129,8 @@ export default function HomePage() {
       {/* ============== 1A. MOBILE & TABLET VIDEO-FIRST HERO (< 1024px) ============== */}
       <section className="border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] pt-4 pb-8 lg:hidden">
         <div className="arefin-container space-y-5">
-          {/* Top Video Showcase Stage (with photo layer underneath so visual is instant) */}
+          {/* Top Video Showcase Stage */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[hsl(var(--card-border))] bg-[hsl(var(--card))]">
-            <img
-              src="/assets/images/arena_live_rally.jpg"
-              alt="T Sports table tennis rally"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
             <video
               src="/assets/videos/arena_highlight.mp4"
               poster="/assets/images/arena_live_rally.jpg"
@@ -191,14 +186,8 @@ export default function HomePage() {
 
       {/* ============== 1B. DESKTOP FULL-BLEED BLENDED CINEMA HERO (>= 1024px) ============== */}
       <section className="relative hidden min-h-[640px] items-center overflow-hidden border-b border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-24 lg:flex lg:min-h-[680px]">
-        {/* Full-Section Blended Highlight Video */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <img
-            src="/assets/images/arena_live_rally.jpg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
-          />
+        {/* Full-Section Blended Highlight Video (no stacked img beneath transparent video) */}
+        <div className="pointer-events-none absolute inset-0 z-0 bg-[hsl(var(--background))]">
           <video
             src="/assets/videos/arena_highlight.mp4"
             poster="/assets/images/arena_live_rally.jpg"
@@ -206,7 +195,7 @@ export default function HomePage() {
             loop
             muted
             playsInline
-            className="relative h-full w-full object-cover object-center opacity-70"
+            className="h-full w-full object-cover object-center opacity-75"
           />
           {/* Left-to-right readability scrim blending into full canvas */}
           <div
