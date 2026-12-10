@@ -344,7 +344,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============== 2B. TRANSPARENT 3-TIER PRICING MATRIX (LAYER 2) ============== */}
+      {/* ============== 2B. TRANSPARENT 2-OPTION PRICING MATRIX (LAYER 2) ============== */}
       <section className="border-t border-[hsl(var(--hairline))] bg-[hsl(var(--background))] py-12 md:py-20 lg:py-24" id="pricing">
         <div className="arefin-container">
           <div className="mx-auto mb-8 max-w-2xl text-center lg:mb-14">
@@ -362,9 +362,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
-            {/* Walk-In */}
-            <div className="atto-card flex w-[82%] shrink-0 snap-center flex-col justify-between rounded-2xl p-6 sm:w-[58%] lg:w-auto lg:p-8">
+          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-4 pb-2 lg:mx-auto lg:grid lg:max-w-4xl lg:grid-cols-2 lg:gap-8 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
+            {/* Option 1: Walk-In (RM 17 / 3 hrs) */}
+            <div className="atto-card flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-2xl p-6 sm:w-[58%] lg:w-auto lg:p-8">
               <div>
                 <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
                   Ad-Hoc Session
@@ -394,7 +394,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Monthly Unlimited (Most Popular) */}
+            {/* Option 2: Monthly Unlimited (RM 90 / month) */}
             <div className="atto-card relative flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-2xl !border-2 !border-[hsl(var(--status-gold))] p-6 sm:w-[60%] lg:w-auto lg:p-8">
               <span className="absolute -top-3.5 left-6 rounded-full bg-[hsl(var(--status-gold))] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase lg:left-8">
                 Most Popular · ~90 sen / day
@@ -426,38 +426,6 @@ export default function HomePage() {
                 className="btn-brand mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm lg:mt-8"
               >
                 Join Membership
-              </Link>
-            </div>
-
-            {/* VIP Annual */}
-            <div className="atto-card flex w-[82%] shrink-0 snap-center flex-col justify-between rounded-2xl p-6 sm:w-[58%] lg:w-auto lg:p-8">
-              <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-crimson))] uppercase">
-                  Pro &amp; League Tier
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
-                  Annual VIP Tournament
-                </h3>
-                <div className="mt-4 flex items-baseline gap-2 lg:mt-5">
-                  <span className="font-heading text-3xl font-bold lg:text-4xl">
-                    RM {fees.vipAnnualFee.toFixed(0)}
-                  </span>
-                  <span className="text-sm text-[hsl(var(--muted-foreground))]">
-                    / year (Save RM 230)
-                  </span>
-                </div>
-                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Everything in Monthly Unlimited</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Dedicated smart gear locker</li>
-                  <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> 5 free guest passes every month</li>
-                  <li className="hidden items-center gap-2.5 sm:flex"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-crimson))]" /> Official jersey &amp; tournament entries</li>
-                </ul>
-              </div>
-              <Link
-                href="/plan?mode=vip"
-                className="btn-brand-outline mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm lg:mt-8"
-              >
-                Choose VIP Annual
               </Link>
             </div>
           </div>

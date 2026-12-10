@@ -297,7 +297,7 @@ export default function PlayerDashboardPage() {
             </Link>
           </div>
 
-          <div className="-mx-1 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-1 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
             <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
@@ -334,7 +334,7 @@ export default function PlayerDashboardPage() {
               <div className="font-heading mt-3 text-2xl font-bold">
                 RM {fees.walkInFee.toFixed(0)}
                 <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
-                  / single session
+                  / {settings.walkInDurationMinutes / 60} hrs
                 </span>
               </div>
               <button
@@ -345,30 +345,6 @@ export default function PlayerDashboardPage() {
                 className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
               >
                 Walk-In Check-In (RM {fees.walkInFee.toFixed(0)})
-              </button>
-            </div>
-
-            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 md:w-auto">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#f9a816] uppercase">VIP Annual Tournament</span>
-                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-bold text-amber-400">
-                  Save RM 230
-                </span>
-              </div>
-              <div className="font-heading mt-3 text-2xl font-bold">
-                RM {fees.vipAnnualFee.toFixed(0)}
-                <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
-                  / year
-                </span>
-              </div>
-              <button
-                onClick={() => {
-                  setSelectedPlan("vip");
-                  router.push("/payment");
-                }}
-                className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
-              >
-                Upgrade to VIP
               </button>
             </div>
           </div>

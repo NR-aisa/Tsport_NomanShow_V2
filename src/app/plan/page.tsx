@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Crown, ShieldAlert, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Check, ShieldAlert, Sparkles, Zap } from "lucide-react";
 import { useArena } from "@/lib/arena-context";
 
 function PlanSelectionContent() {
@@ -23,7 +23,7 @@ function PlanSelectionContent() {
   const isActiveMember = currentUser.membership === "active";
 
   useEffect(() => {
-    if (modeParam === "walkin" || modeParam === "membership" || modeParam === "vip") {
+    if (modeParam === "walkin" || modeParam === "membership") {
       setSelectedPlan(modeParam);
     }
   }, [modeParam, setSelectedPlan]);
@@ -79,8 +79,48 @@ function PlanSelectionContent() {
           </div>
         )}
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Membership Plan — Highlighted Cobalt/Gold */}
+        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Option 1: Walk-In Plan (RM 17 / 3 hrs) */}
+          <button
+            type="button"
+            onClick={() => setSelectedPlan("walkin")}
+            className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
+              selectedPlan === "walkin" ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[hsl(var(--border))] px-3 py-1 text-[11px] font-semibold uppercase">
+                  <Zap className="h-3.5 w-3.5 text-amber-400" /> Walk-In Pass
+                </span>
+                {selectedPlan === "walkin" && (
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                )}
+              </div>
+
+              <h2 className="atto-card-title font-heading mt-4 text-2xl font-bold">
+                Single Visit Walk-In
+              </h2>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="font-heading text-4xl font-bold">
+                  RM {fees.walkInFee.toFixed(0)}
+                </span>
+                <span className="text-xs text-[hsl(var(--muted-foreground))]">
+                  / {settings.walkInDurationMinutes / 60} hours
+                </span>
+              </div>
+
+              <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> No recurring subscription</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Live session countdown timer</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
+              </ul>
+            </div>
+          </button>
+
+          {/* Option 2: Membership Plan (RM 90 / month) */}
           <button
             type="button"
             onClick={() => setSelectedPlan("membership")}
@@ -123,86 +163,6 @@ function PlanSelectionContent() {
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> 24/7 unlimited turnstile entry</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Full XP Challenge &amp; Bidding access</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Free DHS paddle &amp; ball gear</li>
-              </ul>
-            </div>
-          </button>
-
-          {/* Walk-In Plan */}
-          <button
-            type="button"
-            onClick={() => setSelectedPlan("walkin")}
-            className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
-              selectedPlan === "walkin" ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
-            }`}
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[hsl(var(--border))] px-3 py-1 text-[11px] font-semibold uppercase">
-                  <Zap className="h-3.5 w-3.5 text-amber-400" /> Walk-In Pass
-                </span>
-                {selectedPlan === "walkin" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-white">
-                    <Check className="h-4 w-4" />
-                  </span>
-                )}
-              </div>
-
-              <h2 className="atto-card-title font-heading mt-4 text-2xl font-bold">
-                Single Visit Walk-In
-              </h2>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="font-heading text-4xl font-bold">
-                  RM {fees.walkInFee.toFixed(0)}
-                </span>
-                <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                  / {settings.walkInDurationMinutes / 60} hours
-                </span>
-              </div>
-
-              <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> No recurring subscription</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Live session countdown timer</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
-              </ul>
-            </div>
-          </button>
-
-          {/* VIP Annual */}
-          <button
-            type="button"
-            onClick={() => setSelectedPlan("vip")}
-            className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
-              selectedPlan === "vip" ? "!border-2 !border-[hsl(var(--status-gold))]" : ""
-            }`}
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-[11px] font-bold text-amber-400 uppercase">
-                  <Crown className="h-3.5 w-3.5" /> Annual VIP
-                </span>
-                {selectedPlan === "vip" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--status-gold))] text-black">
-                    <Check className="h-4 w-4" />
-                  </span>
-                )}
-              </div>
-
-              <h2 className="atto-card-title font-heading mt-4 text-2xl font-bold">
-                VIP Tournament Pass
-              </h2>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="font-heading text-4xl font-bold">
-                  RM {fees.vipAnnualFee.toFixed(0)}
-                </span>
-                <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                  / year
-                </span>
-              </div>
-
-              <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Dedicated smart gear locker</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> 5 free guest passes / month</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--status-gold))]" /> Free cash tournament entries</li>
               </ul>
             </div>
           </button>
