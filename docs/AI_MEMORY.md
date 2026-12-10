@@ -9,6 +9,7 @@ This document mirrors [GEMINI.md](file:///c:/Users/naimu/Desktop/noManshow-V2/GE
   - Outer containers use `rounded-lg` (`8px`); inner cards, buttons, and inputs use `rounded-md` (`6px`); `.sss-card` uses `10px`. Avoid `rounded-3xl` / `rounded-2xl` / excessive `rounded-full` pills on structured tiles.
   - Declutter nested card-inside-card stacks and match left/right column padding (`p-6`) and height (`items-stretch` / `h-full`).
 - **Hover Spec:** `.atto-card` uses a slim **`2px`** left accent border transitioning with CSS3 **`0.3s ease`** (`transition: border-left-color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease`).
+- **Blue Button Hover:** Hovering primary blue buttons (`.btn-brand`, `.dual-cta-right` / `Enter Arena`) must turn the background **black (`#000000`)** with white text over `0.3s ease`.
 - **Header Parity:** All header controls (`DualCtaPill`, `55" TV`, `Bell`, `Palette`) share `h-10` height and symmetric horizontal padding.
 
 ## 2. Pricing Copy & 2-Option Standard

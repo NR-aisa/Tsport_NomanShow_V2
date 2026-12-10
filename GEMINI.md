@@ -10,6 +10,7 @@ Always follow these non-negotiable UI, UX, and business rules on every task in t
   - Zero oversized rounded bubbles: outer panels/sections use `rounded-lg` (`8px`), inner cards/buttons/inputs use `rounded-md` (`6px`), and sticky deck cards use `border-radius: 10px`—matching clean Windows 11 flat geometry.
   - Keep surfaces flat and uncluttered—avoid nesting extra card boxes inside cards or piling up redundant pills.
 - **Card Hover Border:** `.atto-card` left hover border must be **thin (`2px`)** and animated with a pure **CSS3 `0.3s ease` (`300ms`)** transition—never a thick `5px` stripe.
+- **Primary Blue Button Hover:** Hovering onto primary Cobalt blue buttons (`.btn-brand`, `.dual-cta-right` / `Enter Arena`) must turn the fill **black (`#000000`)** with crisp white text and `0.3s ease` transition.
 - **Consistent Column Padding & Alignment:** Paired left/right panels (e.g., `/tv`, `/dashboard`, `/bidding`) must use identical padding (`p-6`), matching vertical spacing (`gap-6`), and stretched equal-height alignment (`items-stretch` / `h-full`) so top and bottom edges line up cleanly.
 - **Header Control Parity:** Adjacent header buttons (`DualCtaPill`, `55" TV`, `Bell`, `Palette`) must share identical height (`h-10`) and balanced horizontal padding.
 
