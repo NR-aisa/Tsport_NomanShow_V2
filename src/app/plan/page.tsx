@@ -49,8 +49,8 @@ function PlanSelectionContent() {
           <p className="mt-3 text-base text-[hsl(var(--muted-foreground))]">
             Signed in as <strong className="text-[hsl(var(--foreground))]">{currentUser.displayName}</strong> ·{" "}
             {isActiveMember
-              ? "Active Member detected — highlighted emerald check-in unlocked!"
-              : "Choose Walk-In or subscribe for 90 sen/day access."}
+              ? "Active Member detected — express member check-in unlocked!"
+              : "Choose Walk-In RM 17/3hrs or RM 90/month unlimited access."}
           </p>
         </div>
 
@@ -79,7 +79,7 @@ function PlanSelectionContent() {
           </div>
         )}
 
-        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
           {/* Option 1: Walk-In Plan (RM 17 / 3 hrs) */}
           <button
             type="button"
