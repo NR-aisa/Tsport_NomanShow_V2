@@ -22,12 +22,12 @@ export default function ProfilePage() {
   return (
     <section className="py-12 md:py-20">
       <div className="arefin-container space-y-8">
-        <div className="atto-card flex flex-col justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center">
+        <div className="atto-card flex flex-col justify-between gap-6 rounded-lg p-8 md:flex-row md:items-center">
           <div className="flex items-center gap-5">
             <img
               src={currentUser.avatar}
               alt={currentUser.displayName}
-              className="h-20 w-20 rounded-2xl border-2 border-[hsl(var(--primary-bright))] object-cover"
+              className="h-20 w-20 rounded-lg border-2 border-[hsl(var(--primary-bright))] object-cover"
             />
             <div>
               <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-0.5 text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
@@ -41,13 +41,13 @@ export default function ProfilePage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-5 py-3">
+            <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-5 py-3">
               <div className="text-[11px] text-[hsl(var(--muted-foreground))] uppercase">XP Balance</div>
               <div className="font-heading text-2xl font-bold text-amber-400">
                 {currentUser.xp.toLocaleString()} XP
               </div>
             </div>
-            <Link href="/xp-store" className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm">
+            <Link href="/xp-store" className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 text-sm">
               <Coins className="h-4 w-4" /> Buy / Loan XP
             </Link>
           </div>
@@ -55,7 +55,7 @@ export default function ProfilePage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* PDPA Privacy Toggle (§9.3) */}
-          <div className="atto-card rounded-2xl p-6">
+          <div className="atto-card rounded-lg p-6">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <ShieldCheck className="h-4 w-4" /> PDPA 2010 Privacy Controls
             </div>
@@ -65,7 +65,7 @@ export default function ProfilePage() {
             <p className="mt-2 text-sm text-[hsl(var(--muted-foreground))]">
               Opt out anytime to stay ranked internally while hiding your display name and photo from public leaderboards and the 55&quot; Venue TV.
             </p>
-            <label className="mt-5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3">
+            <label className="mt-5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3">
               <span className="flex items-center gap-2 text-sm font-medium">
                 <EyeOff className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />
                 Hide me from public leaderboards
@@ -80,14 +80,14 @@ export default function ProfilePage() {
           </div>
 
           {/* Fines & Social Loans */}
-          <div className="atto-card rounded-2xl p-6">
+          <div className="atto-card rounded-lg p-6">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-amber-400 uppercase">
               <Wallet className="h-4 w-4" /> Account Standing &amp; Loans
             </div>
             <h2 className="font-heading mt-2 text-xl font-bold">
               Fines &amp; Social XP Loans
             </h2>
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
+            <div className="mt-4 flex items-center justify-between rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
               <div>
                 <div className="text-xs text-[hsl(var(--muted-foreground))]">Outstanding Fine</div>
                 <div className="font-heading text-xl font-bold">
@@ -97,7 +97,7 @@ export default function ProfilePage() {
               {currentUser.outstandingFine > 0 ? (
                 <button
                   onClick={() => issueOrWaiveFine(currentUser.id, "pay")}
-                  className="btn-brand rounded-xl px-4 py-2 text-xs"
+                  className="btn-brand rounded-md px-4 py-2 text-xs"
                 >
                   Pay Fine Now
                 </button>
@@ -110,7 +110,7 @@ export default function ProfilePage() {
 
             <div className="mt-4 space-y-2 text-xs">
               {myLoans.map((l) => (
-                <div key={l.id} className="flex items-center justify-between rounded-xl border border-[hsl(var(--border))] px-4 py-3">
+                <div key={l.id} className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] px-4 py-3">
                   <span>{l.amountXp} XP Loan · {l.note}</span>
                   <span className="font-bold text-amber-400">{l.status}</span>
                 </div>
@@ -120,11 +120,11 @@ export default function ProfilePage() {
         </div>
 
         {/* Transaction History */}
-        <div className="atto-card rounded-2xl p-6">
+        <div className="atto-card rounded-lg p-6">
           <h2 className="font-heading text-xl font-bold">Recent Payments</h2>
           <div className="mt-4 space-y-2">
             {myTx.map((t) => (
-              <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3 text-sm">
+              <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3 text-sm">
                 <div>
                   <span className="font-semibold">{t.type}</span>{" "}
                   <span className="text-xs text-[hsl(var(--muted-foreground))]">via {t.method}</span>

@@ -40,7 +40,7 @@ export default function ChallengesPage() {
               Accept an open match or post your own stake. XP balance is validated live upon acceptance.
             </p>
           </div>
-          <Link href="/challenges/post" className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm">
+          <Link href="/challenges/post" className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 py-2.5 text-sm">
             <Plus className="h-4 w-4" /> Post a Challenge
           </Link>
         </div>
@@ -50,7 +50,7 @@ export default function ChallengesPage() {
             <button
               key={tier}
               onClick={() => setTierFilter(tier)}
-              className={`min-h-[44px] rounded-xl px-4 text-xs font-semibold uppercase ${
+              className={`min-h-[44px] rounded-md px-4 text-xs font-semibold uppercase ${
                 tierFilter === tier
                   ? "btn-brand"
                   : "border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))]"
@@ -62,7 +62,7 @@ export default function ChallengesPage() {
         </div>
 
         {errorMsg && (
-          <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-xs text-red-300">
+          <div className="flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-4 text-xs text-red-300">
             <ShieldAlert className="h-4 w-4 shrink-0" /> {errorMsg}
           </div>
         )}
@@ -72,7 +72,7 @@ export default function ChallengesPage() {
             const challenger = players.find((p) => p.id === ch.challengerId);
             const table = tables.find((t) => t.id === ch.tableId);
             return (
-              <article key={ch.id} className="atto-card flex flex-col justify-between rounded-2xl p-6">
+              <article key={ch.id} className="atto-card flex flex-col justify-between rounded-lg p-6">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase ${
@@ -114,14 +114,14 @@ export default function ChallengesPage() {
                   {ch.status === "open" ? (
                     <button
                       onClick={() => handleAccept(ch.id)}
-                      className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-sm"
+                      className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md text-sm"
                     >
                       <Swords className="h-4 w-4" /> Accept Challenge
                     </button>
                   ) : (
                     <Link
                       href="/challenges/accepted"
-                      className="btn-brand-outline flex min-h-[44px] w-full items-center justify-center rounded-xl text-xs"
+                      className="btn-brand-outline flex min-h-[44px] w-full items-center justify-center rounded-md text-xs"
                     >
                       View {ch.status.toUpperCase()} Matchup
                     </Link>

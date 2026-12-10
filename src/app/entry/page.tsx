@@ -64,10 +64,10 @@ export default function EntryGatePage() {
           {paths.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="atto-card flex flex-col justify-between rounded-2xl p-8">
+              <div key={item.title} className="atto-card flex flex-col justify-between rounded-lg p-8">
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
                       <Icon className="h-6 w-6" />
                     </div>
                     <span className="rounded-full border border-[hsl(var(--border))] px-3 py-1 text-xs font-semibold text-[hsl(var(--primary-bright))]">
@@ -87,7 +87,7 @@ export default function EntryGatePage() {
 
                 <Link
                   href={item.href}
-                  className={`mt-8 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm ${
+                  className={`mt-8 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-3 text-sm ${
                     item.primary ? "btn-brand" : "btn-brand-outline"
                   }`}
                 >

@@ -39,7 +39,7 @@ export default function ChallengeAcceptedPage() {
   return (
     <section className="hero-spotlight py-14 md:py-24">
       <div className="arefin-container">
-        <div className="atto-card overflow-hidden rounded-3xl p-8 md:p-12">
+        <div className="atto-card overflow-hidden rounded-lg p-8 md:p-12">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[hsl(var(--border))] pb-6">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-[#14bb3e]/15 px-3.5 py-1 text-xs font-bold text-[#14bb3e] uppercase">
@@ -49,7 +49,7 @@ export default function ChallengeAcceptedPage() {
                 Official 1v1 Arena Matchup
               </h1>
             </div>
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-5 py-3 text-right">
+            <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-5 py-3 text-right">
               <div className="text-[11px] text-[hsl(var(--muted-foreground))] uppercase">
                 {table?.name ?? "Table 04"} · Room {gateRoomCode}
               </div>
@@ -61,7 +61,7 @@ export default function ChallengeAcceptedPage() {
 
           {/* Mortal Kombat Style Face-Off */}
           <div className="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-11">
-            <div className="flex flex-col items-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-center md:col-span-5">
+            <div className="flex flex-col items-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-center md:col-span-5">
               <img
                 src={challenger.avatar}
                 alt={challenger.displayName}
@@ -83,7 +83,7 @@ export default function ChallengeAcceptedPage() {
               </span>
             </div>
 
-            <div className="flex flex-col items-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-center md:col-span-5">
+            <div className="flex flex-col items-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-center md:col-span-5">
               <img
                 src={opponent.avatar}
                 alt={opponent.displayName}
@@ -100,7 +100,7 @@ export default function ChallengeAcceptedPage() {
           </div>
 
           {/* Zero-Sum Settlement Controls */}
-          <div className="mt-10 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6">
+          <div className="mt-10 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6">
             {match?.status === "completed" && winner ? (
               <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
                 <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export default function ChallengeAcceptedPage() {
                     </p>
                   </div>
                 </div>
-                <Link href="/leaderboard" className="btn-brand rounded-xl px-5 py-2.5 text-sm">
+                <Link href="/leaderboard" className="btn-brand rounded-md px-5 py-2.5 text-sm">
                   View Updated Ranks
                 </Link>
               </div>
@@ -131,13 +131,13 @@ export default function ChallengeAcceptedPage() {
                 <div className="flex flex-wrap gap-3">
                   <button
                     onClick={() => match && completeMatch(match.id, challenger.id)}
-                    className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-xs"
+                    className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 text-xs"
                   >
                     <Trophy className="h-4 w-4" /> {challenger.displayName} Wins
                   </button>
                   <button
                     onClick={() => match && completeMatch(match.id, opponent.id)}
-                    className="btn-brand-outline inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-xs"
+                    className="btn-brand-outline inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 text-xs"
                   >
                     <Trophy className="h-4 w-4" /> {opponent.displayName} Wins
                   </button>

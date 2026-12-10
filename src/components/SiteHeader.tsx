@@ -43,7 +43,7 @@ export function SiteHeader() {
   const freeCount = branchTables.filter((t) => t.status === "free").length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[hsl(var(--border))] bg-[hsl(var(--background))]">
       <div className="arefin-container flex h-16 items-center justify-between gap-3 md:h-20">
         {/* Brand + Live Free Courts Badge */}
         <div className="flex min-w-0 shrink-0 items-center gap-3">
@@ -53,7 +53,7 @@ export function SiteHeader() {
               alt="T Sports — No Man Show"
               width={38}
               height={38}
-              className="h-9 w-9 shrink-0 rounded-xl border border-[hsl(var(--border))] object-cover"
+              className="h-9 w-9 shrink-0 rounded-md border border-[hsl(var(--border))] object-cover"
             />
             <div className="min-w-0">
               <span className="font-heading block truncate text-sm font-bold tracking-tight sm:text-base">
@@ -95,8 +95,8 @@ export function SiteHeader() {
         </nav>
 
         {/* Right Utility + Dual-CTA Pill */}
-        <div className="flex shrink-0 items-center gap-1.5">
-          <div className="hidden max-w-[138px] items-center gap-1 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2 py-1.5 2xl:flex">
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden h-10 max-w-[138px] items-center gap-1.5 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 2xl:flex">
             <Building2 className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--primary-bright))]" />
             <select
               value={activeBranchId}
@@ -114,7 +114,7 @@ export function SiteHeader() {
 
           <Link
             href="/tv"
-            className="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 text-xs font-semibold whitespace-nowrap hover:border-[hsl(var(--primary-bright))] md:inline-flex"
+            className="hidden h-10 shrink-0 items-center gap-1.5 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3.5 text-xs font-semibold whitespace-nowrap hover:border-[hsl(var(--primary-bright))] md:inline-flex"
             title="55-inch Venue TV Broadcast"
           >
             <MonitorPlay className="h-3.5 w-3.5 text-[hsl(var(--primary-bright))]" />
@@ -123,7 +123,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setInboxOpen(true)}
-            className="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
+            className="relative hidden h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
             aria-label="Open notifications inbox"
           >
             <Bell className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setThemeDrawerOpen(true)}
-            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
+            className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] hover:border-[hsl(var(--primary-bright))] sm:flex"
             aria-label="Open live color studio"
             title="Live Color & Surface Studio"
           >
@@ -149,7 +149,7 @@ export function SiteHeader() {
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
             aria-label="Toggle mobile navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

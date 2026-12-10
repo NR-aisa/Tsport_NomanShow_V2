@@ -32,13 +32,13 @@ export default function LeaderboardPage() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setScope(scope === "all" ? "branch" : "all")}
-              className="min-h-[44px] rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 text-xs font-semibold"
+              className="min-h-[44px] rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4 text-xs font-semibold"
             >
               Scope: {scope === "all" ? "All Branches" : activeBranch.code}
             </button>
             <button
               onClick={() => setWindowMode(windowMode === "weekly" ? "alltime" : "weekly")}
-              className="btn-brand min-h-[44px] rounded-xl px-4 text-xs"
+              className="btn-brand min-h-[44px] rounded-md px-4 text-xs"
             >
               {windowMode === "weekly" ? "This Week" : "All Time"}
             </button>
@@ -48,7 +48,7 @@ export default function LeaderboardPage() {
         {/* Olympic Podium */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {podium.map((p, idx) => (
-            <div key={p.id} className="atto-card flex flex-col items-center rounded-2xl p-8 text-center">
+            <div key={p.id} className="atto-card flex flex-col items-center rounded-lg p-8 text-center">
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-amber-400">
                 {idx === 0 ? <Crown className="h-4 w-4" /> : <Trophy className="h-4 w-4" />}
                 Rank #{idx + 1}
@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
         </div>
 
         {/* Full Standings Table */}
-        <div className="atto-card overflow-hidden rounded-2xl">
+        <div className="atto-card overflow-hidden rounded-lg">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] text-xs uppercase text-[hsl(var(--muted-foreground))]">

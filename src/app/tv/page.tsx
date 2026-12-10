@@ -48,7 +48,7 @@ export default function TvDisplayPage() {
           <img
             src="/assets/images/company_logo.png"
             alt="T Sports Broadcast"
-            className="h-12 w-12 rounded-xl border border-[hsl(var(--primary-bright))]/50 object-cover"
+            className="h-12 w-12 rounded-md border border-[hsl(var(--primary-bright))]/50 object-cover"
           />
           <div>
             <div className="flex items-center gap-2">
@@ -91,18 +91,18 @@ export default function TvDisplayPage() {
       </div>
 
       {/* Main Broadcast Stage */}
-      <div className="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
         <div className="lg:col-span-9">
           {tvMode === "leaderboard" && (
-            <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
+            <div className="h-full rounded-lg border border-white/10 bg-[#111723] p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-amber-400 uppercase">
                 <Trophy className="h-4 w-4" /> Branch Standings
               </div>
-              <div className="mt-6 space-y-3">
+              <div className="mt-5 space-y-3">
                 {ranked.slice(0, 7).map((p, idx) => (
                   <div
                     key={p.id}
-                    className={`flex items-center justify-between rounded-2xl border p-4 ${
+                    className={`flex items-center justify-between rounded-md border p-4 ${
                       idx === 0
                         ? "border-amber-400/50 bg-amber-400/10"
                         : "border-white/10 bg-white/[0.03]"
@@ -130,11 +130,13 @@ export default function TvDisplayPage() {
           )}
 
           {tvMode === "challenge" && (
-            <div className="rounded-3xl border border-white/10 bg-[#111723] p-10 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--status-crimson))]/20 px-4 py-1 text-xs font-bold text-[hsl(var(--status-crimson))] uppercase">
-                <Swords className="h-4 w-4" /> Featured Challenge Match · {topChallenge?.xpStake ?? 200} XP Pot
-              </span>
-              <div className="mt-10 grid grid-cols-1 items-center gap-8 md:grid-cols-11">
+            <div className="flex h-full flex-col justify-center rounded-lg border border-white/10 bg-[#111723] p-6 text-center">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-md bg-[hsl(var(--status-crimson))]/20 px-4 py-1 text-xs font-bold text-[hsl(var(--status-crimson))] uppercase">
+                  <Swords className="h-4 w-4" /> Featured Challenge Match · {topChallenge?.xpStake ?? 200} XP Pot
+                </span>
+              </div>
+              <div className="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-11">
                 <div className="md:col-span-5">
                   <img src={challenger.avatar} alt={challenger.displayName} className="mx-auto h-32 w-32 rounded-full border-4 border-[hsl(var(--primary-bright))] object-cover" />
                   <h2 className="font-heading mt-4 text-3xl font-bold">{challenger.displayName}</h2>
@@ -151,15 +153,15 @@ export default function TvDisplayPage() {
           )}
 
           {tvMode === "bidding" && (
-            <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
+            <div className="h-full rounded-lg border border-white/10 bg-[#111723] p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-amber-400 uppercase">
                 <Crown className="h-4 w-4" /> Champion Bidding Board
               </div>
-              <div className="mt-6 space-y-4">
+              <div className="mt-5 space-y-3">
                 {bids.slice(0, 3).map((b, idx) => {
                   const p = players.find((pl) => pl.id === b.playerId);
                   return (
-                    <div key={b.id} className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                    <div key={b.id} className="flex items-center justify-between rounded-md border border-white/10 bg-white/[0.03] p-5">
                       <div className="flex items-center gap-4">
                         <span className="font-heading text-3xl font-bold text-amber-400">#{idx + 1}</span>
                         <img src={p?.avatar ?? "/assets/images/avatars/dp_user.png"} alt={p?.displayName ?? "Bidder"} className="h-12 w-12 rounded-full object-cover" />
@@ -179,15 +181,15 @@ export default function TvDisplayPage() {
           )}
 
           {tvMode === "tables" && (
-            <div className="rounded-3xl border border-white/10 bg-[#111723] p-8">
+            <div className="h-full rounded-lg border border-white/10 bg-[#111723] p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
                 <Table2 className="h-4 w-4" /> Court Occupancy Wall
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+              <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3">
                 {branchTables.map((t) => (
                   <div
                     key={t.id}
-                    className={`rounded-2xl border p-4 ${
+                    className={`rounded-md border p-4 ${
                       t.status === "free"
                         ? "border-[hsl(var(--status-live))]/50 bg-[hsl(var(--status-live))]/10"
                         : "border-white/10 bg-white/[0.04]"
@@ -203,11 +205,11 @@ export default function TvDisplayPage() {
           )}
 
           {tvMode === "announcement" && (
-            <div className="rounded-3xl border border-[hsl(var(--primary-bright))]/40 bg-[#111723] p-12">
+            <div className="flex h-full flex-col justify-center rounded-lg border border-[hsl(var(--primary-bright))]/40 bg-[#111723] p-6">
               <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
                 <Megaphone className="h-4 w-4" /> Venue Announcement
               </div>
-              <h2 className="font-heading mt-6 text-4xl leading-snug font-bold">
+              <h2 className="font-heading mt-4 text-4xl leading-snug font-bold">
                 {tvAnnouncement}
               </h2>
             </div>
@@ -215,25 +217,30 @@ export default function TvDisplayPage() {
         </div>
 
         {/* Right Broadcast Sidebar */}
-        <div className="space-y-5 lg:col-span-3">
-          <div className="rounded-3xl border border-white/10 bg-[#111723] p-6 text-center">
-            <div className="mx-auto w-fit rounded-2xl bg-white p-3">
+        <div className="flex flex-col gap-6 lg:col-span-3">
+          <div className="rounded-lg border border-white/10 bg-[#111723] p-6 text-center">
+            <div className="mx-auto w-fit rounded-md bg-white p-3">
               <QrCode className="h-28 w-28 text-slate-900" />
             </div>
             <div className="font-heading mt-4 text-lg font-bold">Scan to Walk In</div>
             <p className="mt-1 text-xs text-slate-400">
-              RM {settings.walkInSessionFee.toFixed(0)} Walk-In or RM {settings.membershipVisitFee.toFixed(2)} Member Check-In · Gate Code {gateRoomCode}
+              RM {settings.walkInSessionFee.toFixed(0)} Walk-In or RM {settings.membershipMonthlyFee.toFixed(0)}/mo (+ RM {settings.membershipVisitFee.toFixed(2)}/visit) · Gate Code {gateRoomCode}
             </p>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#111723] p-6">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase">
-              <Flame className="h-4 w-4" /> Venue Telemetry
+          <div className="flex flex-1 flex-col justify-between rounded-lg border border-white/10 bg-[#111723] p-6">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase">
+                <Flame className="h-4 w-4" /> Venue Telemetry
+              </div>
+              <div className="mt-3 space-y-2 text-xs text-slate-300">
+                <div>Climate: {activeBranch.telemetry.tempC}°C · {activeBranch.telemetry.humidityPct}% RH</div>
+                <div>Lighting: {activeBranch.telemetry.lightingLux} Lux ITTF</div>
+                <div>Vision: {activeBranch.telemetry.aiCamerasOnline}</div>
+              </div>
             </div>
-            <div className="mt-3 space-y-2 text-xs text-slate-300">
-              <div>Climate: {activeBranch.telemetry.tempC}°C · {activeBranch.telemetry.humidityPct}% RH</div>
-              <div>Lighting: {activeBranch.telemetry.lightingLux} Lux ITTF</div>
-              <div>Vision: {activeBranch.telemetry.aiCamerasOnline}</div>
+            <div className="mt-4 border-t border-white/10 pt-3 text-[11px] text-slate-400">
+              Open 24 Hours · 365 Days Autonomous
             </div>
           </div>
         </div>

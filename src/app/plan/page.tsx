@@ -56,7 +56,7 @@ function PlanSelectionContent() {
 
         {/* Fine Enforcement Block per business_spec.md §2.3 & §6.6 */}
         {currentUser.outstandingFine > 0 && (
-          <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-red-500/40 bg-red-500/10 p-5 text-sm">
+          <div className="mx-auto mt-8 max-w-3xl rounded-lg border border-red-500/40 bg-red-500/10 p-5 text-sm">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
                 <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
@@ -71,7 +71,7 @@ function PlanSelectionContent() {
               </div>
               <button
                 onClick={() => issueOrWaiveFine(currentUser.id, "pay")}
-                className="btn-brand shrink-0 rounded-xl px-4 py-2 text-xs"
+                className="btn-brand shrink-0 rounded-md px-4 py-2 text-xs"
               >
                 Pay Fine Now (DuitNow QR)
               </button>
@@ -84,7 +84,7 @@ function PlanSelectionContent() {
           <button
             type="button"
             onClick={() => setSelectedPlan("walkin")}
-            className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
+            className={`atto-card flex flex-col justify-between rounded-lg p-8 text-left ${
               selectedPlan === "walkin" ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
             }`}
           >
@@ -124,7 +124,7 @@ function PlanSelectionContent() {
           <button
             type="button"
             onClick={() => setSelectedPlan("membership")}
-            className={`atto-card flex flex-col justify-between rounded-2xl p-8 text-left ${
+            className={`atto-card flex flex-col justify-between rounded-lg p-8 text-left ${
               selectedPlan === "membership"
                 ? "!border-2 !border-[hsl(var(--primary-bright))]"
                 : isActiveMember
@@ -134,35 +134,36 @@ function PlanSelectionContent() {
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[hsl(var(--primary-bright))]/15 px-3 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[hsl(var(--primary-bright))]/15 px-2.5 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
                   <Sparkles className="h-3.5 w-3.5" />
-                  {isActiveMember ? "Active Member · Check-In" : "Best Value"}
+                  {isActiveMember ? "Active Member · Open 24/7" : "Best Value · Open 24/7"}
                 </span>
                 {selectedPlan === "membership" && (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[hsl(var(--primary-bright))] text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[hsl(var(--primary-bright))] text-white">
                     <Check className="h-4 w-4" />
                   </span>
                 )}
               </div>
 
               <h2 className="atto-card-title font-heading mt-4 text-2xl font-bold">
-                {isActiveMember ? "Member Visit Check-In" : "Monthly Membership"}
+                Monthly Membership
               </h2>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="font-heading text-4xl font-bold text-[hsl(var(--status-gold))]">
-                  RM {isActiveMember ? fees.visitFee.toFixed(2) : fees.monthlyFee.toFixed(0)}
+              <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                <span className="font-heading whitespace-nowrap text-4xl font-bold text-[hsl(var(--status-gold))]">
+                  RM {fees.monthlyFee.toFixed(0)}
                 </span>
                 <span className="text-xs text-[hsl(var(--muted-foreground))]">
-                  {isActiveMember
-                    ? "per check-in (Save RM 16.10 vs walk-in)"
-                    : `/ month + RM ${fees.visitFee.toFixed(2)} / visit`}
+                  / month · + RM {fees.visitFee.toFixed(2)} / check-in
                 </span>
               </div>
+              <p className="mt-1.5 text-xs font-medium text-[hsl(var(--status-gold))]">
+                ~90 sen / day value — club open 24 hours / 365 days
+              </p>
 
-              <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> 24/7 unlimited turnstile entry</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Full XP Challenge &amp; Bidding access</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Free DHS paddle &amp; ball gear</li>
+              <ul className="mt-5 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> 24/7 unlimited turnstile entry (longer hours, lower daily cost)</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Full XP Challenge &amp; Bidding access</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Free DHS paddle &amp; ball gear</li>
               </ul>
             </div>
           </button>
@@ -172,7 +173,7 @@ function PlanSelectionContent() {
           <button
             onClick={handleProceed}
             disabled={currentUser.outstandingFine > 0}
-            className="btn-brand inline-flex min-h-[48px] items-center gap-2 rounded-xl px-8 py-3.5 text-sm disabled:opacity-50"
+            className="btn-brand inline-flex min-h-[48px] items-center gap-2 rounded-md px-8 py-3.5 text-sm disabled:opacity-50"
           >
             Proceed to DuitNow / Card Checkout <ArrowRight className="h-4 w-4" />
           </button>

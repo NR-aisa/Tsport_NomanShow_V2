@@ -18,7 +18,7 @@ export function GlobalCTABand() {
       aria-label="Start playing tonight"
     >
       <div className="arefin-container">
-        <div className="atto-card flex flex-col items-start justify-between gap-8 rounded-2xl p-8 md:flex-row md:items-center md:p-12">
+        <div className="atto-card flex flex-col items-start justify-between gap-8 rounded-lg p-8 md:flex-row md:items-center md:p-12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               24/7 Unmanned Access · {activeBranch.name}

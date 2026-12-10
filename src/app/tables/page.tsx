@@ -35,7 +35,7 @@ export default function TablesPage() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`min-h-[44px] rounded-xl px-4 text-xs font-semibold uppercase transition ${
+                className={`min-h-[44px] rounded-md px-4 text-xs font-semibold uppercase transition ${
                   filter === f
                     ? "btn-brand"
                     : "border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))]"
@@ -63,7 +63,7 @@ export default function TablesPage() {
             return (
               <div
                 key={t.id}
-                className={`atto-card flex flex-col justify-between rounded-2xl p-5 ${
+                className={`atto-card flex flex-col justify-between rounded-lg p-5 ${
                   isMine ? "!border-2 !border-[hsl(var(--primary-bright))]" : ""
                 }`}
               >
@@ -84,7 +84,7 @@ export default function TablesPage() {
                   </div>
 
                   {occupant && (
-                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-2.5">
+                    <div className="mt-3 flex items-center gap-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-2.5">
                       <img
                         src={occupant.avatar}
                         alt={occupant.displayName}
@@ -104,23 +104,23 @@ export default function TablesPage() {
                   {t.status === "free" ? (
                     <button
                       onClick={() => claimTable(t.id)}
-                      className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl text-xs"
+                      className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md text-xs"
                     >
                       <Sparkles className="h-3.5 w-3.5" /> Claim Court
                     </button>
                   ) : isMine ? (
-                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[hsl(var(--primary-bright))]/15 text-xs font-bold text-[hsl(var(--primary-bright))]">
+                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[hsl(var(--primary-bright))]/15 text-xs font-bold text-[hsl(var(--primary-bright))]">
                       <CheckCircle2 className="h-4 w-4" /> Checked In
                     </div>
                   ) : t.status === "occupied" ? (
                     <Link
                       href="/challenges"
-                      className="btn-brand-outline flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl text-xs"
+                      className="btn-brand-outline flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md text-xs"
                     >
                       <Swords className="h-3.5 w-3.5" /> Challenge Player
                     </Link>
                   ) : (
-                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[hsl(var(--border))] text-xs text-[hsl(var(--muted-foreground))]">
+                    <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[hsl(var(--border))] text-xs text-[hsl(var(--muted-foreground))]">
                       <Users className="h-3.5 w-3.5" /> {t.status}
                     </div>
                   )}

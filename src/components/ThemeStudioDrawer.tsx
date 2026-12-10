@@ -32,11 +32,11 @@ export function ThemeStudioDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
       <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))]">
         <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-xl">
+            <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-md">
               <Palette className="h-4 w-4" />
             </div>
             <div>
@@ -66,7 +66,7 @@ export function ThemeStudioDrawer() {
                 <button
                   key={p.id}
                   onClick={() => setThemePreset(p.id)}
-                  className={`flex w-full items-center justify-between rounded-xl border p-3.5 text-left transition ${
+                  className={`flex w-full items-center justify-between rounded-md border p-3.5 text-left transition ${
                     active
                       ? "border-[hsl(var(--primary-bright))] bg-[hsl(var(--card))]"
                       : "border-[hsl(var(--border))] bg-[hsl(var(--card-bg))] hover:border-[hsl(var(--card-border-hover))]"
@@ -112,7 +112,7 @@ export function ThemeStudioDrawer() {
           ].map((item) => (
             <label
               key={item.key}
-              className="flex items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3.5 py-2.5"
+              className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3.5 py-2.5"
             >
               <span className="text-xs font-medium">{item.label}</span>
               <div className="flex items-center gap-2">
@@ -136,12 +136,12 @@ export function ThemeStudioDrawer() {
         </div>
 
         <div className="mt-6 space-y-3">
-          <pre className="overflow-x-auto rounded-xl border border-[hsl(var(--border))] bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-sky-300">
+          <pre className="overflow-x-auto rounded-md border border-[hsl(var(--border))] bg-black/50 p-3 font-mono text-[11px] leading-relaxed text-sky-300">
             {cssSnippet}
           </pre>
           <button
             onClick={handleCopy}
-            className="btn-brand flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm"
+            className="btn-brand flex w-full items-center justify-center gap-2 rounded-md py-2.5 text-sm"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied Token Snippet!" : "Copy CSS Tokens"}

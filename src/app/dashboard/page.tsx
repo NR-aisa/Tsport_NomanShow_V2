@@ -136,13 +136,13 @@ export default function PlayerDashboardPage() {
     <section className="hero-spotlight py-12 md:py-16">
       <div className="arefin-container space-y-8">
         {/* 1. GAMIFIED PLAYER COMMAND HUD */}
-        <div className="atto-card grid grid-cols-1 items-center gap-8 rounded-3xl p-7 md:p-9 lg:grid-cols-12">
+        <div className="atto-card grid grid-cols-1 items-center gap-8 rounded-lg p-7 md:p-9 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <img
                 src={currentUser.avatar}
                 alt={currentUser.displayName}
-                className="h-20 w-20 rounded-2xl border-2 border-[#f9a816] object-cover"
+                className="h-20 w-20 rounded-lg border-2 border-[#f9a816] object-cover"
               />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -173,7 +173,7 @@ export default function PlayerDashboardPage() {
             </div>
 
             {/* Level XP Progress Bar + Direct S-Curve Path CTA */}
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
+            <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold">
                   Level {playerLevel} → Level {playerLevel + 1}
@@ -201,7 +201,7 @@ export default function PlayerDashboardPage() {
 
           {/* Right: Active Court Timer & Daily Loot Chest */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
+            <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[hsl(var(--status-live))] uppercase">
                   <Clock className="h-4 w-4" />
@@ -221,21 +221,21 @@ export default function PlayerDashboardPage() {
                 {activeTable ? (
                   <button
                     onClick={checkoutSession}
-                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 text-xs font-semibold text-red-300 hover:bg-red-500/20"
+                    className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 px-4 text-xs font-semibold text-red-300 hover:bg-red-500/20"
                   >
                     <LogOut className="h-4 w-4" /> Check Out
                   </button>
                 ) : (
                   <Link
                     href="/tables"
-                    className="btn-brand inline-flex min-h-[40px] flex-1 items-center justify-center rounded-xl px-4 text-xs"
+                    className="btn-brand inline-flex min-h-[40px] flex-1 items-center justify-center rounded-md px-4 text-xs"
                   >
                     Claim Table
                   </Link>
                 )}
                 <Link
                   href="/pass"
-                  className="btn-brand-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-4 text-xs"
+                  className="btn-brand-outline inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-4 text-xs"
                 >
                   <QrCode className="h-4 w-4" /> Gate QR
                 </Link>
@@ -243,9 +243,9 @@ export default function PlayerDashboardPage() {
             </div>
 
             {/* Daily Quest Loot Chest */}
-            <div className="flex items-center justify-between gap-4 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-amber-500/35 bg-amber-500/10 p-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-400">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-amber-400/20 text-amber-400">
                   <Gift className="h-5 w-5" />
                 </div>
                 <div>
@@ -260,7 +260,7 @@ export default function PlayerDashboardPage() {
               <button
                 onClick={handleOpenChest}
                 disabled={chestOpened}
-                className={`min-h-[40px] shrink-0 rounded-xl px-4 text-xs font-bold ${
+                className={`min-h-[40px] shrink-0 rounded-md px-4 text-xs font-bold ${
                   chestOpened
                     ? "bg-[hsl(var(--primary-bright))]/20 text-[hsl(var(--primary-bright))]"
                     : "bg-amber-400 text-black hover:bg-amber-300"
@@ -279,7 +279,7 @@ export default function PlayerDashboardPage() {
         </div>
 
         {/* 2. SECOND LAYER: PRICING STATEMENT & INSTANT CHECK-IN */}
-        <div className="atto-card rounded-3xl p-6 md:p-8">
+        <div className="atto-card rounded-lg p-6 md:p-8">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
@@ -298,19 +298,21 @@ export default function PlayerDashboardPage() {
           </div>
 
           <div className="-mx-1 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 md:mx-0 md:mt-6 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
-            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5 md:w-auto">
+            <div className="w-[82%] shrink-0 snap-center rounded-lg border border-[hsl(var(--primary-bright))]/50 bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[hsl(var(--primary-bright))] uppercase">
-                  {currentUser.membership === "active" ? "Active Member Check-In" : "Monthly Unlimited"}
+                  Monthly Membership
                 </span>
-                <span className="rounded-full bg-[hsl(var(--primary-bright))]/15 px-2.5 py-0.5 text-[10px] font-bold text-[hsl(var(--primary-bright))]">
-                  ~90 sen / day
+                <span className="rounded-md bg-[hsl(var(--primary-bright))]/15 px-2.5 py-0.5 text-[10px] font-bold text-[hsl(var(--primary-bright))]">
+                  Open 24/7 · ~90 sen/day value
                 </span>
               </div>
-              <div className="font-heading mt-3 text-2xl font-bold">
-                RM {currentUser.membership === "active" ? fees.visitFee.toFixed(2) : fees.monthlyFee.toFixed(0)}
-                <span className="ml-1.5 text-xs font-normal text-[hsl(var(--muted-foreground))]">
-                  {currentUser.membership === "active" ? "/ visit" : `/ mo + RM ${fees.visitFee.toFixed(2)}/visit`}
+              <div className="font-heading mt-3 flex flex-wrap items-baseline gap-1.5 text-2xl font-bold">
+                <span className="whitespace-nowrap text-[hsl(var(--status-gold))]">
+                  RM {fees.monthlyFee.toFixed(0)}
+                </span>
+                <span className="text-xs font-normal text-[hsl(var(--muted-foreground))]">
+                  / month · + RM {fees.visitFee.toFixed(2)}/visit (365 days open)
                 </span>
               </div>
               <button
@@ -318,13 +320,13 @@ export default function PlayerDashboardPage() {
                   setSelectedPlan("membership");
                   router.push("/payment");
                 }}
-                className="btn-brand mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
+                className="btn-brand mt-4 flex min-h-[40px] w-full items-center justify-center rounded-md text-xs"
               >
                 {currentUser.membership === "active" ? `Check In (RM ${fees.visitFee.toFixed(2)})` : "Join & Check In"}
               </button>
             </div>
 
-            <div className="w-[82%] shrink-0 snap-center rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 md:w-auto">
+            <div className="w-[82%] shrink-0 snap-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 md:w-auto">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-amber-400 uppercase">Walk-In Guest Pass</span>
                 <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold">
@@ -342,7 +344,7 @@ export default function PlayerDashboardPage() {
                   setSelectedPlan("walkin");
                   router.push("/payment");
                 }}
-                className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-xl text-xs"
+                className="btn-brand-outline mt-4 flex min-h-[40px] w-full items-center justify-center rounded-md text-xs"
               >
                 Walk-In Check-In (RM {fees.walkInFee.toFixed(0)})
               </button>
@@ -358,13 +360,13 @@ export default function PlayerDashboardPage() {
               <Link
                 key={tile.href}
                 href={tile.href}
-                className={`atto-card rounded-2xl p-4 sm:p-6 ${
+                className={`atto-card rounded-lg p-4 sm:p-6 ${
                   idx === heroTiles.length - 1 ? "col-span-2 lg:col-span-1" : ""
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div
-                    className="flex h-11 w-11 items-center justify-center rounded-xl"
+                    className="flex h-11 w-11 items-center justify-center rounded-md"
                     style={{ backgroundColor: `${tile.accent}22`, color: tile.accent }}
                   >
                     <Icon className="h-5 w-5" />
@@ -389,7 +391,7 @@ export default function PlayerDashboardPage() {
 
         {/* 3. INLINE OPEN CHALLENGES + MINI PODIUM */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="atto-card rounded-2xl p-5 sm:p-6 lg:col-span-7">
+          <div className="atto-card rounded-lg p-5 sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-semibold tracking-widest text-[#f13b60] uppercase">
@@ -399,13 +401,13 @@ export default function PlayerDashboardPage() {
                   Open 1v1 Challenges
                 </h2>
               </div>
-              <Link href="/challenges/post" className="btn-brand shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs">
+              <Link href="/challenges/post" className="btn-brand shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-xs">
                 + Post Match
               </Link>
             </div>
 
             {challengeErr && (
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+              <div className="mt-4 flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
                 <ShieldAlert className="h-4 w-4 shrink-0" /> {challengeErr}
               </div>
             )}
@@ -416,7 +418,7 @@ export default function PlayerDashboardPage() {
                 return (
                   <div
                     key={c.id}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4"
                   >
                     <div className="flex items-center gap-3">
                       <img
@@ -437,7 +439,7 @@ export default function PlayerDashboardPage() {
                       </span>
                       <button
                         onClick={() => handleQuickAccept(c.id)}
-                        className="btn-brand min-h-[38px] rounded-xl px-4 text-xs"
+                        className="btn-brand min-h-[38px] rounded-md px-4 text-xs"
                       >
                         Accept
                       </button>
@@ -449,7 +451,7 @@ export default function PlayerDashboardPage() {
           </div>
 
           <div className="space-y-6 lg:col-span-5">
-            <div className="atto-card rounded-2xl p-6">
+            <div className="atto-card rounded-lg p-6">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-xl font-bold">Top 3 Rivals</h2>
                 <Link href="/leaderboard" className="text-xs font-semibold text-[hsl(var(--primary-bright))] hover:underline">
@@ -460,7 +462,7 @@ export default function PlayerDashboardPage() {
                 {top3.map((p, idx) => (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3"
+                    className="flex items-center justify-between rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3"
                   >
                     <div className="flex items-center gap-3">
                       <span className="font-heading text-sm font-bold text-amber-400">
@@ -484,7 +486,7 @@ export default function PlayerDashboardPage() {
                   <Link
                     key={u.href}
                     href={u.href}
-                    className="atto-card flex items-center gap-2.5 rounded-xl p-4 text-xs font-semibold"
+                    className="atto-card flex items-center gap-2.5 rounded-md p-4 text-xs font-semibold"
                   >
                     <Icon className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
                     <span>{u.label}</span>

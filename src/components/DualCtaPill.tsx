@@ -12,7 +12,7 @@ export function DualCtaPill({ compact = false }: { compact?: boolean }) {
     <div className="dual-cta-pill shrink-0">
       <Link
         href="/plan?mode=walkin"
-        className={`dual-cta-left ${compact ? "!py-2 !pr-4 !pl-3 !text-xs" : ""}`}
+        className={`dual-cta-left ${compact ? "!pl-3.5 !pr-4 !text-xs" : ""}`}
       >
         Walk-In RM {fees.walkInFee.toFixed(0)}
       </Link>
@@ -21,7 +21,7 @@ export function DualCtaPill({ compact = false }: { compact?: boolean }) {
       </span>
       <Link
         href="/entry"
-        className={`dual-cta-right ${compact ? "!py-2 !pr-3 !pl-4 !text-xs" : ""}`}
+        className={`dual-cta-right ${compact ? "!pl-4 !pr-3.5 !text-xs" : ""}`}
       >
         Enter Arena
       </Link>

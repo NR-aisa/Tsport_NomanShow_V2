@@ -36,8 +36,8 @@ export default function PostChallengePage() {
     <section className="hero-spotlight py-16 md:py-24">
       <div className="arefin-container">
         <div className="mx-auto max-w-xl">
-          <div className="atto-card rounded-3xl p-8 md:p-10">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
+          <div className="atto-card rounded-lg p-8 md:p-10">
+            <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
               <Swords className="h-5 w-5" />
             </div>
             <h1 className="font-heading mt-4 text-3xl font-bold">
@@ -60,7 +60,7 @@ export default function PostChallengePage() {
                       type="button"
                       key={t.id}
                       onClick={() => setBetTier(t.id)}
-                      className={`rounded-xl border p-3 text-center transition ${
+                      className={`rounded-md border p-3 text-center transition ${
                         betTier === t.id
                           ? "border-[#14bb3e] bg-[#14bb3e]/15 text-[#14bb3e]"
                           : "border-[hsl(var(--border))]"
@@ -81,7 +81,7 @@ export default function PostChallengePage() {
                   id="ch-table"
                   value={tableId}
                   onChange={(e) => setTableId(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none"
                 >
                   {branchTables.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -101,17 +101,17 @@ export default function PostChallengePage() {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Best of 5 sets — meet at Table 02!"
-                  className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                  className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                 />
               </div>
 
               {error && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+                <div className="flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
                   <ShieldAlert className="h-4 w-4 shrink-0" /> {error}
                 </div>
               )}
 
-              <button type="submit" className="btn-brand flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl text-sm">
+              <button type="submit" className="btn-brand flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md text-sm">
                 Publish Challenge ({stake} XP) <ArrowRight className="h-4 w-4" />
               </button>
             </form>

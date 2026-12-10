@@ -47,9 +47,9 @@ export default function RegisterPage() {
     <section className="hero-spotlight py-16 md:py-24">
       <div className="arefin-container">
         <div className="mx-auto max-w-2xl">
-          <div className="atto-card rounded-3xl p-8 md:p-10">
+          <div className="atto-card rounded-lg p-8 md:p-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]">
                 <UserPlus className="h-5 w-5" />
               </div>
               <div>
@@ -98,7 +98,7 @@ export default function RegisterPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aiman Hakim"
-                    className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                    className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export default function RegisterPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+60 12-345 6789"
-                    className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                    className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@email.com"
-                    className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                    className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </div>
                 <div>
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                     value={icLast4}
                     onChange={(e) => setIcLast4(e.target.value.replace(/\D/g, ""))}
                     placeholder="e.g. 5512"
-                    className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 font-mono text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                    className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 font-mono text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </div>
                 <div>
@@ -155,13 +155,13 @@ export default function RegisterPage() {
                     type="date"
                     value={dob}
                     onChange={(e) => setDob(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
+                    className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm outline-none focus:border-[hsl(var(--primary-bright))]"
                   />
                 </div>
               </div>
 
               {/* Mandatory Unchecked PDPA 2010 Privacy Statement */}
-              <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4 text-xs leading-relaxed text-[hsl(var(--muted-foreground))]">
+              <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4 text-xs leading-relaxed text-[hsl(var(--muted-foreground))]">
                 <p className="font-semibold text-[hsl(var(--foreground))]">
                   PDPA 2010 Privacy Notice &amp; Overstay Policy (Malaysia)
                 </p>
@@ -183,13 +183,13 @@ export default function RegisterPage() {
               </div>
 
               {error && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs font-medium text-red-400">
+                <div className="flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-xs font-medium text-red-400">
                   <ShieldAlert className="h-4 w-4 shrink-0" />
                   {error}
                 </div>
               )}
 
-              <button type="submit" className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-sm">
+              <button type="submit" className="btn-brand flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md text-sm">
                 Continue to Plan Selection <ArrowRight className="h-4 w-4" />
               </button>
             </form>

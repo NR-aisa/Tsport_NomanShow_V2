@@ -30,11 +30,11 @@ export function NotificationsDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
       <div className="h-full w-full max-w-md overflow-y-auto border-l border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-6 text-[hsl(var(--foreground))]">
         <div className="flex items-center justify-between border-b border-[hsl(var(--border))] pb-4">
           <div className="flex items-center gap-2.5">
-            <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-xl">
+            <div className="btn-brand flex h-9 w-9 items-center justify-center rounded-md">
               <Bell className="h-4 w-4" />
             </div>
             <div>
@@ -71,7 +71,7 @@ export function NotificationsDrawer() {
                 markNotificationRead(n.id);
                 setInboxOpen(false);
               }}
-              className={`atto-card block rounded-xl p-4 ${
+              className={`atto-card block rounded-md p-4 ${
                 !n.read ? "border-[hsl(var(--primary-bright))]/40" : "opacity-80"
               }`}
             >

@@ -35,7 +35,7 @@ export default function ChampionBiddingPage() {
     <section className="py-12 md:py-20">
       <div className="arefin-container space-y-8">
         {/* Reigning Champion Card */}
-        <div className="atto-card grid grid-cols-1 items-center gap-8 rounded-3xl p-8 lg:grid-cols-12">
+        <div className="atto-card grid grid-cols-1 items-center gap-8 rounded-lg p-8 lg:grid-cols-12">
           <div className="flex items-center gap-5 lg:col-span-7">
             <img
               src={champion.avatar}
@@ -56,7 +56,7 @@ export default function ChampionBiddingPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 lg:col-span-5">
+          <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5 lg:col-span-5">
             <div className="text-xs font-semibold uppercase text-[hsl(var(--muted-foreground))]">
               Current Highest Bid
             </div>
@@ -70,7 +70,7 @@ export default function ChampionBiddingPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <form onSubmit={handleBid} className="atto-card space-y-4 rounded-2xl p-6 lg:col-span-5">
+          <form onSubmit={handleBid} className="atto-card space-y-4 rounded-lg p-6 lg:col-span-5">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <Gavel className="h-4 w-4" /> Place Challenger Bid
             </div>
@@ -87,7 +87,7 @@ export default function ChampionBiddingPage() {
                 min={topBid + 50}
                 value={bidAmount}
                 onChange={(e) => setBidAmount(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 font-mono text-sm"
+                className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 font-mono text-sm"
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -107,25 +107,25 @@ export default function ChampionBiddingPage() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               aria-label="Challenge message"
-              className="w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
+              className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
             />
             {error && (
-              <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+              <div className="flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
                 <ShieldAlert className="h-4 w-4 shrink-0" /> {error}
               </div>
             )}
-            <button type="submit" className="btn-brand min-h-[44px] w-full rounded-xl text-sm">
+            <button type="submit" className="btn-brand min-h-[44px] w-full rounded-md text-sm">
               Submit {bidAmount} XP Bid
             </button>
           </form>
 
-          <div className="atto-card rounded-2xl p-6 lg:col-span-7">
+          <div className="atto-card rounded-lg p-6 lg:col-span-7">
             <h2 className="font-heading text-xl font-bold">Live Auction Ladder</h2>
             <div className="mt-4 space-y-3">
               {bids.map((b, i) => {
                 const p = players.find((pl) => pl.id === b.playerId);
                 return (
-                  <div key={b.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
+                  <div key={b.id} className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
                     <div className="flex items-center gap-3">
                       <span className="font-heading text-lg font-bold text-amber-400">#{i + 1}</span>
                       <img src={p?.avatar ?? "/assets/images/avatars/dp_user.png"} alt={p?.displayName ?? "Bidder"} className="h-10 w-10 rounded-full object-cover" />

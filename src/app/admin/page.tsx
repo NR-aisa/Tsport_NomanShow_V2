@@ -76,7 +76,7 @@ export default function AdminDashboardPage() {
     <section className="py-12 md:py-16">
       <div className="arefin-container space-y-8">
         {/* Multi-Tenant Header */}
-        <div className="atto-card flex flex-col justify-between gap-4 rounded-3xl p-6 md:flex-row md:items-center md:p-8">
+        <div className="atto-card flex flex-col justify-between gap-4 rounded-lg p-6 md:flex-row md:items-center md:p-8">
           <div>
             <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               Multi-Tenant Command Center · {activeBranch.companyName}
@@ -87,7 +87,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3.5 py-2">
+            <div className="flex items-center gap-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3.5 py-2">
               <Building2 className="h-4 w-4 text-[hsl(var(--primary-bright))]" />
               <select
                 value={activeBranchId}
@@ -102,7 +102,7 @@ export default function AdminDashboardPage() {
                 ))}
               </select>
             </div>
-            <Link href="/tv" className="btn-brand inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 text-xs">
+            <Link href="/tv" className="btn-brand inline-flex min-h-[40px] items-center gap-2 rounded-md px-4 text-xs">
               <MonitorPlay className="h-4 w-4" /> Open 55&quot; TV
             </Link>
           </div>
@@ -123,7 +123,7 @@ export default function AdminDashboardPage() {
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-xs font-semibold transition ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 text-xs font-semibold transition ${
                   tab === item.id
                     ? "btn-brand"
                     : "border border-[hsl(var(--border))] bg-[hsl(var(--card))]"
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {adminToast && (
-          <div className="rounded-xl border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-3 text-xs font-semibold text-[hsl(var(--primary-bright))]">
+          <div className="rounded-md border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-3 text-xs font-semibold text-[hsl(var(--primary-bright))]">
             {adminToast}
           </div>
         )}
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
               ))}
             </div>
 
-            <div className="atto-card rounded-2xl p-6">
+            <div className="atto-card rounded-lg p-6">
               <h2 className="font-heading text-lg font-bold">Hourly Occupancy Distribution</h2>
               <div className="mt-6 grid grid-cols-6 items-end gap-3 h-40">
                 {[
@@ -190,7 +190,7 @@ export default function AdminDashboardPage() {
         {tab === "tables" && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {branchTables.map((t) => (
-              <div key={t.id} className="atto-card space-y-4 rounded-2xl p-5">
+              <div key={t.id} className="atto-card space-y-4 rounded-lg p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-heading text-lg font-bold">{t.name}</h3>
@@ -230,7 +230,7 @@ export default function AdminDashboardPage() {
 
         {/* TAB 3: USERS & FINES */}
         {tab === "users" && (
-          <div className="atto-card overflow-hidden rounded-2xl">
+          <div className="atto-card overflow-hidden rounded-lg">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] uppercase text-[hsl(var(--muted-foreground))]">
@@ -294,14 +294,14 @@ export default function AdminDashboardPage() {
                   </button>
                 ))}
               </div>
-              <button onClick={exportCsv} className="btn-brand-outline inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs">
+              <button onClick={exportCsv} className="btn-brand-outline inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-xs">
                 <Download className="h-3.5 w-3.5" /> Export CSV
               </button>
             </div>
 
-            <div className="atto-card space-y-2 rounded-2xl p-5">
+            <div className="atto-card space-y-2 rounded-lg p-5">
               {filteredTx.map((t) => (
-                <div key={t.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3 text-xs">
+                <div key={t.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-4 py-3 text-xs">
                   <div>
                     <span className="font-mono font-bold">{t.id}</span> · {t.type} ({t.method}) · {t.timestamp}
                   </div>
@@ -331,7 +331,7 @@ export default function AdminDashboardPage() {
         {/* TAB 5: TV & OFFERS */}
         {tab === "tv" && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="atto-card space-y-4 rounded-2xl p-6">
+            <div className="atto-card space-y-4 rounded-lg p-6">
               <h2 className="font-heading text-xl font-bold">55&quot; Display Screen Controller</h2>
               <p className="text-xs text-[hsl(var(--muted-foreground))]">
                 Active TV Mode: <strong className="text-[hsl(var(--primary-bright))] uppercase">{tvMode}</strong>
@@ -344,7 +344,7 @@ export default function AdminDashboardPage() {
                       setTvMode(m);
                       setAdminToast(`Pushed ${m.toUpperCase()} mode to 55" Venue TV.`);
                     }}
-                    className={`min-h-[44px] rounded-xl text-xs font-semibold uppercase ${
+                    className={`min-h-[44px] rounded-md text-xs font-semibold uppercase ${
                       tvMode === m ? "btn-brand" : "border border-[hsl(var(--border))]"
                     }`}
                   >
@@ -354,20 +354,20 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="atto-card space-y-4 rounded-2xl p-6">
+            <div className="atto-card space-y-4 rounded-lg p-6">
               <h2 className="font-heading text-xl font-bold">Offer &amp; Announcement Composer</h2>
               <textarea
                 rows={3}
                 value={draftAnnouncement}
                 onChange={(e) => setDraftAnnouncement(e.target.value)}
-                className="w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3 text-sm outline-none"
+                className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-3 text-sm outline-none"
               />
               <button
                 onClick={() => {
                   pushAnnouncement(draftAnnouncement);
                   setAdminToast("Announcement pushed to 55\" TV & Player Inbox.");
                 }}
-                className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-xs"
+                className="btn-brand inline-flex min-h-[44px] items-center gap-2 rounded-md px-5 text-xs"
               >
                 <Send className="h-4 w-4" /> Push Live to TV &amp; Players
               </button>
@@ -377,7 +377,7 @@ export default function AdminDashboardPage() {
 
         {/* TAB 6: DYNAMIC SETTINGS (Zero Hardcoded Rates) */}
         {tab === "settings" && (
-          <div className="atto-card rounded-2xl p-6 md:p-8">
+          <div className="atto-card rounded-lg p-6 md:p-8">
             <h2 className="font-heading text-xl font-bold">
               Dynamic Business Rules (Live Across All Routes)
             </h2>
@@ -395,7 +395,7 @@ export default function AdminDashboardPage() {
                 { label: "High Stakes Bet (XP)", key: "betTierHighXp" as const, step: 50 },
                 { label: "TV Rotation (Seconds)", key: "screenRotationSeconds" as const, step: 5 },
               ].map((field) => (
-                <label key={field.key} className="rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
+                <label key={field.key} className="rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
                   <span className="block text-xs font-semibold text-[hsl(var(--muted-foreground))] uppercase">
                     {field.label}
                   </span>

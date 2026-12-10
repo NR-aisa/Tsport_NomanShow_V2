@@ -61,7 +61,7 @@ export default function XpStorePage() {
               <button
                 key={m}
                 onClick={() => setMethod(m)}
-                className={`min-h-[44px] rounded-xl px-4 text-xs font-semibold ${
+                className={`min-h-[44px] rounded-md px-4 text-xs font-semibold ${
                   method === m ? "btn-brand" : "border border-[hsl(var(--border))] bg-[hsl(var(--card))]"
                 }`}
               >
@@ -72,7 +72,7 @@ export default function XpStorePage() {
         </div>
 
         {banner && (
-          <div className="flex items-center gap-2 rounded-xl border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-4 text-xs font-semibold text-[hsl(var(--primary-bright))]">
+          <div className="flex items-center gap-2 rounded-md border border-[hsl(var(--primary-bright))]/40 bg-[hsl(var(--primary-bright))]/10 p-4 text-xs font-semibold text-[hsl(var(--primary-bright))]">
             <CheckCircle2 className="h-4 w-4 shrink-0" /> {banner}
           </div>
         )}
@@ -80,7 +80,7 @@ export default function XpStorePage() {
         {/* XP Bundles */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {XP_BUNDLES.map((b) => (
-            <div key={b.id} className="atto-card flex flex-col justify-between rounded-2xl p-7">
+            <div key={b.id} className="atto-card flex flex-col justify-between rounded-lg p-7">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
@@ -99,7 +99,7 @@ export default function XpStorePage() {
               </div>
               <button
                 onClick={() => handleBuy(b.xp, b.priceRm, b.label)}
-                className="btn-brand mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-sm"
+                className="btn-brand mt-6 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md text-sm"
               >
                 <Coins className="h-4 w-4" /> Top Up RM {b.priceRm}
               </button>
@@ -109,12 +109,12 @@ export default function XpStorePage() {
 
         {/* Social XP Loans (§7.5) */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <form onSubmit={handleLoan} className="atto-card space-y-4 rounded-2xl p-6 lg:col-span-5">
+          <form onSubmit={handleLoan} className="atto-card space-y-4 rounded-lg p-6 lg:col-span-5">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               <HandCoins className="h-4 w-4" /> Lend XP to a Rival
             </div>
             <h2 className="font-heading text-xl font-bold">Issue Social XP Loan</h2>
-            <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+            <div className="flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <span>
                 Social feature notice: T Sports tracks outstanding balances for transparency but does not legally enforce XP loans.
@@ -128,7 +128,7 @@ export default function XpStorePage() {
                 id="loan-player"
                 value={targetId}
                 onChange={(e) => setTargetId(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
               >
                 {others.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -148,7 +148,7 @@ export default function XpStorePage() {
                 max={currentUser.xp}
                 value={loanAmount}
                 onChange={(e) => setLoanAmount(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
               />
             </div>
             <input
@@ -156,21 +156,21 @@ export default function XpStorePage() {
               value={loanNote}
               onChange={(e) => setLoanNote(e.target.value)}
               aria-label="Loan note"
-              className="w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
+              className="w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-2.5 text-sm"
             />
-            <button type="submit" className="btn-brand min-h-[44px] w-full rounded-xl text-sm">
+            <button type="submit" className="btn-brand min-h-[44px] w-full rounded-md text-sm">
               Transfer {loanAmount} XP Loan
             </button>
           </form>
 
-          <div className="atto-card rounded-2xl p-6 lg:col-span-7">
+          <div className="atto-card rounded-lg p-6 lg:col-span-7">
             <h2 className="font-heading text-xl font-bold">Active &amp; Past XP Loans</h2>
             <div className="mt-4 space-y-3">
               {loans.map((l) => {
                 const lender = players.find((p) => p.id === l.lenderId);
                 const borrower = players.find((p) => p.id === l.borrowerId);
                 return (
-                  <div key={l.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
+                  <div key={l.id} className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-4">
                     <div>
                       <div className="text-sm font-semibold">
                         {lender?.displayName} → {borrower?.displayName} ({l.amountXp} XP)

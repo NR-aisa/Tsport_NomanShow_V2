@@ -20,7 +20,7 @@ export default function SeekPlayerPage() {
   return (
     <section className="py-12 md:py-20">
       <div className="arefin-container space-y-8">
-        <div className="atto-card flex flex-col justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center">
+        <div className="atto-card flex flex-col justify-between gap-6 rounded-lg p-8 md:flex-row md:items-center">
           <div>
             <p className="text-xs font-semibold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
               In-Venue Radar · {activeBranch.name}
@@ -34,7 +34,7 @@ export default function SeekPlayerPage() {
           </div>
           <button
             onClick={toggleSeekingOpponent}
-            className={`inline-flex min-h-[48px] items-center gap-2 rounded-xl px-6 text-sm font-semibold transition ${
+            className={`inline-flex min-h-[48px] items-center gap-2 rounded-md px-6 text-sm font-semibold transition ${
               currentUser.seekingOpponent ? "btn-brand" : "btn-brand-outline"
             }`}
           >
@@ -51,7 +51,7 @@ export default function SeekPlayerPage() {
             <button
               key={val}
               onClick={() => setMinXp(val)}
-              className={`min-h-[40px] rounded-xl px-4 text-xs font-semibold ${
+              className={`min-h-[40px] rounded-md px-4 text-xs font-semibold ${
                 minXp === val
                   ? "btn-brand"
                   : "border border-[hsl(var(--border))] bg-[hsl(var(--card))]"
@@ -66,7 +66,7 @@ export default function SeekPlayerPage() {
           {available.map((p) => {
             const invited = invitedIds.includes(p.id);
             return (
-              <div key={p.id} className="atto-card flex flex-col justify-between rounded-2xl p-6">
+              <div key={p.id} className="atto-card flex flex-col justify-between rounded-lg p-6">
                 <div className="flex items-center gap-3.5">
                   <img
                     src={p.avatar}
@@ -93,7 +93,7 @@ export default function SeekPlayerPage() {
                 <button
                   onClick={() => sendInvite(p.id)}
                   disabled={invited}
-                  className={`mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl text-xs font-semibold ${
+                  className={`mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md text-xs font-semibold ${
                     invited
                       ? "bg-[hsl(var(--primary-bright))]/15 text-[hsl(var(--primary-bright))]"
                       : "btn-brand"
