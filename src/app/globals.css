@@ -341,8 +341,9 @@ body {
 }
 
 .dual-cta-left:hover {
-  background-color: hsl(var(--primary-darker));
+  background-color: #000000;
   color: #ffffff;
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
 }
 
 .dual-cta-or {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
   Flame,
   Gift,
@@ -17,7 +18,34 @@ import {
 } from "lucide-react";
 import { useArena } from "@/lib/arena-context";
 
-const PATH_NODES = [
+interface SubLevel {
+  id: string;
+  code: string;
+  title: string;
+  xpReq: number;
+  xpReward: number;
+}
+
+interface PathNode {
+  level: number;
+  title: string;
+  xpReq: number;
+  reward: string;
+  desc: string;
+  offsetPct: number;
+  hasChest?: boolean;
+  isBoss?: boolean;
+  subLevels: SubLevel[];
+}
+
+const SUB_RING_POSITIONS = [
+  { left: "27%", top: "27%" }, // Sub 1: top-left
+  { left: "73%", top: "27%" }, // Sub 2: top-right
+  { left: "73%", top: "73%" }, // Sub 3: bottom-right
+  { left: "27%", top: "73%" }, // Sub 4: bottom-left
+];
+
+const PATH_NODES: PathNode[] = [
   {
     level: 1,
     title: "Turnstile Rookie",
@@ -25,6 +53,12 @@ const PATH_NODES = [
     reward: "+50 XP Badge",
     desc: "Scan in via DuitNow QR and claim your first smart court.",
     offsetPct: 50,
+    subLevels: [
+      { id: "1.1", code: "1.1", title: "Scan DuitNow Turnstile", xpReq: 850, xpReward: 25 },
+      { id: "1.2", code: "1.2", title: "Claim First Smart Court", xpReq: 900, xpReward: 25 },
+      { id: "1.3", code: "1.3", title: "Log 20-Ball Warmup", xpReq: 950, xpReward: 25 },
+      { id: "1.4", code: "1.4", title: "Rookie Exit Verified", xpReq: 1000, xpReward: 50 },
+    ],
   },
   {
     level: 2,
@@ -33,6 +67,12 @@ const PATH_NODES = [
     reward: "Free DHS 3-Star Ball",
     desc: "Complete 3 autonomous sessions and log a friendly rally.",
     offsetPct: 28,
+    subLevels: [
+      { id: "2.1", code: "2.1", title: "Off-Peak Night Entry", xpReq: 1100, xpReward: 40 },
+      { id: "2.2", code: "2.2", title: "Log Friendly Rally", xpReq: 1200, xpReward: 40 },
+      { id: "2.3", code: "2.3", title: "Complete 3 Check-Ins", xpReq: 1300, xpReward: 50 },
+      { id: "2.4", code: "2.4", title: "Unlock DHS 3-Star", xpReq: 1400, xpReward: 60 },
+    ],
   },
   {
     level: 3,
@@ -42,6 +82,12 @@ const PATH_NODES = [
     desc: "Enter a 200 XP ranked match on the Challenge Board.",
     offsetPct: 72,
     hasChest: true,
+    subLevels: [
+      { id: "3.1", code: "3.1", title: "Accept Challenge Post", xpReq: 1425, xpReward: 40 },
+      { id: "3.2", code: "3.2", title: "Play 100 XP Set", xpReq: 1450, xpReward: 50 },
+      { id: "3.3", code: "3.3", title: "Ping Seek Opponent", xpReq: 1475, xpReward: 50 },
+      { id: "3.4", code: "3.4", title: "Clear Ranked Gate", xpReq: 1500, xpReward: 80 },
+    ],
   },
   {
     level: 4,
@@ -50,6 +96,12 @@ const PATH_NODES = [
     reward: "VIP Glass Priority",
     desc: "Win a ranked 1v1 set at 3 Damansara (Level 2) to climb toward Platinum.",
     offsetPct: 30,
+    subLevels: [
+      { id: "4.1", code: "4.1", title: "Win Court 01–04 Match", xpReq: 1500, xpReward: 60 },
+      { id: "4.2", code: "4.2", title: "200 XP Ranked Victory", xpReq: 1620, xpReward: 80 },
+      { id: "4.3", code: "4.3", title: "Defeat Top-5 Seed", xpReq: 1740, xpReward: 90 },
+      { id: "4.4", code: "4.4", title: "Claim VIP Glass Slot", xpReq: 1850, xpReward: 120 },
+    ],
   },
   {
     level: 5,
@@ -60,14 +112,26 @@ const PATH_NODES = [
     offsetPct: 50,
     hasChest: true,
     isBoss: true,
+    subLevels: [
+      { id: "5.1", code: "5.1", title: "5-Win Division Streak", xpReq: 1940, xpReward: 80 },
+      { id: "5.2", code: "5.2", title: "Top-3 Ladder Challenge", xpReq: 2030, xpReward: 100 },
+      { id: "5.3", code: "5.3", title: "Place Live Auction Bid", xpReq: 2120, xpReward: 120 },
+      { id: "5.4", code: "5.4", title: "Light 55\" TV Crown", xpReq: 2200, xpReward: 200 },
+    ],
   },
 ];
+
+const RING_RADIUS = 60;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export default function GamificationPathPage() {
   const { currentUser, adjustPlayerXp, activeBranch } = useArena();
   const [activeTab, setActiveTab] = useState<"path" | "quests" | "practice">("path");
   const [claimedChests, setClaimedChests] = useState<number[]>([]);
   const [claimedQuests, setClaimedQuests] = useState<string[]>([]);
+  const [completedSubs, setCompletedSubs] = useState<string[]>([]);
+  const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
+  const [selectedSubId, setSelectedSubId] = useState<string | null>(null);
   const [celebrationMsg, setCelebrationMsg] = useState("");
 
   const quests = [
@@ -81,6 +145,12 @@ export default function GamificationPathPage() {
     { id: "d2", title: "Fast Serve Return Drill (15 Mins)", xp: 80 },
     { id: "d3", title: "Zero-Fault Match Warmup", xp: 50 },
   ];
+
+  const isSubDone = (sub: SubLevel) =>
+    currentUser.xp >= sub.xpReq || completedSubs.includes(sub.id);
+
+  const isNodeComplete = (node: PathNode) =>
+    currentUser.xp >= node.xpReq || node.subLevels.every(isSubDone);
 
   const openChest = (level: number) => {
     if (claimedChests.includes(level)) return;
@@ -96,14 +166,35 @@ export default function GamificationPathPage() {
     setCelebrationMsg(`Quest Completed! +${reward} XP credited.`);
   };
 
-  const activeNodeIdx = PATH_NODES.findIndex((n) => currentUser.xp < n.xpReq);
+  const completeSubLevel = (node: PathNode, sub: SubLevel) => {
+    if (isSubDone(sub)) return;
+    setCompletedSubs((prev) => [...prev, sub.id]);
+    adjustPlayerXp(currentUser.id, sub.xpReward);
+    setSelectedLevel(node.level);
+    setSelectedSubId(sub.id);
+    setCelebrationMsg(
+      `Sub-Level ${sub.code} (${sub.title}) completed! +${sub.xpReward} XP credited.`
+    );
+  };
+
+  const activeNodeIdx = PATH_NODES.findIndex((n) => !isNodeComplete(n));
   const currentIdx = activeNodeIdx === -1 ? PATH_NODES.length - 1 : activeNodeIdx;
-  const activeNode = PATH_NODES[currentIdx];
+  const currentProgressionNode = PATH_NODES[currentIdx];
+
+  const inspectedNode =
+    PATH_NODES.find((n) => n.level === selectedLevel) ?? currentProgressionNode;
+  const inspectedNextSub =
+    inspectedNode.subLevels.find((s) => !isSubDone(s)) ??
+    inspectedNode.subLevels[inspectedNode.subLevels.length - 1];
+  const focusedSub =
+    inspectedNode.subLevels.find((s) => s.id === selectedSubId) ?? inspectedNextSub;
+
+  const inspectedDoneCount = inspectedNode.subLevels.filter(isSubDone).length;
 
   return (
     <section className="hero-spotlight py-12 md:py-16">
       <div className="arefin-container space-y-6">
-        {/* Duolingo-Style Top Status Bar */}
+        {/* Top Status Bar */}
         <div className="atto-card flex flex-wrap items-center justify-between gap-4 rounded-lg p-5">
           <div className="flex items-center gap-3">
             <img
@@ -161,12 +252,11 @@ export default function GamificationPathPage() {
           </div>
         )}
 
-        {/* TAB 1: WINDING S-CURVE PATH + DESKTOP SIDEBAR (58% / 42% V1 Parity) */}
+        {/* TAB 1: WINDING S-CURVE PATH + DESKTOP SIDEBAR */}
         {activeTab === "path" && (
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            {/* LEFT 58% — S-Curve Animated Trail */}
+            {/* LEFT — S-Curve Animated Trail with Main-Level Border Circling Sub-Level Rings */}
             <div className="atto-card rounded-lg p-6 md:p-8 lg:col-span-7">
-              {/* Unit Header Banner */}
               <div className="flex items-center justify-between rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] p-5">
                 <div>
                   <p className="text-[11px] font-bold tracking-widest text-[hsl(var(--primary-bright))] uppercase">
@@ -181,37 +271,41 @@ export default function GamificationPathPage() {
                 </div>
               </div>
 
-              {/* Winding S-Curve Nodes with Curved SVG Connectors */}
               <div className="relative mx-auto mt-10 max-w-md py-4">
                 {/* Curved S-Path SVG Backdrop */}
                 <svg
-                  viewBox="0 0 400 720"
+                  viewBox="0 0 400 880"
                   className="pointer-events-none absolute inset-0 h-full w-full"
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
                   <path
-                    d="M 200 50 C 200 115, 112 115, 112 195 C 112 275, 288 275, 288 355 C 288 435, 120 435, 120 515 C 120 595, 200 595, 200 665"
+                    d="M 200 65 C 200 145, 118 145, 118 245 C 118 345, 282 345, 282 440 C 282 535, 124 535, 124 635 C 124 735, 200 735, 200 815"
                     fill="none"
                     stroke="rgba(255,255,255,0.14)"
-                    strokeWidth="8"
-                    strokeDasharray="12 10"
+                    strokeWidth="6"
+                    strokeDasharray="10 10"
                     strokeLinecap="round"
                   />
                   <path
-                    d="M 200 50 C 200 115, 112 115, 112 195 C 112 275, 288 275, 288 355"
+                    d="M 200 65 C 200 145, 118 145, 118 245 C 118 345, 282 345, 282 440 C 282 535, 124 535, 124 635"
                     fill="none"
                     stroke="#2f73f0"
-                    strokeWidth="8"
+                    strokeWidth="6"
                     strokeLinecap="round"
                   />
                 </svg>
 
-                <div className="relative z-10 space-y-12">
+                <div className="relative z-10 space-y-10">
                   {PATH_NODES.map((node, idx) => {
-                    const unlocked = currentUser.xp >= node.xpReq;
-                    const isCurrent = idx === currentIdx;
+                    const unlocked = isNodeComplete(node);
+                    const isCurrent = idx === currentIdx && !unlocked;
                     const chestClaimed = claimedChests.includes(node.level);
+                    const doneSubCount = node.subLevels.filter(isSubDone).length;
+                    const firstPendingIdx = node.subLevels.findIndex((s) => !isSubDone(s));
+                    const progressFraction = doneSubCount / node.subLevels.length;
+                    const ringOffset = RING_CIRCUMFERENCE * (1 - progressFraction);
+                    const isInspected = inspectedNode.level === node.level;
 
                     return (
                       <div
@@ -228,43 +322,135 @@ export default function GamificationPathPage() {
                               : "0%",
                         }}
                       >
-                        {/* Floating Crisp "START" Badge (No Heavy Glow/Shadow) */}
                         {isCurrent && (
                           <div className="mb-2 rounded-md border border-[#f9a816] bg-[#f9a816] px-3 py-1 text-[11px] font-extrabold text-black uppercase">
-                            Start Here · {node.xpReq} XP
+                            Active Level · {doneSubCount}/{node.subLevels.length} Sub-Levels
                           </div>
                         )}
 
-                        <div className="relative flex items-center justify-center">
-                          {/* Tactile 3D Duolingo Node Button (Crisp Border, Zero Glow Halo) */}
+                        {/* Main Level Outer Border Circle Enclosing the Ring of Sub-Levels */}
+                        <div
+                          className={`relative flex h-[132px] w-[132px] items-center justify-center rounded-full border-2 bg-[hsl(var(--background))] transition-[border-color] duration-300 ${
+                            unlocked
+                              ? "border-[#2f73f0]"
+                              : isCurrent
+                              ? "border-[#f9a816]"
+                              : isInspected
+                              ? "border-white/50"
+                              : "border-[hsl(var(--border))]"
+                          }`}
+                        >
+                          {/* Circular Sub-Level Progress Track & Orbital Connector */}
+                          <svg
+                            viewBox="0 0 132 132"
+                            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+                            aria-hidden="true"
+                          >
+                            {/* Orbital track uniting the 4 sub-level circles */}
+                            <circle
+                              cx="66"
+                              cy="66"
+                              r="43"
+                              fill="none"
+                              stroke="rgba(255,255,255,0.12)"
+                              strokeWidth="1.5"
+                              strokeDasharray="4 4"
+                            />
+                            {/* Outer rim progress arc inside the main level border */}
+                            <circle
+                              cx="66"
+                              cy="66"
+                              r={RING_RADIUS}
+                              fill="none"
+                              stroke="rgba(255,255,255,0.08)"
+                              strokeWidth="3"
+                            />
+                            {doneSubCount > 0 && (
+                              <circle
+                                cx="66"
+                                cy="66"
+                                r={RING_RADIUS}
+                                fill="none"
+                                stroke={unlocked ? "#2f73f0" : "#f9a816"}
+                                strokeWidth="3.5"
+                                strokeDasharray={RING_CIRCUMFERENCE}
+                                strokeDashoffset={ringOffset}
+                                strokeLinecap="round"
+                              />
+                            )}
+                          </svg>
+
+                          {/* Ring of 4 Sub-Level Nodes Circled Inside Main Level Border */}
+                          {node.subLevels.map((sub, sIdx) => {
+                            const subDone = isSubDone(sub);
+                            const isNextSub =
+                              !subDone &&
+                              sIdx === firstPendingIdx &&
+                              (isCurrent || unlocked || idx === currentIdx);
+                            const isSubSelected = focusedSub.id === sub.id;
+                            const pos = SUB_RING_POSITIONS[sIdx];
+
+                            return (
+                              <button
+                                key={sub.id}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedLevel(node.level);
+                                  setSelectedSubId(sub.id);
+                                }}
+                                style={{ left: pos.left, top: pos.top }}
+                                title={`${sub.code} · ${sub.title}`}
+                                aria-label={`Sub-level ${sub.code}: ${sub.title}`}
+                                className={`absolute z-20 flex h-[26px] w-[26px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[10px] font-bold transition duration-300 ${
+                                  subDone
+                                    ? "border-[#1051d4] bg-[#2f73f0] text-white"
+                                    : isNextSub
+                                    ? "border-[#b47409] bg-[#f9a816] text-black"
+                                    : "border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))]"
+                                } ${isSubSelected ? "ring-2 ring-white" : ""}`}
+                              >
+                                {subDone ? <Check className="h-3.5 w-3.5" /> : sIdx + 1}
+                              </button>
+                            );
+                          })}
+
+                          {/* Main Level Center Core */}
                           <button
                             type="button"
-                            onClick={() => node.hasChest && openChest(node.level)}
-                            className={`relative flex h-20 w-20 items-center justify-center rounded-full border-b-[6px] transition active:translate-y-1 active:border-b-2 ${
+                            onClick={() => {
+                              setSelectedLevel(node.level);
+                              const next =
+                                node.subLevels.find((s) => !isSubDone(s)) ?? node.subLevels[0];
+                              setSelectedSubId(next.id);
+                              if (node.hasChest && unlocked) openChest(node.level);
+                            }}
+                            className={`relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border-b-4 transition active:translate-y-0.5 active:border-b-2 ${
                               unlocked
                                 ? "border-[#1051d4] bg-[#2f73f0] text-white"
                                 : isCurrent
-                                ? "border-[#b47409] bg-[#f9a816] text-black ring-2 ring-[#f9a816]/60"
+                                ? "border-[#b47409] bg-[#f9a816] text-black"
                                 : "border-slate-800 bg-[hsl(var(--surface-section))] text-[hsl(var(--muted-foreground))]"
                             }`}
-                            title={node.title}
+                            title={`Level ${node.level}: ${node.title}`}
                           >
                             {node.isBoss ? (
-                              <Trophy className="h-8 w-8" />
+                              <Trophy className="h-5 w-5" />
                             ) : unlocked ? (
-                              <Star className="h-8 w-8 fill-current" />
+                              <Star className="h-5 w-5 fill-current" />
                             ) : isCurrent ? (
-                              <Sparkles className="h-8 w-8" />
+                              <Sparkles className="h-5 w-5" />
                             ) : (
-                              <Lock className="h-7 w-7" />
+                              <Lock className="h-4 w-4" />
                             )}
                           </button>
                         </div>
 
-                        <div className="mt-2 rounded-md bg-[hsl(var(--background))] px-3 py-1.5 text-center">
-                          <div className="font-heading text-sm font-bold">{node.title}</div>
+                        <div className="mt-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-1.5 text-center">
+                          <div className="font-heading text-sm font-bold">
+                            L{node.level} · {node.title}
+                          </div>
                           <div className="text-[11px] text-[hsl(var(--muted-foreground))]">
-                            {node.xpReq.toLocaleString()} XP · {node.reward}
+                            {node.xpReq.toLocaleString()} XP · {doneSubCount}/{node.subLevels.length} Sub-Levels
                           </div>
                         </div>
 
@@ -289,24 +475,92 @@ export default function GamificationPathPage() {
               </div>
             </div>
 
-            {/* RIGHT 42% — Active Node & Matchmaker Sidebar */}
+            {/* RIGHT — Active Level & Ring Sub-Levels Inspector */}
             <div className="space-y-5 lg:col-span-5">
-              <div className="atto-card rounded-lg !border-[hsl(var(--primary-bright))]/40 p-7">
-                <div className="flex items-center justify-between">
+              <div className="atto-card rounded-lg !border-[hsl(var(--primary-bright))]/40 p-6">
+                <div className="flex items-center justify-between gap-2">
                   <span className="rounded-md bg-[hsl(var(--primary-bright))]/15 px-2.5 py-1 text-[11px] font-bold text-[hsl(var(--primary-bright))] uppercase">
-                    ACTIVE NODE • 0{activeNode.level}
+                    MAIN LEVEL · 0{inspectedNode.level}
                   </span>
                   <span className="text-xs font-bold text-amber-400">
-                    {activeNode.reward}
+                    {inspectedDoneCount}/{inspectedNode.subLevels.length} Sub-Levels · {inspectedNode.reward}
                   </span>
                 </div>
-                <h2 className="font-heading mt-4 text-2xl font-bold">{activeNode.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
-                  {activeNode.desc}
+
+                <h2 className="font-heading mt-4 text-2xl font-bold">{inspectedNode.title}</h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
+                  {inspectedNode.desc}
                 </p>
+
+                {/* Sub-Levels Checklist */}
+                <div className="mt-5 space-y-2.5">
+                  <div className="text-[11px] font-bold tracking-wider text-[hsl(var(--muted-foreground))] uppercase">
+                    Ring Sub-Levels (Inside Main Level Border)
+                  </div>
+                  {inspectedNode.subLevels.map((sub, sIdx) => {
+                    const done = isSubDone(sub);
+                    const isFocused = focusedSub.id === sub.id;
+                    const firstPending = inspectedNode.subLevels.findIndex((s) => !isSubDone(s));
+                    const canCompleteNow = !done && sIdx === firstPending;
+
+                    return (
+                      <div
+                        key={sub.id}
+                        onClick={() => setSelectedSubId(sub.id)}
+                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-md border p-3 transition duration-300 ${
+                          isFocused
+                            ? "border-[hsl(var(--primary-bright))] bg-[hsl(var(--surface-section))]"
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--background))]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <span
+                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                              done
+                                ? "bg-[#2f73f0] text-white"
+                                : canCompleteNow
+                                ? "bg-[#f9a816] text-black"
+                                : "border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))]"
+                            }`}
+                          >
+                            {done ? <Check className="h-3.5 w-3.5" /> : sub.code}
+                          </span>
+                          <div>
+                            <div className="text-xs font-bold">{sub.title}</div>
+                            <div className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                              {sub.xpReq.toLocaleString()} XP Target · +{sub.xpReward} XP
+                            </div>
+                          </div>
+                        </div>
+
+                        {done ? (
+                          <span className="rounded-md bg-[#2f73f0]/15 px-2.5 py-1 text-[10px] font-bold text-[#2f73f0] uppercase">
+                            Done
+                          </span>
+                        ) : canCompleteNow ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              completeSubLevel(inspectedNode, sub);
+                            }}
+                            className="btn-brand rounded-md px-3 py-1.5 text-[11px] whitespace-nowrap"
+                          >
+                            Complete +{sub.xpReward} XP
+                          </button>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[hsl(var(--muted-foreground))]">
+                            <Lock className="h-3 w-3" /> Locked
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
                 <Link
                   href="/challenges"
-                  className="btn-brand mt-6 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md text-sm"
+                  className="btn-brand mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md text-sm"
                 >
                   Start Ranked Match (+200 XP) <ArrowRight className="h-4 w-4" />
                 </Link>
