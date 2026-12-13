@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --pres-bg: #0d0e12;
+  --pres-bg-surface: #141721;
+  --pres-bg-card: #1a1f2c;
+  --pres-accent: #FFAE00;
+  --pres-accent-glow: rgba(255, 174, 0, 0.25);
+  --pres-accent-dark: #cc8b00;
+  --pres-text: #ffffff;
+  --pres-text-muted: #9ca3af;
+  --pres-text-dim: #6b7280;
+  --pres-border: rgba(255, 255, 255, 0.08);
+  --pres-success: #22c55e;
+  --pres-premium: #a855f7;
+  --pres-danger: #ef4444;
+}
+
+[data-theme="noir-gold"] {
+  --pres-bg: #060608;
+  --pres-bg-surface: #0f1015;
+  --pres-bg-card: #161820;
+  --pres-accent: #f5b700;
+}
+
+[data-theme="navy-blue"] {
+  --pres-bg: #070d1a;
+  --pres-bg-surface: #0d172a;
+  --pres-bg-card: #13203b;
+  --pres-accent: #38bdf8;
+  --pres-accent-glow: rgba(56, 189, 248, 0.25);
+}
+
+[data-theme="dracula"] {
+  --pres-bg: #1e1f29;
+  --pres-bg-surface: #282a36;
+  --pres-bg-card: #343746;
+  --pres-accent: #bd93f9;
+  --pres-accent-glow: rgba(189, 147, 249, 0.25);
+}
+
+.font-heading,
+.font-cover,
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.font-body,
+body,
+p,
+span,
+button,
+a,
+input {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--pres-bg);
+  color: var(--pres-text);
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes goldFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-blue-text {
+  background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 35%, #93c5fd 50%, #3b82f6 75%, #2563eb 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldFlow 2.2s linear infinite;
+}
