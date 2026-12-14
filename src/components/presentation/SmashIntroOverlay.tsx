@@ -4,6 +4,7 @@ import { SkipForward } from 'lucide-react';
 import { presentationEase } from '../../lib/presentationMotion';
 import { playSlideTransitionSound } from '../../lib/presentationSound';
 import { Ball3DCanvas } from './Ball3DCanvas';
+import { startBackgroundPreload } from '../../lib/assetPreloader';
 
 interface SmashIntroOverlayProps {
   onComplete: () => void;
@@ -14,6 +15,10 @@ type IntroPhase = 'video' | 'ball' | 'crash' | 'logo' | 'title' | 'dock';
 export const SmashIntroOverlay: React.FC<SmashIntroOverlayProps> = ({ onComplete }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<IntroPhase>('video');
+
+  useEffect(() => {
+    startBackgroundPreload();
+  }, []);
 
   const startBallRollout = () => {
     if (phase !== 'video') return;
@@ -91,9 +96,11 @@ export const SmashIntroOverlay: React.FC<SmashIntroOverlayProps> = ({ onComplete
           <motion.video
             ref={videoRef}
             src="/videos/smash-intro.mp4"
+            preload="auto"
             autoPlay
             muted
             playsInline
+            onLoadStart={() => startBackgroundPreload()}
             onTimeUpdate={handleTimeUpdate}
             onEnded={startBallRollout}
             animate={

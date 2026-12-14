@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Share2,
   Palette,
   Video,
@@ -19,10 +20,16 @@ import {
   ListOrdered,
   RotateCcw,
   Download,
+  Upload,
   Keyboard,
   ShieldAlert,
   Loader2,
   X,
+  ExternalLink,
+  SlidersHorizontal,
+  Sparkles,
+  Compass,
+  Bug,
 } from 'lucide-react';
 import {
   playSlideTransitionSound,
@@ -33,6 +40,10 @@ import {
   isSoundMuted,
   subscribeSound,
 } from '../../lib/presentationSound';
+import {
+  type TransitionStyle,
+  type StepMotionStyle,
+} from '../../lib/presentationMotion';
 import {
   CameraBubble,
   CAMERA_SIZE_STEPS,
@@ -45,6 +56,7 @@ import { FLOW_SLIDES, FE_SLIDES, BE_SLIDES, type FlowSlideNode } from '../../dat
 import { CornerTreeMap } from './CornerTreeMap';
 
 type PanelName = 'share' | 'theme' | 'sound' | 'presenter' | null;
+type PresenterSubmenu = 'display' | 'transition' | 'stepMotion' | 'debug' | null;
 type CameraErrorType = 'denied' | 'notfound' | 'other' | null;
 
 interface SlideNavigationProps {
@@ -53,6 +65,7 @@ interface SlideNavigationProps {
   titles: string[];
   visited: number[];
   builderEnabled: boolean;
+  exportEnabled?: boolean;
   onPrev: () => void;
   onNext: () => void;
   onGoTo: (index: number) => void;
@@ -63,6 +76,20 @@ interface SlideNavigationProps {
   activeTheme: ThemePreset;
   themes: ThemePreset[];
   onSelectTheme: (id: string) => void;
+  onImportTheme?: (theme: ThemePreset) => void;
+  transitionStyle: TransitionStyle;
+  onChangeTransitionStyle: (style: TransitionStyle) => void;
+  applyTransitionToAll: boolean;
+  onToggleApplyTransitionToAll: () => void;
+  stepMotion: StepMotionStyle;
+  onChangeStepMotion: (motion: StepMotionStyle) => void;
+  reduceMotion: boolean;
+  onToggleReduceMotion: () => void;
+  topJumperOpen: boolean;
+  onToggleTopJumper: () => void;
+  outlineOpen: boolean;
+  onOutlineOpenChange: (open: boolean) => void;
+  forceExpanded?: boolean;
   onCameraActiveChange?: (active: boolean) => void;
   onModalOpenChange?: (open: boolean) => void;
   hasJumpBuffer?: boolean;
@@ -74,6 +101,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   titles,
   visited,
   builderEnabled,
+  exportEnabled = false,
   onPrev,
   onNext,
   onGoTo,
@@ -84,6 +112,20 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   activeTheme,
   themes,
   onSelectTheme,
+  onImportTheme,
+  transitionStyle,
+  onChangeTransitionStyle,
+  applyTransitionToAll,
+  onToggleApplyTransitionToAll,
+  stepMotion,
+  onChangeStepMotion,
+  reduceMotion,
+  onToggleReduceMotion,
+  topJumperOpen,
+  onToggleTopJumper,
+  outlineOpen,
+  onOutlineOpenChange,
+  forceExpanded = false,
   onCameraActiveChange,
   onModalOpenChange,
   hasJumpBuffer = false,
@@ -92,10 +134,12 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   const [pinned, setPinned] = useState(false);
   const [activePanel, setActivePanel] = useState<PanelName>(null);
   const [latchedPanel, setLatchedPanel] = useState<PanelName>(null);
+  const [openSubmenu, setOpenSubmenu] = useState<PresenterSubmenu>(null);
   const [editingCounter, setEditingCounter] = useState(false);
   const [counterInput, setCounterInput] = useState(String(current + 1));
   const [copiedMode, setCopiedMode] = useState<'slide' | 'deck' | 'guide' | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   // Full Presenter Webcam Module State (Spec §12 & §15)
   const [camStream, setCamStream] = useState<MediaStream | null>(null);
@@ -115,17 +159,19 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   // Display toggles + Keyboard map
   const [showSoundChip, setShowSoundChip] = useState(true);
   const [showKeyboardMap, setShowKeyboardMap] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ title: string; desc?: string } | null>(null);
 
   const pillContainerRef = useRef<HTMLDivElement>(null);
   const counterInputRef = useRef<HTMLInputElement>(null);
+  const themeFileRef = useRef<HTMLInputElement>(null);
   const camStreamRef = useRef<MediaStream | null>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const isExpanded = hoveredPill || pinned || activePanel !== null || editingCounter;
+  const isExpanded =
+    forceExpanded || hoveredPill || pinned || activePanel !== null || editingCounter;
 
-  const showToast = useCallback((msg: string) => {
-    setToast(msg);
+  const showToast = useCallback((title: string, desc?: string) => {
+    setToast({ title, desc });
     window.setTimeout(() => setToast(null), 2200);
   }, []);
 
@@ -145,8 +191,8 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
   }, [camStream, onCameraActiveChange]);
 
   useEffect(() => {
-    onModalOpenChange?.(showKeyboardMap || editingCounter);
-  }, [showKeyboardMap, editingCounter, onModalOpenChange]);
+    onModalOpenChange?.(showKeyboardMap || editingCounter || mobileSheetOpen);
+  }, [showKeyboardMap, editingCounter, mobileSheetOpen, onModalOpenChange]);
 
   useEffect(() => {
     const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -271,7 +317,10 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
       const hasMod = e.ctrlKey || e.metaKey || e.altKey;
 
       if (e.key === 'Escape') {
-        if (showKeyboardMap) {
+        if (mobileSheetOpen) {
+          e.preventDefault();
+          setMobileSheetOpen(false);
+        } else if (showKeyboardMap) {
           e.preventDefault();
           setShowKeyboardMap(false);
         } else if (activePanel || latchedPanel) {
@@ -300,7 +349,6 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         return;
       }
 
-      // Isolate all other shortcuts while Keyboard Map is open
       if (showKeyboardMap) return;
 
       if (e.shiftKey && lower === 'f' && camStream) {
@@ -322,7 +370,9 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         });
       } else if (lower === 'j') {
         e.preventDefault();
-        window.requestAnimationFrame(() => openCounterJumper());
+        setActivePanel(null);
+        setLatchedPanel(null);
+        onToggleTopJumper();
       } else if (lower === 'i' || lower === 'c') {
         e.preventDefault();
         handleToggleCamera();
@@ -383,6 +433,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     editingCounter,
     current,
     showKeyboardMap,
+    mobileSheetOpen,
     activePanel,
     latchedPanel,
     camStream,
@@ -390,7 +441,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     camError,
     hasJumpBuffer,
     toggleFullscreen,
-    openCounterJumper,
+    onToggleTopJumper,
     handleToggleCamera,
     startCamera,
     exitCameraExpandedMode,
@@ -437,14 +488,25 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     }
   };
 
-  const handleCopy = (mode: 'slide' | 'deck') => {
-    const url =
-      mode === 'slide'
-        ? window.location.href
-        : `${window.location.origin}${window.location.pathname}`;
-    navigator.clipboard?.writeText(url).catch(() => {});
-    setCopiedMode(mode);
-    setTimeout(() => setCopiedMode(null), 1500);
+  // Spec §07 Share Rules: canonical /{N} link, deck /1 link, explicit failure toast, close panel after attempt
+  const handleCopy = async (mode: 'slide' | 'deck') => {
+    const origin = window.location.origin;
+    const url = mode === 'slide' ? `${origin}/${current + 1}` : `${origin}/1`;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(url);
+      setCopiedMode(mode);
+      showToast(
+        mode === 'slide' ? 'Canonical slide link copied' : 'Presentation link copied',
+        url
+      );
+      window.setTimeout(() => setCopiedMode(null), 1500);
+    } catch {
+      showToast('Failed to copy link');
+    } finally {
+      setActivePanel(null);
+      setLatchedPanel(null);
+    }
   };
 
   const handleDownloadLlmGuide = () => {
@@ -483,6 +545,24 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     showToast('Theme JSON exported');
   };
 
+  const handleImportThemeFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text) as { manifestVersion?: number; theme?: ThemePreset };
+      if (parsed.manifestVersion !== 1 || !parsed.theme?.id || !parsed.theme?.vars) {
+        showToast('Invalid theme manifest JSON');
+        return;
+      }
+      onImportTheme?.(parsed.theme);
+      showToast(`Imported theme: ${parsed.theme.label}`);
+    } catch {
+      showToast('Invalid theme manifest JSON');
+    }
+  };
+
   const handleCounterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = parseInt(counterInput, 10);
@@ -493,6 +573,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
     setEditingCounter(false);
   };
 
+  const handleContrastDebug = () => {
+    showToast(
+      `Contrast Check (${activeTheme.label})`,
+      `BG ${activeTheme.vars['--pres-bg']} · Accent ${activeTheme.vars['--pres-accent']}`
+    );
+  };
+
   return (
     <>
       {/* Top-Left RiseupAsia Brand Header */}
@@ -500,7 +587,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         <button
           type="button"
           onClick={() => onGoTo(0)}
-          className="cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none"
+          className="cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 rounded-lg"
           aria-label="Return to Home Cover"
         >
           <img
@@ -511,27 +598,34 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         </button>
       </div>
 
-      {/* Spec §6: Persistent Top-Left Corner Tree View */}
-      <CornerTreeMap current={current} visited={visited} onGoTo={onGoTo} />
+      {/* Spec §03 Persistent Top-Left Corner Tree Outline */}
+      <CornerTreeMap
+        current={current}
+        visited={visited}
+        onGoTo={onGoTo}
+        open={outlineOpen}
+        onOpenChange={onOutlineOpenChange}
+      />
 
-      {/* Top-Right Controller Pill + Anchored Panels */}
+      {/* Top-Right Controller Pill + Anchored Panels (Desktop & Tablet) */}
       <div
         ref={pillContainerRef}
         onMouseEnter={handlePillEnter}
         onMouseLeave={handlePillLeave}
         data-tour-id="controller-pill"
-        className="fixed top-4 right-3 md:top-5 md:right-6 z-50 flex flex-col items-end max-w-[calc(100vw-24px)]"
+        className="hidden md:flex fixed top-5 right-6 z-50 flex-col items-end max-w-[calc(100vw-24px)]"
       >
-        <div className="flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-1.5 md:py-2 rounded-full border border-white/15 bg-[#141721]/92 backdrop-blur-md shadow-2xl max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/15 bg-[#141721]/92 backdrop-blur-md shadow-2xl max-w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
           <button
             type="button"
+            disabled={current <= 0}
             onClick={() => {
               setActivePanel(null);
               setLatchedPanel(null);
               onPrev();
             }}
             aria-label="Previous"
-            className="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer shrink-0"
+            className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-30 transition cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-4 h-4 text-white/85" />
           </button>
@@ -575,21 +669,21 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
             }}
             disabled={current >= total - 1}
             aria-label="Next"
-            className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-30 transition cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-30 transition cursor-pointer shrink-0"
           >
             <ChevronRight className="w-4 h-4 text-white/85" />
           </button>
 
           {isExpanded && (
             <>
-              <div className="w-px h-4 bg-white/15 mx-1" />
+              <div className="w-px h-4 bg-white/15 mx-1 shrink-0" />
 
               <button
                 type="button"
                 onMouseEnter={() => openPanelOnHover('share')}
                 onClick={() => toggleLatchPanel('share')}
                 aria-label="Share"
-                className={`p-1.5 rounded-full transition cursor-pointer ${
+                className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                   latchedPanel === 'share' ? 'bg-[var(--pres-accent)] text-black' : 'hover:bg-white/10 text-white/80'
                 }`}
               >
@@ -601,7 +695,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 onMouseEnter={() => openPanelOnHover('theme')}
                 onClick={() => toggleLatchPanel('theme')}
                 aria-label="Theme palette"
-                className={`p-1.5 rounded-full transition cursor-pointer ${
+                className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                   latchedPanel === 'theme' ? 'bg-[var(--pres-accent)] text-black' : 'hover:bg-white/10 text-white/80'
                 }`}
               >
@@ -633,7 +727,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                         ? 'Stop camera (I)'
                         : 'Start camera (I)'
                 }
-                className={`p-1.5 rounded-full transition cursor-pointer ${
+                className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                   camError
                     ? 'bg-red-500/20 text-red-400'
                     : camRequesting
@@ -659,7 +753,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   onMouseEnter={() => openPanelOnHover('sound')}
                   onClick={() => toggleLatchPanel('sound')}
                   aria-label="Sound settings"
-                  className={`p-1.5 rounded-full transition cursor-pointer ${
+                  className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                     latchedPanel === 'sound'
                       ? 'bg-[var(--pres-accent)] text-black'
                       : soundMuted || !soundEnabled
@@ -677,14 +771,14 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 </button>
               )}
 
-              <div className="w-px h-4 bg-white/15 mx-1" />
+              <div className="w-px h-4 bg-white/15 mx-1 shrink-0" />
 
               <button
                 type="button"
                 onMouseEnter={() => openPanelOnHover('presenter')}
                 onClick={() => toggleLatchPanel('presenter')}
                 aria-label="Presenter menu"
-                className={`p-1.5 rounded-full transition cursor-pointer ${
+                className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                   latchedPanel === 'presenter' ? 'bg-[var(--pres-accent)] text-black' : 'hover:bg-white/10 text-white/80'
                 }`}
               >
@@ -694,8 +788,8 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               <button
                 type="button"
                 onClick={() => setPinned((p) => !p)}
-                aria-label={pinned ? 'Unpin controller (stays expanded)' : 'Pin controller'}
-                className={`p-1.5 rounded-full transition cursor-pointer ${
+                aria-label={pinned ? 'Unpin controller (stays expanded)' : 'Pin controller open'}
+                className={`p-1.5 rounded-full transition cursor-pointer shrink-0 ${
                   pinned ? 'bg-white/15 text-[var(--pres-accent)]' : 'hover:bg-white/10 text-white/80'
                 }`}
               >
@@ -709,44 +803,69 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
             data-tour-id="controller-fullscreen"
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            className="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer text-white/80"
+            className="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer text-white/80 shrink-0"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
         </div>
 
-        {/* Share Panel */}
+        {/* Share Panel (Spec §07) */}
         {activePanel === 'share' && (
-          <div className="mt-2.5 min-w-[260px] p-4 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-2.5 text-sm">
-            <div className="text-xs font-semibold uppercase tracking-wider text-white/50">Share Deck</div>
+          <div
+            role="menu"
+            aria-label="Share menu"
+            className="mt-2.5 min-w-[270px] p-3 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-1.5 text-sm"
+          >
+            <div className="px-2 py-1 text-xs font-semibold uppercase tracking-wider text-white/50">
+              Share Deck
+            </div>
             <button
+              type="button"
               onClick={() => handleCopy('slide')}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+              className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer text-left"
             >
-              <span>Copy link to Slide {current + 1}</span>
-              {copiedMode === 'slide' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-white/60" />}
+              <div>
+                <div className="text-xs font-semibold">Copy canonical link</div>
+                <div className="text-[11px] font-mono text-white/50">
+                  /{current + 1} · stable, won&apos;t shift
+                </div>
+              </div>
+              {copiedMode === 'slide' ? (
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              ) : (
+                <Copy className="w-4 h-4 text-white/60 shrink-0" />
+              )}
             </button>
             <button
+              type="button"
               onClick={() => handleCopy('deck')}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+              className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer text-left"
             >
-              <span>Copy deck start URL</span>
-              {copiedMode === 'deck' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-white/60" />}
+              <div>
+                <div className="text-xs font-semibold">Share entire deck</div>
+                <div className="text-[11px] font-mono text-white/50">/1 · From slide 1</div>
+              </div>
+              {copiedMode === 'deck' ? (
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              ) : (
+                <Copy className="w-4 h-4 text-white/60 shrink-0" />
+              )}
             </button>
           </div>
         )}
 
-        {/* Theme Panel (Spec 06: 10 palettes, stays open on selection) */}
+        {/* Theme Panel (Spec §06: 10 palettes + Export/Import JSON) */}
         {activePanel === 'theme' && (
           <div className="mt-2.5 w-[290px] p-4 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-2 text-sm">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-white/60">Themes</span>
               <span className="text-[11px] text-white/40">{themes.length} palettes</span>
             </div>
-            <div className="max-h-[300px] overflow-y-auto space-y-1 pr-1">
+            <div className="max-h-[280px] overflow-y-auto space-y-1 pr-1">
               {themes.map((t) => (
                 <button
                   key={t.id}
+                  type="button"
                   onClick={() => {
                     onSelectTheme(t.id);
                     showToast(`Theme set to ${t.label}`);
@@ -760,7 +879,11 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   <div className="flex items-center gap-2.5">
                     <div className="flex -space-x-1">
                       {t.swatch.slice(0, 3).map((hex, i) => (
-                        <span key={i} className="w-3 h-3 rounded-full border border-black/40" style={{ backgroundColor: hex }} />
+                        <span
+                          key={i}
+                          className="w-3 h-3 rounded-full border border-black/40"
+                          style={{ backgroundColor: hex }}
+                        />
                       ))}
                     </div>
                     <span className="text-xs font-medium">{t.label}</span>
@@ -769,18 +892,33 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 </button>
               ))}
             </div>
-            <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+            <div className="pt-2 border-t border-white/10 flex items-center gap-2">
               <button
+                type="button"
                 onClick={handleExportThemeJson}
-                className="flex-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white/80 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white/80 cursor-pointer"
               >
-                Export JSON
+                <Download className="w-3.5 h-3.5" /> Export
               </button>
+              <button
+                type="button"
+                onClick={() => themeFileRef.current?.click()}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white/80 cursor-pointer"
+              >
+                <Upload className="w-3.5 h-3.5" /> Import
+              </button>
+              <input
+                ref={themeFileRef}
+                type="file"
+                accept="application/json"
+                onChange={handleImportThemeFile}
+                className="hidden"
+              />
             </div>
           </div>
         )}
 
-        {/* Sound Panel (Spec §08: unified volume + 5 presets + preview bypass) */}
+        {/* Sound Panel (Spec §08) */}
         {activePanel === 'sound' && (
           <div className="mt-2.5 w-[250px] p-4 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-3 text-sm">
             <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -851,10 +989,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
           </div>
         )}
 
-        {/* Presenter Menu (Spec 11 + Spec 13 Builder Gate) */}
+        {/* Presenter Menu (Spec §11 full controls) */}
         {activePanel === 'presenter' && (
-          <div className="mt-2.5 w-[270px] p-4 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-2 text-sm">
-            <div className="text-xs font-semibold uppercase tracking-wider text-white/50 mb-1">Presenter Menu</div>
+          <div className="mt-2.5 w-[290px] max-h-[78vh] overflow-y-auto [&::-webkit-scrollbar]:hidden p-3.5 rounded-2xl border border-white/15 bg-[#141721]/95 backdrop-blur-xl shadow-2xl space-y-1.5 text-xs">
+            <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/50">
+              Presenter Menu
+            </div>
+
             <button
               type="button"
               onClick={() => {
@@ -864,8 +1005,8 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               }}
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
-              <span className="flex items-center gap-2"><Grid className="w-4 h-4 text-[var(--pres-accent)]" /> Overview</span>
-              <span className="text-xs font-mono text-white/40">G</span>
+              <span className="flex items-center gap-2"><Grid className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Overview</span>
+              <span className="font-mono text-white/40">G</span>
             </button>
 
             <button
@@ -873,12 +1014,25 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               onClick={() => {
                 setActivePanel(null);
                 setLatchedPanel(null);
-                window.dispatchEvent(new CustomEvent('riseup:toggle-outline'));
+                window.open('/presenter', '_blank', 'noopener');
               }}
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
-              <span className="flex items-center gap-2"><ListOrdered className="w-4 h-4 text-[var(--pres-accent)]" /> Tree outline</span>
-              <span className="text-xs font-mono text-white/40">Ctrl+1</span>
+              <span className="flex items-center gap-2"><ExternalLink className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Presenter view</span>
+              <span className="font-mono text-white/40">New tab</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActivePanel(null);
+                setLatchedPanel(null);
+                onOutlineOpenChange(!outlineOpen);
+              }}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+            >
+              <span className="flex items-center gap-2"><ListOrdered className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Tree outline</span>
+              <span className="font-mono text-white/40">Ctrl+1</span>
             </button>
 
             <button
@@ -887,20 +1041,159 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
               <span className="flex items-center gap-2">
-                <Video className={`w-4 h-4 ${camStream ? 'text-emerald-400' : 'text-[var(--pres-accent)]'}`} />
+                <Video className={`w-3.5 h-3.5 ${camStream ? 'text-emerald-400' : 'text-[var(--pres-accent)]'}`} />
                 {camStream ? 'Stop camera' : 'Start camera'}
               </span>
-              <span className="text-xs font-mono text-white/40">I</span>
+              <span className="font-mono text-white/40">I</span>
             </button>
 
+            {/* Submenu 1: Display */}
             <button
               type="button"
-              onClick={() => setShowSoundChip((v) => !v)}
+              onClick={() => setOpenSubmenu((s) => (s === 'display' ? null : 'display'))}
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
-              <span>Show sound</span>
-              <span className="text-xs text-white/60">{showSoundChip ? 'ON' : 'OFF'}</span>
+              <span className="flex items-center gap-2"><SlidersHorizontal className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Display</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-white/50 transition-transform ${openSubmenu === 'display' ? 'rotate-180' : ''}`} />
             </button>
+            {openSubmenu === 'display' && (
+              <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                <button
+                  type="button"
+                  onClick={() => setPinned((p) => !p)}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Pin controller</span>
+                  <span className="text-[11px] font-mono text-[var(--pres-accent)]">{pinned ? 'ON' : 'OFF'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleTopJumper}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>{topJumperOpen ? 'Hide top jumper' : 'Show top jumper'}</span>
+                  <span className="text-[11px] font-mono text-white/45">J</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOutlineOpenChange(!outlineOpen)}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Show slide outline</span>
+                  <span className="text-[11px] font-mono text-[var(--pres-accent)]">{outlineOpen ? 'ON' : 'OFF'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSoundChip((v) => !v)}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Show sound</span>
+                  <span className="text-[11px] font-mono text-[var(--pres-accent)]">{showSoundChip ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Submenu 2: Transition style (Spec §09) */}
+            <button
+              type="button"
+              onClick={() => setOpenSubmenu((s) => (s === 'transition' ? null : 'transition'))}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+            >
+              <span className="flex items-center gap-2"><Sparkles className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Transition style</span>
+              <span className="text-[11px] font-mono text-[var(--pres-accent)] capitalize">{transitionStyle}</span>
+            </button>
+            {openSubmenu === 'transition' && (
+              <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                {(['authored', 'slide', 'fade', 'zoom', 'flip', 'rise'] as TransitionStyle[]).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => {
+                      onChangeTransitionStyle(st);
+                      showToast(`Transition: ${st}`);
+                    }}
+                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer capitalize ${
+                      transitionStyle === st ? 'bg-[var(--pres-accent)]/20 text-[var(--pres-accent)]' : 'bg-white/[0.03] hover:bg-white/10'
+                    }`}
+                  >
+                    <span>{st === 'authored' ? 'Authored (default)' : st}</span>
+                    {transitionStyle === st && <Check className="w-3.5 h-3.5" />}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={onToggleApplyTransitionToAll}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Apply to whole deck</span>
+                  <span className="font-mono text-[var(--pres-accent)]">{applyTransitionToAll ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Submenu 3: Step motion (Spec §09 & §11) */}
+            <button
+              type="button"
+              onClick={() => setOpenSubmenu((s) => (s === 'stepMotion' ? null : 'stepMotion'))}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+            >
+              <span className="flex items-center gap-2"><ChevronsRight className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Step motion</span>
+              <span className="text-[11px] font-mono text-[var(--pres-accent)] capitalize">{stepMotion}</span>
+            </button>
+            {openSubmenu === 'stepMotion' && (
+              <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                {([
+                  { id: 'default', label: 'Default rotation' },
+                  { id: 'lift', label: 'Lift (calm rise)' },
+                  { id: 'slide', label: 'Slide in' },
+                  { id: 'parallax', label: 'Parallax (3D depth)' },
+                ] as const).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onChangeStepMotion(item.id);
+                      showToast(`Step motion: ${item.label}`);
+                    }}
+                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer ${
+                      stepMotion === item.id ? 'bg-[var(--pres-accent)]/20 text-[var(--pres-accent)]' : 'bg-white/[0.03] hover:bg-white/10'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {stepMotion === item.id && <Check className="w-3.5 h-3.5" />}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Submenu 4: Debug */}
+            <button
+              type="button"
+              onClick={() => setOpenSubmenu((s) => (s === 'debug' ? null : 'debug'))}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+            >
+              <span className="flex items-center gap-2"><Bug className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Debug</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-white/50 transition-transform ${openSubmenu === 'debug' ? 'rotate-180' : ''}`} />
+            </button>
+            {openSubmenu === 'debug' && (
+              <div className="pl-3 space-y-1 border-l border-white/10 ml-3">
+                <button
+                  type="button"
+                  onClick={handleContrastDebug}
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  Contrast debug (WCAG)
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleReduceMotion}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/10 cursor-pointer"
+                >
+                  <span>Reduce motion</span>
+                  <span className="font-mono text-[var(--pres-accent)]">{reduceMotion ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            )}
 
             <button
               type="button"
@@ -911,8 +1204,21 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               }}
               className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 text-[var(--pres-accent)]" />
+              <RotateCcw className="w-3.5 h-3.5 text-[var(--pres-accent)]" />
               <span>Replay 3D Ball Intro</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActivePanel(null);
+                setLatchedPanel(null);
+                window.dispatchEvent(new CustomEvent('riseup:tour-start'));
+              }}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+            >
+              <Compass className="w-3.5 h-3.5 text-[var(--pres-accent)]" />
+              <span>Take the tour</span>
             </button>
 
             <button
@@ -924,38 +1230,174 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               }}
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
             >
-              <span className="flex items-center gap-2"><Keyboard className="w-4 h-4 text-[var(--pres-accent)]" /> Keyboard map</span>
-              <span className="text-xs font-mono text-white/40">/</span>
+              <span className="flex items-center gap-2"><Keyboard className="w-3.5 h-3.5 text-[var(--pres-accent)]" /> Keyboard map</span>
+              <span className="font-mono text-white/40">/</span>
             </button>
 
-            {builderEnabled && (
+            {(exportEnabled || builderEnabled) && (
               <div className="pt-2 border-t border-white/10 space-y-1.5">
                 <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--pres-accent)]">
-                  IMPORT / EXPORT (Builder)
+                  IMPORT / EXPORT
                 </div>
-                <button
-                  type="button"
-                  onClick={handleDownloadLlmGuide}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
-                >
-                  <Download className="w-4 h-4 text-[var(--pres-accent)]" />
-                  <span>Download LLM guide (.md)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyLlmGuide}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
-                >
-                  <span>Copy LLM guide</span>
-                  {copiedMode === 'guide' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-white/60" />}
-                </button>
+                {exportEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[var(--pres-accent)]" />
+                    <span>Export PDF / Print</span>
+                  </button>
+                )}
+                {builderEnabled && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleDownloadLlmGuide}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[var(--pres-accent)]" />
+                      <span>Download LLM guide (.md)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyLlmGuide}
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white cursor-pointer"
+                    >
+                      <span>Copy LLM guide</span>
+                      {copiedMode === 'guide' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-white/60" />}
+                    </button>
+                  </>
+                )}
               </div>
             )}
           </div>
         )}
       </div>
 
-      {/* Live Presenter Camera Overlay Module (Spec §12 & §15) */}
+      {/* Mobile Compact Top-Right Pill + Bottom Sheet Trigger (< 768px, Spec §15 §6) */}
+      <div className="flex md:hidden fixed top-4 right-3 z-50 items-center gap-1 px-2.5 py-1.5 rounded-full border border-white/15 bg-[#141721]/92 backdrop-blur-md shadow-2xl">
+        <button
+          type="button"
+          disabled={current <= 0}
+          onClick={onPrev}
+          aria-label="Previous"
+          className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <span className="text-xs font-mono font-semibold px-1 tabular-nums">
+          {current + 1}/{total}
+        </span>
+        <button
+          type="button"
+          disabled={current >= total - 1}
+          onClick={onNext}
+          aria-label="Next"
+          className="p-1.5 rounded-full hover:bg-white/10 disabled:opacity-30 cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileSheetOpen(true)}
+          aria-label="Open deck controls"
+          className="p-1.5 rounded-full hover:bg-white/10 cursor-pointer text-[var(--pres-accent)]"
+        >
+          <Menu className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Mobile Bottom Sheet */}
+      {mobileSheetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Presentation controls"
+          onClick={() => setMobileSheetOpen(false)}
+          className="md:hidden fixed inset-0 z-[130] bg-black/75 backdrop-blur-sm flex items-end"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-h-[72dvh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#141721] p-5 space-y-3 text-sm"
+          >
+            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <span className="font-heading font-bold text-base">Deck Controls</span>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                aria-label="Close controls"
+                className="p-1.5 rounded-full bg-white/10 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSheetOpen(false);
+                  onToggleOverview();
+                }}
+                className="p-3 rounded-xl bg-white/5 border border-white/10 font-semibold text-left"
+              >
+                Overview Grid
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSheetOpen(false);
+                  onToggleTopJumper();
+                }}
+                className="p-3 rounded-xl bg-white/5 border border-white/10 font-semibold text-left"
+              >
+                Quick Jumper
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSheetOpen(false);
+                  handleCopy('slide');
+                }}
+                className="p-3 rounded-xl bg-white/5 border border-white/10 font-semibold text-left"
+              >
+                Copy Slide /{current + 1}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSheetOpen(false);
+                  toggleFullscreen();
+                }}
+                className="p-3 rounded-xl bg-white/5 border border-white/10 font-semibold text-left"
+              >
+                Fullscreen
+              </button>
+            </div>
+            <div className="pt-2">
+              <div className="text-[11px] font-mono uppercase text-white/50 mb-2">Quick Theme</div>
+              <div className="flex flex-wrap gap-1.5">
+                {themes.slice(0, 4).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => onSelectTheme(t.id)}
+                    className={`px-2.5 py-1 rounded-lg text-xs border ${
+                      activeTheme.id === t.id
+                        ? 'border-[var(--pres-accent)] bg-[var(--pres-accent)]/20 text-[var(--pres-accent)]'
+                        : 'border-white/10 bg-white/5'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Live Presenter Camera Overlay Module */}
       {camStream && (
         <CameraBubble
           stream={camStream}
@@ -984,7 +1426,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
         />
       )}
 
-      {/* Presenter Webcam Status / Failure Banner (Spec §12 §3: requesting or denied/notfound/other) */}
+      {/* Presenter Webcam Status / Failure Banner */}
       {(camRequesting || camError !== null) && (
         <div
           role="status"
@@ -1043,12 +1485,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full bg-[#141721] border border-white/15 text-xs font-medium text-white shadow-xl">
-          {toast}
+        <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-[140] px-4 py-2 rounded-2xl bg-[#141721] border border-white/15 text-xs text-white shadow-xl max-w-[90vw] text-center">
+          <div className="font-semibold">{toast.title}</div>
+          {toast.desc && <div className="text-[11px] font-mono text-white/60 truncate">{toast.desc}</div>}
         </div>
       )}
 
-      {/* Keyboard Shortcuts Modal (Spec §15 full map) */}
+      {/* Keyboard Shortcuts Dialog (Spec §15) */}
       {showKeyboardMap && (
         <div
           role="dialog"
@@ -1087,8 +1530,8 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 </div>
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Next Slide</span><span className="font-mono text-[var(--pres-accent)]">→ / Space / Enter / PgDn</span></div>
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Previous Slide</span><span className="font-mono text-[var(--pres-accent)]">← / Backspace / PgUp</span></div>
-                <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">First / Last Slide</span><span className="font-mono text-[var(--pres-accent)]">Home / End</span></div>
-                <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Quick Slide Jump</span><span className="font-mono text-[var(--pres-accent)]">2–9 + Enter / J</span></div>
+                <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Top Slide Jumper</span><span className="font-mono text-[var(--pres-accent)]">J</span></div>
+                <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Quick Slide Jump</span><span className="font-mono text-[var(--pres-accent)]">2–9 + Enter</span></div>
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Slide Overview Grid</span><span className="font-mono text-[var(--pres-accent)]">G</span></div>
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Corner Tree Outline</span><span className="font-mono text-[var(--pres-accent)]">Ctrl+1</span></div>
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Theme Palette</span><span className="font-mono text-[var(--pres-accent)]">T</span></div>
@@ -1112,13 +1555,30 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 <div className="flex justify-between py-1 px-2 rounded bg-white/[0.03]"><span className="text-white/80">Auto-Frame Face Zoom</span><span className="font-mono text-[var(--pres-accent)]">Shift+F / F</span></div>
               </div>
             </div>
+
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+              <span className="text-white/55">New here? Take the guided tour.</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowKeyboardMap(false);
+                  window.dispatchEvent(new CustomEvent('riseup:tour-start'));
+                }}
+                className="text-[var(--pres-accent)] font-semibold hover:underline cursor-pointer"
+              >
+                Replay onboarding tour →
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Dual Frontend & Backend Progress Sliders + Hover Tooltips */}
-      <div className="fixed bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-16px)] overflow-x-auto [&::-webkit-scrollbar]:hidden flex items-center gap-1.5 md:gap-4 px-2.5 md:px-5 py-1.5 md:py-2.5 rounded-2xl border border-white/10 bg-[#141721]/92 backdrop-blur-md shadow-2xl">
-        {/* Intro / Mind Map Quick Dots */}
+      {/* Dual Frontend & Backend Progress Sliders + Hover Tooltips (Spec §03) */}
+      <nav
+        aria-label="Slide pagination"
+        data-tour-id="bottom-dots"
+        className="fixed bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-16px)] overflow-x-auto [&::-webkit-scrollbar]:hidden flex items-center gap-1.5 md:gap-4 px-2.5 md:px-5 py-1.5 md:py-2.5 rounded-2xl border border-white/10 bg-[#141721]/92 backdrop-blur-md shadow-2xl"
+      >
         <div className="flex items-center gap-1 md:gap-1.5 pr-1.5 md:pr-3 border-r border-white/10 shrink-0">
           {FLOW_SLIDES.filter((s) => s.track === 'intro').map((node: FlowSlideNode) => {
             const isActive = node.index === current;
@@ -1127,8 +1587,9 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               <button
                 key={node.index}
                 type="button"
+                aria-label={`Go to slide ${node.index + 1} — ${node.title}`}
                 onClick={() => onGoTo(node.index)}
-                className="group/dot relative flex items-center justify-center p-1 cursor-pointer"
+                className="group/dot relative flex items-center justify-center p-1 cursor-pointer rounded-full"
               >
                 <span
                   className={`h-2.5 rounded-full transition-all ${
@@ -1140,14 +1601,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                   }`}
                 />
                 <span className="pointer-events-none opacity-0 group-hover/dot:opacity-100 transition-opacity absolute bottom-full mb-2.5 px-2.5 py-1 rounded-lg bg-[#0d0e12] border border-white/15 text-[11px] font-medium text-white whitespace-nowrap shadow-xl">
-                  {node.code} · {node.shortLabel}
+                  {node.index + 1}. {node.shortLabel}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Track 1: Frontend (FE) Slider Line */}
         <div className="flex items-center gap-1.5 md:gap-2.5 shrink-0">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400">
             FE
@@ -1161,8 +1621,9 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 <button
                   key={node.index}
                   type="button"
+                  aria-label={`Go to slide ${node.index + 1} — ${node.title}`}
                   onClick={() => onGoTo(node.index)}
-                  className="group/dot relative z-10 flex items-center justify-center p-0.5 cursor-pointer"
+                  className="group/dot relative z-10 flex items-center justify-center p-0.5 cursor-pointer rounded-full"
                 >
                   <span
                     className={`h-2.5 rounded-full transition-all ${
@@ -1174,7 +1635,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                     }`}
                   />
                   <span className="pointer-events-none opacity-0 group-hover/dot:opacity-100 transition-opacity absolute bottom-full mb-2.5 px-2.5 py-1 rounded-lg bg-[#0d0e12] border border-sky-400/40 text-[11px] font-medium text-white whitespace-nowrap shadow-xl">
-                    {node.code} · {node.title}
+                    {node.index + 1}. {node.title}
                   </span>
                 </button>
               );
@@ -1184,7 +1645,6 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
         <div className="w-px h-4 bg-white/10" />
 
-        {/* Track 2: Backend (BE) Slider Line */}
         <div className="flex items-center gap-1.5 md:gap-2.5 shrink-0">
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--pres-accent)]">
             BE
@@ -1198,8 +1658,9 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                 <button
                   key={node.index}
                   type="button"
+                  aria-label={`Go to slide ${node.index + 1} — ${node.title}`}
                   onClick={() => onGoTo(node.index)}
-                  className="group/dot relative z-10 flex items-center justify-center p-0.5 cursor-pointer"
+                  className="group/dot relative z-10 flex items-center justify-center p-0.5 cursor-pointer rounded-full"
                 >
                   <span
                     className={`h-2.5 rounded-full transition-all ${
@@ -1211,7 +1672,7 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
                     }`}
                   />
                   <span className="pointer-events-none opacity-0 group-hover/dot:opacity-100 transition-opacity absolute bottom-full mb-2.5 px-2.5 py-1 rounded-lg bg-[#0d0e12] border border-[var(--pres-accent)]/40 text-[11px] font-medium text-white whitespace-nowrap shadow-xl">
-                    {node.code} · {node.title}
+                    {node.index + 1}. {node.title}
                   </span>
                 </button>
               );
@@ -1219,12 +1680,12 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
           </div>
         </div>
 
-        {/* Contact Dot */}
         <div className="pl-1.5 md:pl-3 border-l border-white/10 flex items-center shrink-0">
           <button
             type="button"
+            aria-label={`Go to slide ${FLOW_SLIDES.length} — Contact`}
             onClick={() => onGoTo(FLOW_SLIDES.length - 1)}
-            className="group/dot relative flex items-center justify-center p-1 cursor-pointer"
+            className="group/dot relative flex items-center justify-center p-1 cursor-pointer rounded-full"
           >
             <span
               className={`h-2.5 rounded-full transition-all ${
@@ -1236,13 +1697,13 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
               }`}
             />
             <span className="pointer-events-none opacity-0 group-hover/dot:opacity-100 transition-opacity absolute bottom-full mb-2.5 px-2.5 py-1 rounded-lg bg-[#0d0e12] border border-white/15 text-[11px] font-medium text-white whitespace-nowrap shadow-xl">
-              END · Contact
+              {FLOW_SLIDES.length}. Contact
             </span>
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Dual Thin Progress Bars along bottom viewport edge (FE top-half, BE bottom-half) */}
+      {/* Dual Thin Progress Bars along bottom viewport edge */}
       <div className="fixed bottom-0 left-0 right-0 h-[4px] bg-white/10 z-50 flex flex-col">
         <div
           className="h-[2px] bg-sky-400 transition-all duration-300"

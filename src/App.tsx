@@ -1,60 +1,157 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { ScaledSlide } from './components/presentation/ScaledSlide';
 import { SlideNavigation } from './components/presentation/SlideNavigation';
-import { OverviewGrid } from './components/presentation/OverviewGrid';
+import { TopSlideJumper } from './components/presentation/TopSlideJumper';
+import { OnboardingTour } from './components/presentation/OnboardingTour';
+import { PresenterView } from './components/presentation/PresenterView';
 import { SmashIntroOverlay } from './components/presentation/SmashIntroOverlay';
 import { MobileRotatePrompt } from './components/presentation/MobileRotatePrompt';
-import { slideTransitionVariants } from './lib/presentationMotion';
-import { isSoundEnabled, toggleSound, subscribeSound, playSlideTransitionSound } from './lib/presentationSound';
-import { THEME_PRESETS, isBuilderEnabled, isPreviewMode } from './themes/presets';
 import {
-  Slide01Cover,
-  Slide02ProblemVision,
-  Slide03EntryGate,
-  Slide04MemberFlow,
-  Slide05RegisterFlow,
-} from './slides/SlidesPart1';
+  getSlideTransitionVariants,
+  resolveSlideTransitionStyle,
+  TRANSITION_PERSPECTIVE_PX,
+  type TransitionStyle,
+  type StepMotionStyle,
+} from './lib/presentationMotion';
 import {
-  Slide06WalkInFlow,
-  Slide08PlayArena,
-  Slide10ShowcaseClose,
-} from './slides/SlidesPart2';
-import { MindMapSlide } from './slides/MindMapSlide';
+  isSoundEnabled,
+  toggleSound,
+  subscribeSound,
+  playSlideTransitionSound,
+  playPrevSlideSound,
+  setGlobalReducedMotion,
+  isMotionReduced,
+} from './lib/presentationSound';
+import { startBackgroundPreload, preloadSlideWindow } from './lib/assetPreloader';
 import {
-  SlideFE06TV,
-  SlideBE01Guardrails,
-  SlideBE02IoTGate,
-  SlideBE03XPEngine,
-  SlideBE04Admin,
-} from './slides/BackendSlides';
+  DECK_SYNC_CHANNEL,
+  SYNC_PROTOCOL_VERSION,
+  createSyncClientId,
+  parseDeckSyncMessage,
+} from './lib/syncProtocol';
+import {
+  THEME_PRESETS,
+  isBuilderEnabled,
+  isPreviewMode,
+  type ThemePreset,
+} from './themes/presets';
 import { SLIDE_TITLES } from './data/flowTree';
 
+const OverviewGrid = lazy(() =>
+  import('./components/presentation/OverviewGrid').then((m) => ({ default: m.OverviewGrid }))
+);
+const MindMapSlide = lazy(() =>
+  import('./slides/MindMapSlide').then((m) => ({ default: m.MindMapSlide }))
+);
+const Slide01Cover = lazy(() =>
+  import('./slides/SlidesPart1').then((m) => ({ default: m.Slide01Cover }))
+);
+const Slide02ProblemVision = lazy(() =>
+  import('./slides/SlidesPart1').then((m) => ({ default: m.Slide02ProblemVision }))
+);
+const Slide03EntryGate = lazy(() =>
+  import('./slides/SlidesPart1').then((m) => ({ default: m.Slide03EntryGate }))
+);
+const Slide04MemberFlow = lazy(() =>
+  import('./slides/SlidesPart1').then((m) => ({ default: m.Slide04MemberFlow }))
+);
+const Slide05RegisterFlow = lazy(() =>
+  import('./slides/SlidesPart1').then((m) => ({ default: m.Slide05RegisterFlow }))
+);
+const Slide06WalkInFlow = lazy(() =>
+  import('./slides/SlidesPart2').then((m) => ({ default: m.Slide06WalkInFlow }))
+);
+const Slide08PlayArena = lazy(() =>
+  import('./slides/SlidesPart2').then((m) => ({ default: m.Slide08PlayArena }))
+);
+const Slide10ShowcaseClose = lazy(() =>
+  import('./slides/SlidesPart2').then((m) => ({ default: m.Slide10ShowcaseClose }))
+);
+const SlideFE06TV = lazy(() =>
+  import('./slides/BackendSlides').then((m) => ({ default: m.SlideFE06TV }))
+);
+const SlideBE01Guardrails = lazy(() =>
+  import('./slides/BackendSlides').then((m) => ({ default: m.SlideBE01Guardrails }))
+);
+const SlideBE02IoTGate = lazy(() =>
+  import('./slides/BackendSlides').then((m) => ({ default: m.SlideBE02IoTGate }))
+);
+const SlideBE03XPEngine = lazy(() =>
+  import('./slides/BackendSlides').then((m) => ({ default: m.SlideBE03XPEngine }))
+);
+const SlideBE04Admin = lazy(() =>
+  import('./slides/BackendSlides').then((m) => ({ default: m.SlideBE04Admin }))
+);
+
+function isExportEnabled(search: string): boolean {
+  const params = new URLSearchParams(search);
+  if (!params.has('export')) return false;
+  const val = (params.get('export') || '').trim().toLowerCase();
+  return !['0', 'false', 'no', 'off'].includes(val);
+}
+
+function readInitialSlideIndex(): number {
+  const pathMatch = window.location.pathname.match(/^\/(\d+)\/?$/);
+  if (pathMatch) {
+    const num = parseInt(pathMatch[1], 10);
+    if (!Number.isNaN(num) && num >= 1 && num <= SLIDE_TITLES.length) return num - 1;
+  }
+  const params = new URLSearchParams(window.location.search);
+  const s = Number(params.get('slide'));
+  return !Number.isNaN(s) && s >= 1 && s <= SLIDE_TITLES.length ? s - 1 : 0;
+}
+
+function loadCustomThemes(): ThemePreset[] {
+  try {
+    const raw = localStorage.getItem('riseup.themes.custom.v1');
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as ThemePreset[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export function App() {
+  if (typeof window !== 'undefined' && window.location.pathname === '/presenter') {
+    return <PresenterView />;
+  }
+  return <DeckApp />;
+}
+
+function DeckApp() {
   const builderEnabled = isBuilderEnabled(window.location.search);
   const previewMode = isPreviewMode(window.location.search);
+  const exportEnabled = isExportEnabled(window.location.search);
 
-  const [current, setCurrent] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    const s = Number(params.get('slide'));
-    return !Number.isNaN(s) && s >= 1 && s <= SLIDE_TITLES.length ? s - 1 : 0;
-  });
+  const [current, setCurrent] = useState<number>(() => readInitialSlideIndex());
   const [direction, setDirection] = useState(1);
   const [showOverview, setShowOverview] = useState(false);
+  const [topJumperOpen, setTopJumperOpen] = useState(false);
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [tourModalOpen, setTourModalOpen] = useState(false);
+  const [tourExpandedPill, setTourExpandedPill] = useState(false);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+
+  const [customThemes, setCustomThemes] = useState<ThemePreset[]>(() => loadCustomThemes());
+  const allThemes = [...THEME_PRESETS, ...customThemes];
+
   const [themeId, setThemeId] = useState(() => {
     const urlTheme = new URLSearchParams(window.location.search).get('theme');
-    if (urlTheme && THEME_PRESETS.some((t) => t.id === urlTheme)) return urlTheme;
+    if (urlTheme) return urlTheme;
     const saved = localStorage.getItem('riseup.theme.v1');
-    if (saved && THEME_PRESETS.some((t) => t.id === saved)) return saved;
-    return 'bright-gold';
+    return saved || 'bright-gold';
   });
+
+  const [transitionStyle, setTransitionStyle] = useState<TransitionStyle>('authored');
+  const [applyTransitionToAll, setApplyTransitionToAll] = useState(false);
+  const [stepMotion, setStepMotion] = useState<StepMotionStyle>('default');
+  const [reduceMotion, setReduceMotion] = useState<boolean>(() => isMotionReduced());
+
   const [showIntro, setShowIntro] = useState(() => {
     if (previewMode) return false;
-    const params = new URLSearchParams(window.location.search);
-    const s = Number(params.get('slide'));
-    // Skip intro when deep-linking directly to slide 2+
-    return Number.isNaN(s) || s <= 1;
+    return readInitialSlideIndex() === 0;
   });
   const [slide2Step, setSlide2Step] = useState(0);
   const [visited, setVisited] = useState<number[]>([current]);
@@ -64,6 +161,21 @@ export function App() {
   const [isMobilePortrait, setIsMobilePortrait] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 && window.innerHeight > window.innerWidth : false
   );
+
+  // Sync reduced motion flag into audio/motion runtime
+  useEffect(() => {
+    setGlobalReducedMotion(reduceMotion);
+  }, [reduceMotion]);
+
+  // Kick off background asset & slide chunk preloading immediately on app mount
+  useEffect(() => {
+    startBackgroundPreload();
+  }, []);
+
+  // Warm current + next 2 + previous slide assets whenever slide changes
+  useEffect(() => {
+    preloadSlideWindow(current, SLIDE_TITLES.length);
+  }, [current]);
 
   useEffect(() => {
     return subscribeSound(({ muted, volume }) => {
@@ -83,7 +195,7 @@ export function App() {
     };
   }, []);
 
-  const activeTheme = THEME_PRESETS.find((t) => t.id === themeId) || THEME_PRESETS[0];
+  const activeTheme = allThemes.find((t) => t.id === themeId) || THEME_PRESETS[0];
 
   useEffect(() => {
     const root = document.documentElement;
@@ -95,19 +207,35 @@ export function App() {
     localStorage.setItem('riseup.theme.v1', activeTheme.id);
   }, [activeTheme]);
 
+  // Canonical /{N} path sync preserving query flags (Spec §07 §3)
   useEffect(() => {
+    if (window.location.pathname === '/presenter') return;
     const url = new URL(window.location.href);
-    url.searchParams.set('slide', String(current + 1));
+    url.pathname = `/${current + 1}`;
+    url.searchParams.delete('slide');
     window.history.replaceState({}, '', url.toString());
   }, [current]);
+
+  const handleImportTheme = useCallback((imported: ThemePreset) => {
+    setCustomThemes((prev) => {
+      const next = [...prev.filter((t) => t.id !== imported.id), imported];
+      try {
+        localStorage.setItem('riseup.themes.custom.v1', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    setThemeId(imported.id);
+  }, []);
 
   const goTo = useCallback(
     (index: number) => {
       if (index < 0 || index >= SLIDE_TITLES.length || index === current) return;
-      setDirection(index > current ? 1 : -1);
+      const forward = index > current;
+      setDirection(forward ? 1 : -1);
       setCurrent(index);
       setVisited((v) => (v.includes(index) ? v : [...v, index]));
-      playSlideTransitionSound();
+      if (forward) playSlideTransitionSound();
+      else playPrevSlideSound();
     },
     [current]
   );
@@ -127,12 +255,80 @@ export function App() {
       setShowIntro(true);
     } else if (current === 1 && slide2Step > 0) {
       setSlide2Step((s) => s - 1);
-      playSlideTransitionSound();
+      playPrevSlideSound();
     } else {
       if (current === 2) setSlide2Step(3);
       goTo(current - 1);
     }
   }, [current, slide2Step, previewMode, goTo]);
+
+  // Audience BroadcastChannel Bridge (Spec §12 §2)
+  const syncChannelRef = useRef<BroadcastChannel | null>(null);
+  const clientIdRef = useRef(createSyncClientId('audience'));
+  const seqRef = useRef(0);
+  const stateRef = useRef({ current, themeId, next, prev, goTo });
+  stateRef.current = { current, themeId, next, prev, goTo };
+
+  const broadcastState = useCallback(() => {
+    const ch = syncChannelRef.current;
+    if (!ch) return;
+    seqRef.current += 1;
+    try {
+      ch.postMessage({
+        type: 'state',
+        v: SYNC_PROTOCOL_VERSION,
+        n: stateRef.current.current + 1,
+        theme: stateRef.current.themeId,
+        seq: seqRef.current,
+        from: clientIdRef.current,
+      });
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === 'undefined') return;
+    const ch = new BroadcastChannel(DECK_SYNC_CHANNEL);
+    syncChannelRef.current = ch;
+
+    ch.onmessage = (event: MessageEvent) => {
+      const msg = parseDeckSyncMessage(event.data);
+      if (!msg) return;
+      if ('from' in msg && msg.from === clientIdRef.current) return;
+
+      if (msg.type === 'request-state') {
+        broadcastState();
+      } else if (msg.type === 'nav') {
+        if (msg.dir === 'next') stateRef.current.next();
+        else if (msg.dir === 'prev') stateRef.current.prev();
+        else if (msg.dir === 'jump' && typeof msg.n === 'number') {
+          stateRef.current.goTo(Math.max(0, Math.min(SLIDE_TITLES.length - 1, msg.n - 1)));
+        }
+        window.setTimeout(broadcastState, 20);
+      } else if (msg.type === 'theme') {
+        setThemeId(msg.id);
+      }
+    };
+
+    broadcastState();
+    const hb = window.setInterval(broadcastState, 5000);
+    const onRestore = () => broadcastState();
+    window.addEventListener('pageshow', onRestore);
+    window.addEventListener('online', onRestore);
+    document.addEventListener('visibilitychange', onRestore);
+
+    return () => {
+      window.clearInterval(hb);
+      window.removeEventListener('pageshow', onRestore);
+      window.removeEventListener('online', onRestore);
+      document.removeEventListener('visibilitychange', onRestore);
+      ch.close();
+      syncChannelRef.current = null;
+    };
+  }, [broadcastState]);
+
+  useEffect(() => {
+    broadcastState();
+  }, [current, themeId, broadcastState]);
 
   useEffect(() => {
     if (!jumpBuffer) return;
@@ -142,7 +338,7 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (showIntro || shellModalOpen) return;
+      if (showIntro || shellModalOpen || tourModalOpen || topJumperOpen) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
@@ -205,7 +401,19 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [next, prev, goTo, previewMode, jumpBuffer, showIntro, showOverview, cameraActive, shellModalOpen]);
+  }, [
+    next,
+    prev,
+    goTo,
+    previewMode,
+    jumpBuffer,
+    showIntro,
+    showOverview,
+    cameraActive,
+    shellModalOpen,
+    tourModalOpen,
+    topJumperOpen,
+  ]);
 
   // 50px touch swipe navigation for mobile
   useEffect(() => {
@@ -214,6 +422,7 @@ export function App() {
       startX = e.touches[0].clientX;
     };
     const onTouchEnd = (e: TouchEvent) => {
+      if (showIntro || showOverview || shellModalOpen || tourModalOpen) return;
       const dx = e.changedTouches[0].clientX - startX;
       if (Math.abs(dx) >= 50) {
         if (dx < 0) next();
@@ -226,13 +435,13 @@ export function App() {
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);
     };
-  }, [next, prev]);
+  }, [next, prev, showIntro, showOverview, shellModalOpen, tourModalOpen]);
 
   // Debounced mouse wheel slide navigation (ignoring scrollable phone mockups & 3D canvas)
   useEffect(() => {
     let lastWheel = 0;
     const onWheel = (e: WheelEvent) => {
-      if (showIntro || showOverview || shellModalOpen) return;
+      if (showIntro || showOverview || shellModalOpen || tourModalOpen || topJumperOpen) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('[data-scrollable-frame="true"], canvas')) return;
       const now = Date.now();
@@ -245,7 +454,12 @@ export function App() {
     };
     window.addEventListener('wheel', onWheel, { passive: true });
     return () => window.removeEventListener('wheel', onWheel);
-  }, [next, prev, showIntro, showOverview, shellModalOpen]);
+  }, [next, prev, showIntro, showOverview, shellModalOpen, tourModalOpen, topJumperOpen]);
+
+  const activeVariants = getSlideTransitionVariants(
+    resolveSlideTransitionStyle(current, transitionStyle, applyTransitionToAll),
+    reduceMotion
+  );
 
   const renderSlide = () => {
     switch (current) {
@@ -283,49 +497,88 @@ export function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      {!previewMode && <MobileRotatePrompt isPortrait={isMobilePortrait} />}
+    <MotionConfig reducedMotion={reduceMotion ? 'always' : 'user'}>
+      {!previewMode && !shellModalOpen && !showOverview && (
+        <MobileRotatePrompt isPortrait={isMobilePortrait} />
+      )}
       {showIntro && !previewMode && <SmashIntroOverlay onComplete={() => setShowIntro(false)} />}
+
       <ScaledSlide>
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={current}
-            custom={direction}
-            variants={slideTransitionVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            className="w-full h-full"
-          >
-            {renderSlide()}
-          </motion.div>
-        </AnimatePresence>
+        <div
+          className="w-full h-full relative"
+          style={{ perspective: `${TRANSITION_PERSPECTIVE_PX}px` }}
+        >
+          <AnimatePresence mode="sync" custom={direction}>
+            <motion.div
+              key={current}
+              custom={direction}
+              variants={activeVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="absolute inset-0 w-full h-full"
+            >
+              <Suspense fallback={null}>{renderSlide()}</Suspense>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </ScaledSlide>
 
       {!previewMode && (
-        <SlideNavigation
-          current={current}
-          total={SLIDE_TITLES.length}
-          titles={SLIDE_TITLES}
-          visited={visited}
-          builderEnabled={builderEnabled}
-          onPrev={prev}
-          onNext={next}
-          onGoTo={goTo}
-          onToggleOverview={() => setShowOverview((v) => !v)}
-          onReplayIntro={() => {
-            goTo(0);
-            setShowIntro(true);
-          }}
-          soundEnabled={soundOn}
-          onToggleSound={() => setSoundOn(toggleSound())}
-          activeTheme={activeTheme}
-          themes={THEME_PRESETS}
-          onSelectTheme={(id) => setThemeId(id)}
-          onCameraActiveChange={setCameraActive}
-          onModalOpenChange={setShellModalOpen}
-          hasJumpBuffer={Boolean(jumpBuffer)}
-        />
+        <>
+          <TopSlideJumper
+            open={topJumperOpen}
+            current={current}
+            onSelect={goTo}
+            onClose={() => setTopJumperOpen(false)}
+          />
+
+          <SlideNavigation
+            current={current}
+            total={SLIDE_TITLES.length}
+            titles={SLIDE_TITLES}
+            visited={visited}
+            builderEnabled={builderEnabled}
+            exportEnabled={exportEnabled}
+            onPrev={prev}
+            onNext={next}
+            onGoTo={goTo}
+            onToggleOverview={() => setShowOverview((v) => !v)}
+            onReplayIntro={() => {
+              goTo(0);
+              setShowIntro(true);
+            }}
+            soundEnabled={soundOn}
+            onToggleSound={() => setSoundOn(toggleSound())}
+            activeTheme={activeTheme}
+            themes={allThemes}
+            onSelectTheme={(id) => setThemeId(id)}
+            onImportTheme={handleImportTheme}
+            transitionStyle={transitionStyle}
+            onChangeTransitionStyle={setTransitionStyle}
+            applyTransitionToAll={applyTransitionToAll}
+            onToggleApplyTransitionToAll={() => setApplyTransitionToAll((v) => !v)}
+            stepMotion={stepMotion}
+            onChangeStepMotion={setStepMotion}
+            reduceMotion={reduceMotion}
+            onToggleReduceMotion={() => setReduceMotion((v) => !v)}
+            topJumperOpen={topJumperOpen}
+            onToggleTopJumper={() => setTopJumperOpen((v) => !v)}
+            outlineOpen={outlineOpen}
+            onOutlineOpenChange={setOutlineOpen}
+            forceExpanded={tourExpandedPill}
+            onCameraActiveChange={setCameraActive}
+            onModalOpenChange={setShellModalOpen}
+            hasJumpBuffer={Boolean(jumpBuffer)}
+          />
+
+          <OnboardingTour
+            previewMode={previewMode}
+            introVisible={showIntro}
+            onExpandPill={setTourExpandedPill}
+            onModalChange={setTourModalOpen}
+          />
+        </>
       )}
 
       {jumpBuffer && !previewMode && (
@@ -335,12 +588,14 @@ export function App() {
       )}
 
       {showOverview && !previewMode && (
-        <OverviewGrid
-          titles={SLIDE_TITLES}
-          current={current}
-          onSelect={goTo}
-          onClose={() => setShowOverview(false)}
-        />
+        <Suspense fallback={null}>
+          <OverviewGrid
+            titles={SLIDE_TITLES}
+            current={current}
+            onSelect={goTo}
+            onClose={() => setShowOverview(false)}
+          />
+        </Suspense>
       )}
     </MotionConfig>
   );
