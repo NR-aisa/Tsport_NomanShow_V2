@@ -10,7 +10,11 @@ export const ScaledSlide: React.FC<ScaledSlideProps> = ({ children }) => {
   useEffect(() => {
     const updateScale = () => {
       const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      const stageLeft = Math.max(0, (window.innerWidth - 1920 * s) / 2);
       setScale(s);
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--pres-stage-scale', String(s));
+      rootStyle.setProperty('--pres-stage-left', `${stageLeft}px`);
     };
     updateScale();
     window.addEventListener('resize', updateScale);

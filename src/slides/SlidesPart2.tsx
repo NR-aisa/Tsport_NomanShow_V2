@@ -9,19 +9,19 @@ import { LiveRouteLink } from '../components/presentation/LiveRouteLink';
 import { playSlideTransitionSound } from '../lib/presentationSound';
 
 export const Slide06WalkInFlow: React.FC = () => (
-  <div className="w-full h-full grid grid-cols-12 gap-10 items-center px-16 py-14">
+  <div className="w-full h-full grid grid-cols-12 gap-10 items-center px-20 py-14">
     <div className="col-span-6 space-y-6">
       <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05} className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-[var(--pres-accent)]">
         <Ticket className="w-4 h-4" /> 05 • Walk-In / Non-Registered Guest
-        <LiveRouteLink route="/plan?mode=walkin" label="Live /plan" />
+        <LiveRouteLink variant="header-link" route="/plan?mode=walkin" label="/plan" />
       </motion.div>
       <motion.h2 variants={fadeUp} initial="hidden" animate="visible" custom={0.12} className="font-heading font-bold text-5xl text-white leading-tight">
         Instant 3-Hour Session Pass
       </motion.h2>
       <div className="space-y-4">
-        <KineticCallout stepNumber="01" title="Zero-Account Entry" detail="Guests skip registration and land directly on /plan?mode=walkin." delay={0.2} />
+        <KineticCallout stepNumber="01" title="Zero-Account Entry" detail="Guests skip registration and land directly on /plan?mode=walkin." delay={0.2} route="/plan?mode=walkin" routeLabel="/plan" />
         <KineticCallout stepNumber="02" title="Flat RM 17 / 3 Hours Pass" detail="Single-visit pass at RM 17 / 3 hrs—or join Monthly Membership (RM 90/mo + RM 0.90/check-in)." delay={0.3} />
-        <KineticCallout stepNumber="03" title="Direct to DuitNow QR" detail="Seamless checkout into Digital Turnstile Pass without friction." delay={0.4} />
+        <KineticCallout stepNumber="03" title="Direct to DuitNow QR" detail="Seamless checkout into Digital Turnstile Pass without friction." delay={0.4} route="/payment" routeLabel="/payment" />
       </div>
     </div>
     <div className="col-span-6 flex justify-center">
@@ -35,15 +35,15 @@ export const Slide07AccessGuardrails: React.FC = () => (
     <div className="col-span-5 space-y-5">
       <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05} className="inline-flex items-center gap-3 flex-wrap text-sm font-bold uppercase tracking-widest text-[var(--pres-accent)]">
         <QrCode className="w-4 h-4" /> 06 • Smart Access & Guardrails
-        <LiveRouteLink route="/payment" label="Live /payment" />
-        <LiveRouteLink route="/pass" label="Live /pass" />
+        <LiveRouteLink variant="header-link" route="/payment" label="/payment" />
+        <LiveRouteLink variant="header-link" route="/pass" label="/pass" />
       </motion.div>
       <motion.h2 variants={fadeUp} initial="hidden" animate="visible" custom={0.12} className="font-heading font-bold text-5xl text-white leading-tight">
         Automated Payment & Gate Unlock
       </motion.h2>
-      <GuardrailBadge variant="danger" title="Outstanding Fine Block" description="Players with unpaid fines (outstandingFine > 0) are blocked at /plan until settled." />
-      <GuardrailBadge variant="warning" title="5-Min Timer & 3-Attempt Lockout" description="DuitNow QR / Stripe checkout enforces a 5-minute countdown and 3-attempt safety lock." />
-      <GuardrailBadge variant="success" title="Digital Turnstile Pass (/pass)" description="Generates QR + gateRoomCode and triggers toggleGateUnlock() at the door." />
+      <GuardrailBadge variant="danger" title="Outstanding Fine Block" description="Players with unpaid fines (outstandingFine > 0) are blocked at /plan until settled." route="/plan" routeLabel="/plan" />
+      <GuardrailBadge variant="warning" title="5-Min Timer & 3-Attempt Lockout" description="DuitNow QR / Stripe checkout enforces a 5-minute countdown and 3-attempt safety lock." route="/payment" routeLabel="/payment" />
+      <GuardrailBadge variant="success" title="Digital Turnstile Pass (/pass)" description="Generates QR + gateRoomCode and triggers toggleGateUnlock() at the door." route="/pass" routeLabel="/pass" />
     </div>
     <div className="col-span-7 grid grid-cols-2 gap-6">
       <DeviceMockupFrame type="mobile" src="/captures/mobile-payment.png" caption="Mobile Payment (/payment)" />
@@ -58,8 +58,8 @@ export const Slide08PlayArena: React.FC = () => {
   const items = [
     {
       step: '01',
-      title: 'Gamification Path (/path)',
-      detail: 'Daily quests, practice drills, XP store, and live leaderboard progression.',
+      title: 'Arena Mastery Path (/path)',
+      detail: 'Sub-level rings, daily quests, practice drills, XP store, and live progression.',
       route: '/path',
       screen: '/captures/mobile-path.png',
     },
@@ -80,10 +80,11 @@ export const Slide08PlayArena: React.FC = () => {
   ];
 
   return (
-    <div className="w-full h-full grid grid-cols-12 gap-10 items-center px-16 py-14">
+    <div className="w-full h-full grid grid-cols-12 gap-10 items-center px-20 py-14">
       <div className="col-span-6 space-y-6">
-        <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05} className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[var(--pres-accent)]">
+        <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05} className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-[var(--pres-accent)]">
           <Zap className="w-4 h-4" /> 07 • Play, Gamification & Navigation
+          <LiveRouteLink variant="header-link" route="/path" label="/path" />
         </motion.div>
         <motion.h2 variants={fadeUp} initial="hidden" animate="visible" custom={0.12} className="font-heading font-bold text-5xl text-white leading-tight">
           IoT Courts, XP & Navigation
@@ -95,22 +96,22 @@ export const Slide08PlayArena: React.FC = () => {
               <div
                 key={item.step}
                 onClick={() => setActiveScreen(item.screen)}
-                className={`cursor-pointer flex items-start gap-4 p-5 rounded-2xl border transition-all ${
+                className={`cursor-pointer flex items-stretch overflow-hidden rounded-2xl border transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[var(--pres-bg-card)] border-[var(--pres-accent)]'
+                    ? 'bg-[var(--pres-bg-card)] border-[var(--pres-accent)] shadow-[0_0_24px_var(--pres-accent-glow)]'
                     : 'bg-[var(--pres-bg-card)] border-white/10 hover:border-white/30'
                 }`}
               >
-                <div className="shrink-0 w-11 h-11 rounded-xl bg-[var(--pres-accent)]/15 border border-[var(--pres-accent)]/40 flex items-center justify-center font-heading font-bold text-lg text-[var(--pres-accent)]">
-                  {item.step}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-3 mb-1">
-                    <h4 className="font-heading font-bold text-xl text-white">{item.title}</h4>
-                    <LiveRouteLink route={item.route} label={item.route} />
+                <div className="flex-1 min-w-0 flex items-start gap-4 p-5">
+                  <div className="shrink-0 w-11 h-11 rounded-xl bg-[var(--pres-accent)]/15 border border-[var(--pres-accent)]/40 flex items-center justify-center font-heading font-bold text-lg text-[var(--pres-accent)]">
+                    {item.step}
                   </div>
-                  <p className="text-base text-[var(--pres-text-muted)] leading-relaxed">{item.detail}</p>
+                  <div className="min-w-0">
+                    <h4 className="font-heading font-bold text-xl text-white mb-1">{item.title}</h4>
+                    <p className="text-base text-[var(--pres-text-muted)] leading-relaxed">{item.detail}</p>
+                  </div>
                 </div>
+                <LiveRouteLink variant="card-bay" route={item.route} label={item.route} />
               </div>
             );
           })}
@@ -127,8 +128,8 @@ export const Slide09CommandTV: React.FC = () => (
   <div className="w-full h-full flex flex-col justify-center px-20 py-14">
     <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.05} className="inline-flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-[var(--pres-accent)] mb-2">
       <MonitorPlay className="w-4 h-4" /> 08 • Venue Command & 55" Broadcast
-      <LiveRouteLink route="/admin" label="Live /admin" />
-      <LiveRouteLink route="/tv" label="Live /tv" />
+      <LiveRouteLink variant="header-link" route="/admin" label="/admin" />
+      <LiveRouteLink variant="header-link" route="/tv" label="/tv" />
     </motion.div>
     <motion.h2 variants={fadeUp} initial="hidden" animate="visible" custom={0.12} className="font-heading font-bold text-5xl text-white mb-10">
       Full Operator Control & Live TV Mode

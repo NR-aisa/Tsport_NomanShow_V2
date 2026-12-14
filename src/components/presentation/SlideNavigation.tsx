@@ -582,12 +582,12 @@ export const SlideNavigation: React.FC<SlideNavigationProps> = ({
 
   return (
     <>
-      {/* Top-Left RiseupAsia Brand Header */}
-      <div className="fixed top-4 left-4 md:top-6 md:left-16 z-50">
+      {/* Top-Left RiseupAsia Brand Header (aligned to scaled canvas left gutter) */}
+      <div className="fixed top-4 left-4 md:top-5 md:left-[calc(var(--pres-stage-left,0px)+80px*var(--pres-stage-scale,1))] z-50">
         <button
           type="button"
           onClick={() => onGoTo(0)}
-          className="cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 rounded-lg"
+          className="cursor-pointer transition-opacity duration-200 hover:opacity-85 rounded-lg"
           aria-label="Return to Home Cover"
         >
           <img

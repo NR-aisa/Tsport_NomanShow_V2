@@ -13,7 +13,7 @@ export const MindMapSlide: React.FC<MindMapSlideProps> = ({ onSelectSlide, visit
   const [hoveredBranch, setHoveredBranch] = useState<'fe' | 'be' | null>(null);
 
   return (
-    <div className="w-full h-full flex flex-col justify-center px-14 py-12 relative overflow-hidden">
+    <div className="w-full h-full flex flex-col justify-center px-20 py-12 relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}

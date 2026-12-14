@@ -97,7 +97,7 @@ export const CornerTreeMap: React.FC<CornerTreeMapProps> = ({
   return (
     <div
       ref={treeRef}
-      className="fixed top-16 left-4 md:top-20 md:left-16 z-40 w-[235px] md:w-[270px] rounded-2xl border border-white/12 bg-[#141721]/95 backdrop-blur-md shadow-2xl overflow-hidden"
+      className="fixed top-16 left-4 md:top-[74px] md:left-[calc(var(--pres-stage-left,0px)+80px*var(--pres-stage-scale,1))] z-40 w-[235px] md:w-[270px] rounded-2xl border border-white/12 bg-[#141721]/95 backdrop-blur-md shadow-2xl overflow-hidden"
     >
       <div className="flex items-center justify-between">
         <button

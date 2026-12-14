@@ -9,7 +9,7 @@ export function buildLlmGuideMarkdown(titles: string[], activeTheme: ThemePreset
 
 ## Design System
 - **Canvas**: 1920×1080 proportional ScaledSlide
-- **Typography**: \`Ubuntu\` (headings), \`Poppins\` (body), \`Plus Jakarta Sans\` (cover)
+- **Typography**: \`Ubuntu\` (headings & cover), \`Poppins\` (body)
 - **Active Theme**: \`${activeTheme.id}\` (${activeTheme.label} — ${activeTheme.appearance})
 - **Tokens**:
 ${Object.entries(activeTheme.vars)
