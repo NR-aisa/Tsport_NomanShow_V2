@@ -123,10 +123,10 @@ export default function AdminDashboardPage() {
               <button
                 key={item.id}
                 onClick={() => setTab(item.id)}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 text-xs font-semibold transition ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 text-xs font-semibold transition-all duration-300 ${
                   tab === item.id
                     ? "btn-brand"
-                    : "border border-[hsl(var(--border))] bg-[hsl(var(--card))]"
+                    : "border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] hover:border-[hsl(var(--primary-bright))] hover:bg-[hsl(var(--card-bg-hover))]"
                 }`}
               >
                 <Icon className="h-4 w-4" /> {item.label}
@@ -188,10 +188,10 @@ export default function AdminDashboardPage() {
 
         {/* TAB 2: BRANCH & IOT TABLES */}
         {tab === "tables" && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {branchTables.map((t) => (
-              <div key={t.id} className="atto-card space-y-4 rounded-lg p-5">
-                <div className="flex items-center justify-between">
+              <div key={t.id} className="atto-card space-y-4 rounded-lg p-6">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <h3 className="font-heading text-lg font-bold">{t.name}</h3>
                     <div className="text-xs text-[hsl(var(--muted-foreground))]">
@@ -200,28 +200,41 @@ export default function AdminDashboardPage() {
                   </div>
                   <button
                     onClick={() => toggleTableLight(t.id)}
-                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
-                      t.lightOn ? "bg-amber-400/20 text-amber-400" : "bg-white/5 text-[hsl(var(--muted-foreground))]"
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-all duration-300 ${
+                      t.lightOn
+                        ? "border-amber-400/50 bg-amber-400/15 text-amber-400 hover:bg-amber-400 hover:text-black"
+                        : "border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary-bright))] hover:text-[hsl(var(--foreground))]"
                     }`}
                   >
                     <Lightbulb className="h-3.5 w-3.5" /> {t.lightOn ? "500 Lux ON" : "Light OFF"}
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {(["free", "occupied", "reserved", "maintenance"] as TableStatus[]).map((st) => (
-                    <button
-                      key={st}
-                      onClick={() => setTableStatus(t.id, st)}
-                      className={`rounded-lg py-1.5 text-[11px] font-semibold uppercase ${
-                        t.status === st
-                          ? "bg-[hsl(var(--primary-bright))] text-white"
-                          : "border border-[hsl(var(--border))] text-[hsl(var(--muted-foreground))]"
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  ))}
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(["free", "occupied", "reserved", "maintenance"] as TableStatus[]).map((st) => {
+                    const active = t.status === st;
+                    const activeClass =
+                      st === "free"
+                        ? "border-[hsl(var(--status-live))] bg-[hsl(var(--status-live))]/15 text-[hsl(var(--status-live))] hover:bg-[hsl(var(--status-live))] hover:text-black"
+                        : st === "occupied"
+                        ? "btn-brand border border-[hsl(var(--primary-bright))]"
+                        : st === "reserved"
+                        ? "border-[hsl(var(--status-gold))] bg-[hsl(var(--status-gold))]/15 text-[hsl(var(--status-gold))] hover:bg-[hsl(var(--status-gold))] hover:text-black"
+                        : "border-[hsl(var(--status-crimson))] bg-[hsl(var(--status-crimson))]/15 text-[hsl(var(--status-crimson))] hover:bg-[hsl(var(--status-crimson))] hover:text-white";
+                    return (
+                      <button
+                        key={st}
+                        onClick={() => setTableStatus(t.id, st)}
+                        className={`rounded-md border py-2 text-[10px] font-bold uppercase transition-all duration-300 ${
+                          active
+                            ? activeClass
+                            : "border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] text-[hsl(var(--muted-foreground))] hover:border-[hsl(var(--primary-bright))] hover:bg-[hsl(var(--card-bg-hover))] hover:text-[hsl(var(--foreground))]"
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ))}

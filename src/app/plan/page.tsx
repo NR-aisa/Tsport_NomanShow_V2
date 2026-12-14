@@ -111,11 +111,14 @@ function PlanSelectionContent() {
                   / {settings.walkInDurationMinutes / 60} hours
                 </span>
               </div>
+              <p className="mt-1.5 min-h-[2.25rem] text-xs text-[hsl(var(--muted-foreground))]">
+                Pay-per-visit access · Instant QR gate entry
+              </p>
 
-              <ul className="mt-6 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> No recurring subscription</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> Live session countdown timer</li>
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-[hsl(var(--primary-bright))]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
+              <ul className="mt-5 space-y-2.5 text-sm text-[hsl(var(--muted-foreground))]">
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> No recurring subscription</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Live session countdown timer</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> RM {settings.overstayFineAmount.toFixed(0)} overstay policy applies</li>
               </ul>
             </div>
           </button>

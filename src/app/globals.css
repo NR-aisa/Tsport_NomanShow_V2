@@ -54,21 +54,21 @@
 }
 
 [data-theme="arena-light"] {
-  --background: 220 25% 97%;
-  --surface-section: 220 20% 93%;
+  --background: 220 20% 94%;
+  --surface-section: 220 18% 90%;
   --card: 0 0% 100%;
   --card-bg: 0 0% 100%;
-  --card-bg-hover: 220 25% 98%;
+  --card-bg-hover: 220 20% 97%;
   --popover: 0 0% 100%;
   --background-deepest: 222 32% 10%;
 
   --foreground: 222 32% 11%;
   --card-foreground: 222 32% 11%;
-  --muted-foreground: 220 12% 44%;
-  --border: 220 15% 88%;
-  --card-border: 220 15% 87%;
+  --muted-foreground: 220 15% 40%;
+  --border: 220 16% 80%;
+  --card-border: 220 16% 78%;
   --card-border-hover: 217 75% 52%;
-  --hairline: 220 15% 84%;
+  --hairline: 220 16% 78%;
 
   --primary-bright: 217 83% 53%;
   --primary-darker: 217 85% 42%;

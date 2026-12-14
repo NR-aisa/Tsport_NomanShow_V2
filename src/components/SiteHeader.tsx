@@ -74,27 +74,7 @@ export function SiteHeader() {
           </span>
         </div>
 
-        {/* Desktop Nav (>= 1280px so 1024px tablet/small laptop keeps full CTA pill unclipped) */}
-        <nav className="hidden items-center gap-3.5 xl:flex xl:gap-4" aria-label="Main navigation">
-          {DESKTOP_LINKS.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-[13px] font-medium whitespace-nowrap transition-colors ${
-                  active
-                    ? "text-[hsl(var(--primary-bright))]"
-                    : "text-[hsl(var(--foreground))]/85 hover:text-[hsl(var(--primary-bright))]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Right Utility + Dual-CTA Pill */}
+        {/* Right Utility + Dual-CTA Pill + Unified Hamburger Menu */}
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden h-10 max-w-[138px] items-center gap-1.5 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2.5 2xl:flex">
             <Building2 className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--primary-bright))]" />
@@ -149,8 +129,9 @@ export function SiteHeader() {
 
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] xl:hidden"
-            aria-label="Toggle mobile navigation"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card))] transition-colors duration-300 hover:border-[hsl(var(--primary-bright))] hover:bg-[hsl(var(--card-bg-hover))]"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             {!mobileOpen && unreadCount > 0 && (
@@ -160,9 +141,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Navigation Panel (< 1280px) */}
+      {/* Unified Navigation Panel (Web & Mobile) */}
       {mobileOpen && (
-        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-6 py-5 xl:hidden">
+        <div className="border-t border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-6 py-5">
           <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
             <button
               type="button"

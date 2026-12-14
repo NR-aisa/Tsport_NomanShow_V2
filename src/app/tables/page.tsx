@@ -47,7 +47,7 @@ export default function TablesPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {shown.map((t) => {
             const occupant = players.find((p) => p.id === t.currentPlayerId);
             const isMine = activeTableId === t.id;

@@ -351,17 +351,22 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-4 pb-2 lg:mx-auto lg:grid lg:max-w-4xl lg:grid-cols-2 lg:gap-8 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
+          <div className="-mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-4 pb-2 lg:mx-auto lg:grid lg:max-w-4xl lg:grid-cols-2 lg:items-stretch lg:gap-6 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0">
             {/* Option 1: Walk-In (RM 17 / 3 hrs) */}
-            <div className="atto-card flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-lg p-6 sm:w-[58%] lg:w-auto lg:p-8">
+            <div className="atto-card flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-lg p-6 sm:w-[58%] lg:w-auto">
               <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
-                  Ad-Hoc Session
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
+                <div className="flex min-h-[28px] items-center justify-between gap-2">
+                  <p className="text-xs font-semibold tracking-widest text-[hsl(var(--muted-foreground))] uppercase">
+                    Ad-Hoc Session
+                  </p>
+                  <span className="rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface-section))] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[hsl(var(--muted-foreground))] uppercase">
+                    3-Hour Pass
+                  </span>
+                </div>
+                <h3 className="atto-card-title font-heading mt-3 text-2xl font-bold">
                   Walk-In Guest Pass
                 </h3>
-                <div className="mt-4 flex items-baseline gap-2 lg:mt-5">
+                <div className="mt-4 flex items-baseline gap-2">
                   <span className="font-heading text-3xl font-bold lg:text-4xl">
                     RM {fees.walkInFee.toFixed(0)}
                   </span>
@@ -369,33 +374,39 @@ export default function HomePage() {
                     / {settings.walkInDurationMinutes / 60} hours
                   </span>
                 </div>
-                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
+                <p className="mt-1.5 min-h-[2.25rem] text-xs text-[hsl(var(--muted-foreground))]">
+                  Pay-per-visit access · No recurring monthly commitment
+                </p>
+                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm">
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Instant DuitNow QR or Card entry</li>
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Full 500 Lux court access</li>
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Digital scoreboard &amp; 1500 XP start</li>
+                  <li className="hidden items-center gap-2.5 sm:flex"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--primary-bright))]" /> Zero staff counter queues</li>
                 </ul>
               </div>
               <Link
                 href="/plan?mode=walkin"
-                className="btn-brand-outline mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-3 text-sm lg:mt-8"
+                className="btn-brand-outline mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-3 text-sm"
               >
                 Book Walk-In Pass
               </Link>
             </div>
 
             {/* Option 2: Monthly Unlimited (RM 90 / month) */}
-            <div className="atto-card relative flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-lg !border-2 !border-[hsl(var(--status-gold))] p-6 sm:w-[60%] lg:w-auto lg:p-8">
-              <span className="absolute -top-3 left-6 rounded-md bg-[hsl(var(--status-gold))] px-3 py-1 text-[11px] font-bold tracking-wider text-black uppercase lg:left-8">
-                Open 24/7 (365 Days) · ~90 sen/day
-              </span>
+            <div className="atto-card flex w-[84%] shrink-0 snap-center flex-col justify-between rounded-lg !border-2 !border-[hsl(var(--status-gold))] p-6 sm:w-[60%] lg:w-auto">
               <div>
-                <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-gold))] uppercase">
-                  Unlimited All-Hours Access
-                </p>
-                <h3 className="atto-card-title font-heading mt-2 text-2xl font-bold">
+                <div className="flex min-h-[28px] items-center justify-between gap-2">
+                  <p className="text-xs font-semibold tracking-widest text-[hsl(var(--status-gold))] uppercase">
+                    Unlimited All-Hours Access
+                  </p>
+                  <span className="rounded-md bg-[hsl(var(--status-gold))] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-black uppercase">
+                    Open 24/7 · ~90 sen/day
+                  </span>
+                </div>
+                <h3 className="atto-card-title font-heading mt-3 text-2xl font-bold">
                   Monthly Membership
                 </h3>
-                <div className="mt-4 flex flex-wrap items-baseline gap-2 lg:mt-5">
+                <div className="mt-4 flex flex-wrap items-baseline gap-2">
                   <span className="font-heading whitespace-nowrap text-3xl font-bold text-[hsl(var(--status-gold))] lg:text-4xl">
                     RM {fees.monthlyFee.toFixed(0)}
                   </span>
@@ -403,10 +414,10 @@ export default function HomePage() {
                     / month · + RM {fees.visitFee.toFixed(2)} / check-in
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-[hsl(var(--status-gold))]">
+                <p className="mt-1.5 min-h-[2.25rem] text-xs text-[hsl(var(--status-gold))]">
                   Longer open hours (24/7, 365 days) = ~90 sen/day member play value
                 </p>
-                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm lg:mt-6 lg:space-y-3">
+                <ul className="mt-5 space-y-2.5 text-xs text-[hsl(var(--muted-foreground))] sm:text-sm">
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> Unlimited 24/7 turnstile entry</li>
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> Free DHS paddle &amp; 3-star ball rentals</li>
                   <li className="flex items-center gap-2.5"><Check className="h-4 w-4 shrink-0 text-[hsl(var(--status-gold))]" /> 50% Happy Hour &amp; full XP Challenges</li>
@@ -415,7 +426,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/plan?mode=membership"
-                className="btn-brand mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-3 text-sm lg:mt-8"
+                className="btn-brand mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-3 text-sm"
               >
                 Join Membership
               </Link>
@@ -626,8 +637,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* 2x5 Court Grid */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:col-span-8">
+            {/* 2-Column Court Grid */}
+            <div className="grid grid-cols-2 gap-4 lg:col-span-8">
               {displayTables.map((t) => {
                 const selected = inspectedTable?.id === t.id;
                 const badgeColor =

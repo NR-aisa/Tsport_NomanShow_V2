@@ -86,7 +86,7 @@ export default function PlayerDashboardPage() {
     {
       href: "/path",
       title: "MASTERY PATH",
-      subtitle: "Duolingo S-Curve",
+      subtitle: "Arena Mastery Path",
       badge: `LVL ${playerLevel}`,
       accent: "#3b82f6",
       icon: Route,

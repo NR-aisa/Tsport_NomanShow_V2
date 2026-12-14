@@ -124,6 +124,15 @@ const PATH_NODES: PathNode[] = [
 const RING_RADIUS = 60;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
+function describeArc(cx: number, cy: number, r: number, startDeg: number, endDeg: number): string {
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(rad(startDeg));
+  const y1 = cy + r * Math.sin(rad(startDeg));
+  const x2 = cx + r * Math.cos(rad(endDeg));
+  const y2 = cy + r * Math.sin(rad(endDeg));
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+
 export default function GamificationPathPage() {
   const { currentUser, adjustPlayerXp, activeBranch } = useArena();
   const [activeTab, setActiveTab] = useState<"path" | "quests" | "practice">("path");
@@ -207,7 +216,7 @@ export default function GamificationPathPage() {
                 {activeBranch.name}
               </div>
               <h1 className="font-heading text-xl font-bold md:text-2xl">
-                Duolingo-Style Mastery Path
+                Arena Mastery Path
               </h1>
             </div>
           </div>
@@ -328,93 +337,55 @@ export default function GamificationPathPage() {
                           </div>
                         )}
 
-                        {/* Main Level Outer Border Circle Enclosing the Ring of Sub-Levels */}
-                        <div
-                          className={`relative flex h-[132px] w-[132px] items-center justify-center rounded-full border-2 bg-[hsl(var(--background))] transition-[border-color] duration-300 ${
-                            unlocked
-                              ? "border-[#2f73f0]"
-                              : isCurrent
-                              ? "border-[#f9a816]"
-                              : isInspected
-                              ? "border-white/50"
-                              : "border-[hsl(var(--border))]"
-                          }`}
-                        >
-                          {/* Circular Sub-Level Progress Track & Orbital Connector */}
+                        {/* Main Level Ball + External 4-Segment Sub-Level Ring */}
+                        <div className="relative flex h-[124px] w-[124px] items-center justify-center">
+                          {/* External 4-Segment Curved Arc Ring Outside the Ball */}
                           <svg
-                            viewBox="0 0 132 132"
-                            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
-                            aria-hidden="true"
+                            viewBox="0 0 124 124"
+                            className="absolute inset-0 h-full w-full"
+                            aria-label={`Level ${node.level} sub-level ring`}
                           >
-                            {/* Orbital track uniting the 4 sub-level circles */}
-                            <circle
-                              cx="66"
-                              cy="66"
-                              r="43"
-                              fill="none"
-                              stroke="rgba(255,255,255,0.12)"
-                              strokeWidth="1.5"
-                              strokeDasharray="4 4"
-                            />
-                            {/* Outer rim progress arc inside the main level border */}
-                            <circle
-                              cx="66"
-                              cy="66"
-                              r={RING_RADIUS}
-                              fill="none"
-                              stroke="rgba(255,255,255,0.08)"
-                              strokeWidth="3"
-                            />
-                            {doneSubCount > 0 && (
-                              <circle
-                                cx="66"
-                                cy="66"
-                                r={RING_RADIUS}
-                                fill="none"
-                                stroke={unlocked ? "#2f73f0" : "#f9a816"}
-                                strokeWidth="3.5"
-                                strokeDasharray={RING_CIRCUMFERENCE}
-                                strokeDashoffset={ringOffset}
-                                strokeLinecap="round"
-                              />
-                            )}
+                            {node.subLevels.map((sub, sIdx) => {
+                              const subDone = isSubDone(sub);
+                              const isNextSub =
+                                !subDone &&
+                                sIdx === firstPendingIdx &&
+                                (isCurrent || unlocked || idx === currentIdx);
+                              const isSubSelected = focusedSub.id === sub.id;
+                              const startDeg = -82 + sIdx * 90;
+                              const endDeg = startDeg + 74;
+                              const d = describeArc(62, 62, 52, startDeg, endDeg);
+                              const strokeColor = subDone
+                                ? "#2f73f0"
+                                : isNextSub
+                                ? "#f9a816"
+                                : "rgba(255,255,255,0.16)";
+
+                              return (
+                                <g
+                                  key={sub.id}
+                                  className="cursor-pointer"
+                                  onClick={() => {
+                                    setSelectedLevel(node.level);
+                                    setSelectedSubId(sub.id);
+                                  }}
+                                >
+                                  <title>{`${sub.code} · ${sub.title}`}</title>
+                                  <path
+                                    d={d}
+                                    fill="none"
+                                    stroke={strokeColor}
+                                    strokeWidth={isSubSelected ? 7.5 : 6}
+                                    strokeLinecap="butt"
+                                    style={{ transition: "stroke 0.3s ease, stroke-width 0.2s ease" }}
+                                  />
+                                  <path d={d} fill="none" stroke="transparent" strokeWidth={16} />
+                                </g>
+                              );
+                            })}
                           </svg>
 
-                          {/* Ring of 4 Sub-Level Nodes Circled Inside Main Level Border */}
-                          {node.subLevels.map((sub, sIdx) => {
-                            const subDone = isSubDone(sub);
-                            const isNextSub =
-                              !subDone &&
-                              sIdx === firstPendingIdx &&
-                              (isCurrent || unlocked || idx === currentIdx);
-                            const isSubSelected = focusedSub.id === sub.id;
-                            const pos = SUB_RING_POSITIONS[sIdx];
-
-                            return (
-                              <button
-                                key={sub.id}
-                                type="button"
-                                onClick={() => {
-                                  setSelectedLevel(node.level);
-                                  setSelectedSubId(sub.id);
-                                }}
-                                style={{ left: pos.left, top: pos.top }}
-                                title={`${sub.code} · ${sub.title}`}
-                                aria-label={`Sub-level ${sub.code}: ${sub.title}`}
-                                className={`absolute z-20 flex h-[26px] w-[26px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[10px] font-bold transition duration-300 ${
-                                  subDone
-                                    ? "border-[#1051d4] bg-[#2f73f0] text-white"
-                                    : isNextSub
-                                    ? "border-[#b47409] bg-[#f9a816] text-black"
-                                    : "border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))]"
-                                } ${isSubSelected ? "ring-2 ring-white" : ""}`}
-                              >
-                                {subDone ? <Check className="h-3.5 w-3.5" /> : sIdx + 1}
-                              </button>
-                            );
-                          })}
-
-                          {/* Main Level Center Core */}
+                          {/* Clean Center Main Level Ball */}
                           <button
                             type="button"
                             onClick={() => {
@@ -424,23 +395,25 @@ export default function GamificationPathPage() {
                               setSelectedSubId(next.id);
                               if (node.hasChest && unlocked) openChest(node.level);
                             }}
-                            className={`relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border-b-4 transition active:translate-y-0.5 active:border-b-2 ${
+                            className={`relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-b-[5px] transition-all duration-300 active:translate-y-0.5 active:border-b-2 ${
                               unlocked
                                 ? "border-[#1051d4] bg-[#2f73f0] text-white"
                                 : isCurrent
                                 ? "border-[#b47409] bg-[#f9a816] text-black"
+                                : isInspected
+                                ? "border-slate-700 bg-[hsl(var(--surface-section))] text-white"
                                 : "border-slate-800 bg-[hsl(var(--surface-section))] text-[hsl(var(--muted-foreground))]"
                             }`}
                             title={`Level ${node.level}: ${node.title}`}
                           >
                             {node.isBoss ? (
-                              <Trophy className="h-5 w-5" />
+                              <Trophy className="h-7 w-7" />
                             ) : unlocked ? (
-                              <Star className="h-5 w-5 fill-current" />
+                              <Star className="h-7 w-7 fill-current" />
                             ) : isCurrent ? (
-                              <Sparkles className="h-5 w-5" />
+                              <Sparkles className="h-7 w-7" />
                             ) : (
-                              <Lock className="h-4 w-4" />
+                              <Lock className="h-6 w-6" />
                             )}
                           </button>
                         </div>
