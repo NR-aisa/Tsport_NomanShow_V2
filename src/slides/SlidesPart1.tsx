@@ -196,7 +196,9 @@ export const Slide03EntryGate: React.FC = () => {
                 initial={{ opacity: 0, x: -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.48, delay: p.delay, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setActiveScreen(isActive ? '/captures/mobile-landing-full.png' : p.screen)}
+                onMouseEnter={() => setActiveScreen(p.screen)}
+                onFocus={() => setActiveScreen(p.screen)}
+                onClick={() => setActiveScreen(p.screen)}
                 className={`cursor-pointer flex items-stretch overflow-hidden rounded-2xl border transition-colors duration-200 ${
                   isActive
                     ? 'bg-[var(--pres-bg-card)] border-[var(--pres-accent)] shadow-[0_0_24px_var(--pres-accent-glow)]'

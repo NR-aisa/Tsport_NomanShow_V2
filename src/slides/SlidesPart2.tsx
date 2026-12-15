@@ -95,6 +95,8 @@ export const Slide08PlayArena: React.FC = () => {
             return (
               <div
                 key={item.step}
+                onMouseEnter={() => setActiveScreen(item.screen)}
+                onFocus={() => setActiveScreen(item.screen)}
                 onClick={() => setActiveScreen(item.screen)}
                 className={`cursor-pointer flex items-stretch overflow-hidden rounded-2xl border transition-colors duration-200 ${
                   isActive
@@ -118,7 +120,7 @@ export const Slide08PlayArena: React.FC = () => {
         </div>
       </div>
       <div className="col-span-6 flex justify-center">
-        <DeviceMockupFrame type="mobile" src={activeScreen} caption="Click any card to switch screen • Scroll to explore" />
+        <DeviceMockupFrame type="mobile" src={activeScreen} caption="Hover any card to switch screen • Scroll to explore" />
       </div>
     </div>
   );
